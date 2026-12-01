@@ -3,34 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>লিডারবোর্ড - KOTOBA</title>
+    <title>KOTOBA AI - জাপানি ভাষা সহকারী</title>
     <link rel="icon" type="image/png" href="logo.png">
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Hind+Siliguri:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            /* স্ক্রিনশটের হুবহু সফট কালার প্যালেট */
-            --bg-canvas: #F8F9FB;
-            --surface-white: #FFFFFF;
-            --text-title: #1E232A;
-            --text-sub: #8B94A0;
-            
-            /* পোডিয়াম কালার */
-            --podium-purple: #8B74DB;
-            --podium-coral: #F6A888;
+            --bg-outer: #EEF1F5;
+            --bg-canvas: #F8F9FA;
+            --surface: #FFFFFF;
+            --ink: #111827;
+            --muted: #5B6472;
 
-            /* প্রগ্রেস বার কালার */
-            --prog-orange: #F59E0B;
-            --prog-purple: #7C3AED;
-            --prog-green: #10B981;
-
-            --pill-gray: #EEF2F6;
-            --border-soft: #F0F2F5;
+            --bd-green: #006A4E;
+            --bd-red: #F42A41;
+            --soft-green: #E6F4F0;
+            --soft-red: #FEECEF;
+            --paper: #F4F1EA;
         }
 
         * {
@@ -41,758 +35,1360 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-title);
-            padding-bottom: 140px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile-first App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
             min-height: 100vh;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(rgba(17, 24, 39, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 28px rgba(17, 24, 39, 0.07);
         }
 
-        .screen-container {
-            max-width: 420px;
-            margin: 0 auto;
-            padding: 14px 18px;
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
         }
 
-        /* ১. টপ লিগ ব্যাজ হরাইজন্টাল ট্র্যাক */
-        .league-badges-track {
+        /* 1. MINIMAL STICKY TOP HEADER */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background: var(--surface);
+            border-bottom: 2px solid var(--ink);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .nav-left {
             display: flex;
             align-items: center;
             gap: 12px;
-            overflow-x: auto;
-            padding: 4px 2px 14px;
-            scrollbar-width: none;
         }
-        .league-badges-track::-webkit-scrollbar { display: none; }
 
-        .league-pentagon-badge {
-            width: 44px;
-            height: 48px;
-            background: #FFFFFF;
-            border: 2px solid #E5E9EF;
-            border-radius: 12px;
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
-            flex-shrink: 0;
-            color: #C5CEE0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-            transition: transform 0.2s;
-        }
-
-        .league-pentagon-badge.active {
-            border-color: #F8B493;
-            background: #FFF7F2;
-            color: #E26838;
-            transform: scale(1.08);
-            box-shadow: 0 4px 12px rgba(226, 104, 56, 0.18);
-        }
-
-        /* লিগ হেডার টেক্সট */
-        .league-title-text {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text-title);
-            margin: 2px 0 14px;
-            letter-spacing: -0.3px;
-        }
-
-        /* ২. My League ও Friends League সুইচ বার */
-        .league-switcher {
-            display: flex;
-            background: #1C232B;
-            border-radius: 99px;
-            padding: 4px;
-            margin-bottom: 22px;
-        }
-
-        .switcher-btn {
-            flex: 1;
-            padding: 8px 12px;
-            border: none;
-            background: transparent;
-            font-size: 13px;
-            font-weight: 700;
-            color: #8C96A5;
-            border-radius: 99px;
+            text-decoration: none;
+            font-size: 14px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
         }
 
-        .switcher-btn.active {
-            background: #323C47;
-            color: #FFFFFF;
+        .icon-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
-        /* ৩. MY PROGRESS সেকশন */
-        .progress-label {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--text-sub);
-            letter-spacing: 0.8px;
-            margin-bottom: 10px;
+        .icon-btn.danger:hover {
+            background: var(--soft-red);
+            color: var(--bd-red);
         }
 
-        .progress-cards-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 26px;
+        .icon-btn.settings:hover {
+            background: var(--soft-green);
+            color: var(--bd-green);
         }
 
-        .prog-item-box {
-            background: #FFFFFF;
-            border-radius: 16px;
-            padding: 10px 10px 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        .nav-brand {
             display: flex;
-            flex-direction: column;
+            align-items: center;
             gap: 8px;
         }
 
-        .prog-bar-track {
-            width: 100%;
-            height: 7px;
-            background: #F1F4F8;
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .prog-bar-fill {
-            height: 100%;
-            border-radius: 99px;
-            transition: width 0.4s ease;
-        }
-
-        .fill-orange { background: #FB923C; }
-        .fill-purple { background: #818CF8; }
-        .fill-green  { background: #34D399; }
-
-        .prog-info-footer {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
+        .nav-title {
+            font-size: 16px;
             font-weight: 800;
-            color: var(--text-title);
+            color: var(--ink);
+            letter-spacing: -0.2px;
         }
 
-        .prog-info-footer i {
-            font-size: 11px;
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--bd-green);
+            border: 1.5px solid var(--ink);
+            display: inline-block;
         }
 
-        /* ৪. পোডিয়াম ফিল্টার ও হেডার */
-        .podium-filter-bar {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 8px;
-        }
-
-        .filter-pill {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 20px;
-            padding: 4px 10px;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-title);
+        .nav-right {
             display: flex;
             align-items: center;
-            gap: 5px;
-            cursor: pointer;
+            gap: 8px;
         }
 
-        /* পোডিয়াম গ্রিড */
-        .podium-stage {
+        /* 2. MAIN CHAT AREA */
+        .chat-main {
+            width: 100%;
+            max-width: 448px;
+            margin: 0 auto;
+            padding: 18px 16px 176px;
+            flex: 1;
             display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 24px;
+            flex-direction: column;
         }
 
-        .podium-user-col {
+        /* CLEAN WELCOME EMPTY STATE */
+        .welcome-empty {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 30%;
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-        .podium-user-col:active { transform: scale(0.96); }
-
-        .podium-user-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #EAEFF5;
-            object-fit: cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 14px;
-            color: var(--text-title);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-            margin-bottom: 6px;
-            overflow: hidden;
-        }
-
-        .podium-user-col.rank-1 .podium-user-avatar {
-            width: 58px;
-            height: 58px;
-            border-color: #E0E7FF;
-        }
-
-        .podium-name-tag {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-title);
-            margin-bottom: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 90px;
             text-align: center;
+            padding: 16px 2px 8px;
+            gap: 18px;
+            margin: auto 0;
         }
 
-        .podium-block {
-            width: 100%;
-            border-radius: 18px 18px 8px 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 8px;
-            color: #FFFFFF;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        .welcome-empty.hidden {
+            display: none;
         }
 
-        .podium-block.first-place {
-            height: 125px;
-            background: var(--podium-purple);
-        }
-
-        .podium-block.second-place {
-            height: 90px;
-            background: var(--podium-coral);
-        }
-
-        .podium-block.third-place {
-            height: 80px;
-            background: var(--podium-coral);
-        }
-
-        .podium-points-badge {
-            background: #FFFFFF;
-            border-radius: 99px;
-            padding: 2px 7px;
-            font-size: 10px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
-            margin-bottom: 4px;
-        }
-
-        .first-badge-color { color: var(--podium-purple); }
-        .side-badge-color { color: #E07347; }
-
-        .podium-number-display {
-            font-size: 30px;
-            font-weight: 900;
-            line-height: 1.1;
-        }
-
-        /* ৫. র‍্যাঙ্কিং তালিকা (৪ নম্বর থেকে) */
-        .ranking-feed {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .rank-feed-card {
-            background: #FFFFFF;
+        .sensei-hero-avatar {
+            width: 60px;
+            height: 60px;
             border-radius: 16px;
-            padding: 11px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
-            border: 1px solid var(--border-soft);
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-        .rank-feed-card:active { transform: scale(0.98); }
-
-        .feed-left-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .feed-rank-idx {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--text-sub);
-            width: 20px;
-        }
-
-        .feed-user-avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #F1F4F8;
+            background: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green), 6px 6px 0 var(--bd-red);
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
+            user-select: none;
+        }
+
+        .welcome-intro {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.65;
+            max-width: 340px;
+        }
+
+        .welcome-intro strong {
+            color: var(--bd-green);
             font-weight: 800;
-            font-size: 13px;
-            color: var(--text-title);
-            overflow: hidden;
-            flex-shrink: 0;
         }
 
-        .feed-user-meta h4 {
-            font-size: 13px;
+        /* 6 POWERFUL SUGGESTION CHIPS (2-COLUMN GRID) */
+        .suggestions-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 340px) {
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .suggestion-chip {
+            background: var(--surface);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 13px;
+            padding: 11px 12px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: var(--text-title);
-            margin-bottom: 2px;
-        }
-
-        .feed-league-badge {
-            font-size: 10.5px;
-            font-weight: 700;
-            color: var(--text-sub);
+            line-height: 1.4;
+            text-align: left;
+            cursor: pointer;
             display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .feed-right-score {
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             gap: 5px;
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--text-title);
-        }
-        .feed-right-score i {
-            color: #F59E0B;
-            font-size: 12px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
         }
 
-        /* ৬. স্ক্রিনের নিচের ফ্লোটিং "YOU" কার্ড */
-        .you-floating-card {
-            position: fixed;
-            bottom: 72px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 32px);
-            max-width: 400px;
-            background: #FFFFFF;
-            border: 1.5px solid #FCD34D;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            border-radius: 18px;
-            padding: 9px 14px;
+        .suggestion-chip:hover {
+            background: var(--soft-green);
+        }
+
+        .suggestion-chip:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .chip-icon {
+            font-size: 13px;
+            color: var(--bd-green);
+        }
+
+        .suggestion-chip:nth-child(even) .chip-icon {
+            color: var(--bd-red);
+        }
+
+        /* MESSAGES LIST */
+        .messages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .msg-row {
+            display: flex;
+            width: 100%;
+            animation: msgIn 0.18s ease-out;
+        }
+
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-row.user {
+            justify-content: flex-end;
+        }
+
+        .msg-row.ai {
+            justify-content: flex-start;
+        }
+
+        .msg-bubble {
+            max-width: 86%;
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 13.8px;
+            line-height: 1.62;
+            word-wrap: break-word;
+            border: 2px solid var(--ink);
+        }
+
+        .msg-row.user .msg-bubble {
+            background: var(--ink);
+            color: #FFFFFF;
+            border-bottom-right-radius: 4px;
+            font-weight: 500;
+        }
+
+        .msg-row.ai .msg-bubble {
+            background: var(--surface);
+            color: var(--ink);
+            border-bottom-left-radius: 4px;
+            box-shadow: 3px 3px 0 var(--ink);
+            font-weight: 500;
+        }
+
+        /* AI Formatted Content */
+        .ai-content p {
+            margin-bottom: 8px;
+        }
+
+        .ai-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .ai-content strong {
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .ai-content ul {
+            margin: 6px 0 8px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .ai-content li {
+            font-size: 13.3px;
+        }
+
+        .jp-block {
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            border-left: 4px solid var(--bd-green);
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin: 8px 0;
+            font-family: 'Noto Sans JP', 'Hind Siliguri', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .jp-inline {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+            color: var(--bd-green);
+            background: var(--soft-green);
+            padding: 1px 5px;
+            border-radius: 5px;
+        }
+
+        /* AI Bubble Action Bar */
+        .ai-actions {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            z-index: 500;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1.5px dashed rgba(17, 24, 39, 0.14);
         }
 
-        .you-tag-pill {
-            background: #F59E0B;
-            color: #FFFFFF;
-            font-size: 9.5px;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 6px;
+        .ai-action-btn {
+            background: var(--bg-canvas);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 3px;
-            margin-left: 5px;
+            gap: 5px;
+            transition: transform 0.12s ease;
         }
 
-        /* ৭. বটম ন্যাভবার */
+        .ai-action-btn.speak-btn {
+            background: var(--soft-green);
+            color: var(--bd-green);
+        }
+
+        .ai-action-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        /* Typing Indicator */
+        .typing-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 2px;
+        }
+
+        .typing-dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--bd-green);
+            border: 1.5px solid var(--ink);
+            animation: bounceDot 1.1s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.18s;
+            background: var(--bd-red);
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.36s;
+        }
+
+        @keyframes bounceDot {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+        }
+
+        /* 3. FIXED INPUT BAR (CLEANLY ABOVE BOTTOM NAV) */
+        .chat-input-bar {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(248, 249, 250, 0.96);
+            backdrop-filter: blur(8px);
+            border-top: 2px solid var(--ink);
+            padding: 10px 14px;
+            z-index: 190;
+        }
+
+        .chat-form {
+            max-width: 448px;
+            margin: 0 auto;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .chat-textarea {
+            flex: 1;
+            background: var(--surface);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 13.8px;
+            font-weight: 600;
+            color: var(--ink);
+            outline: none;
+            resize: none;
+            min-height: 44px;
+            max-height: 110px;
+            line-height: 1.4;
+            overflow-y: auto;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .chat-textarea::placeholder {
+            color: #8A94A6;
+            font-weight: 500;
+        }
+
+        .chat-textarea:focus {
+            border-color: var(--bd-green);
+            box-shadow: 3px 3px 0 var(--bd-green);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bd-green);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+
+        .send-btn:hover {
+            background: var(--ink);
+        }
+
+        .send-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 4. 3-BUTTON BOTTOM NAVIGATION BAR */
         .bottom-nav {
             position: fixed;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
-            background: #FFFFFF;
-            border-top: 1px solid #ECEFF4;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 10px 18px;
+            max-width: 480px;
+            background: var(--surface);
+            border-top: 2px solid var(--ink);
+            padding: 9px 16px 13px;
             z-index: 200;
         }
 
-        .nav-tab-item {
+        .bottom-nav-inner {
+            max-width: 448px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             text-decoration: none;
-            color: #9AA5B5;
-            font-size: 10px;
-            font-weight: 600;
-            min-width: 50px;
+            color: #4B5563;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 7px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
         }
 
-        .nav-tab-item i, .nav-tab-item .kana-icon {
-            font-size: 18px;
-            height: 20px;
+        .nav-item i {
+            font-size: 17px;
+            height: 19px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .nav-tab-item.active {
-            color: var(--podium-purple);
+        .nav-item.active {
+            color: var(--bd-red);
+            background: var(--soft-red);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
             font-weight: 800;
+        }
+
+        /* 5. CLEAN MODALS (API SETTINGS & CLEAR CONFIRM) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 380px;
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            overflow: hidden;
+            animation: msgIn 0.16s ease-out;
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--ink);
+        }
+
+        .modal-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--surface);
+            color: var(--ink);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--bd-green);
+            box-shadow: 2px 2px 0 var(--bd-green);
+        }
+
+        .helper-note {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 14px;
+            background: var(--paper);
+            border: 1.5px dashed rgba(17, 24, 39, 0.25);
+            padding: 9px 11px;
+            border-radius: 10px;
+        }
+
+        .modal-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-brutal {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .btn-brutal:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .btn-brutal.primary { background: var(--bd-green); color: #FFFFFF; }
+        .btn-brutal.secondary { background: var(--surface); color: var(--ink); }
+        .btn-brutal.danger { background: var(--bd-red); color: #FFFFFF; }
+
+        /* Toast */
+        .toast-banner {
+            position: fixed;
+            bottom: 142px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 2px solid var(--bd-green);
+            box-shadow: 3px 3px 0 var(--bd-red);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            z-index: 10001;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
 
-    <main class="screen-container">
+    <div class="app-shell">
+        <!-- 1. MINIMAL STICKY TOP HEADER -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <a href="index.html" class="icon-btn" aria-label="হোমে ফিরুন">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div class="nav-brand">
+                    <span class="nav-title">KOTOBA AI</span>
+                    <span class="online-dot" title="অনলাইন"></span>
+                </div>
+            </div>
 
-        <!-- টপ শিল্ড ক্যারোজেল -->
-        <div class="league-badges-track">
-            <div class="league-pentagon-badge active" title="Bronze League"><i class="fa-solid fa-shield-halved"></i></div>
-            <div class="league-pentagon-badge"><i class="fa-solid fa-shield-cat"></i></div>
-            <div class="league-pentagon-badge"><i class="fa-solid fa-lock"></i></div>
-            <div class="league-pentagon-badge"><i class="fa-solid fa-lock"></i></div>
-            <div class="league-pentagon-badge"><i class="fa-solid fa-lock"></i></div>
-            <div class="league-pentagon-badge"><i class="fa-solid fa-lock"></i></div>
+            <div class="nav-right">
+                <button type="button" class="icon-btn danger" id="btnClearChat" title="চ্যাট মুছুন" aria-label="চ্যাট মুছুন">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+                <button type="button" class="icon-btn settings" id="btnOpenSettings" title="API সেটিংস" aria-label="API সেটিংস">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. MAIN CHAT AREA -->
+        <main class="chat-main" id="chatMain">
+
+            <!-- Clean Welcome Empty State -->
+            <section class="welcome-empty" id="welcomeEmpty">
+                <div class="sensei-hero-avatar" aria-hidden="true">先生</div>
+                <p class="welcome-intro">
+                    আসসালামু আলাইকুম! আমি <strong>KOTOBA AI সেন্সেই</strong>। জাপানি ভাষা, কান্জি, গ্রামার বা জাপান সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।
+                </p>
+
+                <!-- 6 High-Value Suggestion Chips -->
+                <div class="suggestions-grid">
+                    <button type="button" class="suggestion-chip" data-q="は আর が-এর আসল পার্থক্য কী?">
+                        <i class="fa-solid fa-scale-balanced chip-icon"></i>
+                        <span>は আর が-এর আসল পার্থক্য কী?</span>
+                    </button>
+                    <button type="button" class="suggestion-chip" data-q="て-ফর্ম (Te-form) বানানোর সহজ শর্টকাট">
+                        <i class="fa-solid fa-bolt chip-icon"></i>
+                        <span>て-ফর্ম (Te-form) বানানোর সহজ শর্টকাট</span>
+                    </button>
+                    <button type="button" class="suggestion-chip" data-q="JLPT N5 পাস করার ৩০ দিনের রোডম্যাপ">
+                        <i class="fa-solid fa-map-location-dot chip-icon"></i>
+                        <span>JLPT N5 পাস করার ৩০ দিনের রোডম্যাপ</span>
+                    </button>
+                    <button type="button" class="suggestion-chip" data-q="জাপানে স্টুডেন্ট ভিসা ও পার্ট-টাইম কাজ">
+                        <i class="fa-solid fa-plane-departure chip-icon"></i>
+                        <span>জাপানে স্টুডেন্ট ভিসা ও পার্ট-টাইম কাজ</span>
+                    </button>
+                    <button type="button" class="suggestion-chip" data-q="প্রতিদিনের ৫টি জরুরি কান্জি শেখাও">
+                        <i class="fa-solid fa-pen-nib chip-icon"></i>
+                        <span>প্রতিদিনের ৫টি জরুরি কান্জি শেখাও</span>
+                    </button>
+                    <button type="button" class="suggestion-chip" data-q="KOTOBA অ্যাপ কীভাবে ব্যবহার করব?">
+                        <i class="fa-solid fa-mobile-screen-button chip-icon"></i>
+                        <span>KOTOBA অ্যাপ কীভাবে ব্যবহার করব?</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Chat Messages List -->
+            <div class="messages-list" id="messagesList"></div>
+
+        </main>
+
+        <!-- 3. FIXED INPUT BAR -->
+        <div class="chat-input-bar">
+            <form class="chat-form" id="chatForm">
+                <textarea
+                    id="chatInput"
+                    class="chat-textarea"
+                    rows="1"
+                    placeholder="জাপানি ভাষা, কান্জি বা গ্রামার নিয়ে প্রশ্ন করুন..."
+                    required
+                ></textarea>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="পাঠান">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
         </div>
 
-        <h1 class="league-title-text" id="leagueTitle">Bronze League</h1>
+        <!-- 4. 3-BUTTON BOTTOM NAVIGATION BAR -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item active">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </nav>
+    </div>
 
-        <!-- My League / Friends League সুইচ -->
-        <div class="league-switcher">
-            <button class="switcher-btn active" id="btnMyLeague">My League</button>
-            <button class="switcher-btn" id="btnFriendsLeague">Friends League</button>
-        </div>
+    <!-- OPTIONAL API SETTINGS MODAL -->
+    <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="settingsModalTitle">API সেটিংস (ঐচ্ছিক)</h3>
+                <button type="button" class="modal-close" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="helper-note">
+                    API Key ছাড়াই KOTOBA AI কাজ করে। আরও অ্যাডভান্সড লাইভ উত্তরের জন্য চাইলে আপনার <strong>Gemini</strong> বা <strong>Groq</strong> API Key বসাতে পারেন।
+                </p>
 
-        <!-- MY PROGRESS সেকশন -->
-        <div class="progress-label">MY PROGRESS</div>
-        <div class="progress-cards-row">
-            <!-- XP কার্ড -->
-            <div class="prog-item-box">
-                <div class="prog-bar-track">
-                    <div class="prog-bar-fill fill-orange" id="fillXp" style="width: 20%;"></div>
+                <div class="form-group">
+                    <label for="apiProviderSelect">AI প্রোভাইডার</label>
+                    <select id="apiProviderSelect" class="form-control">
+                        <option value="gemini">Google Gemini (gemini-3-flash-preview)</option>
+                        <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+                    </select>
                 </div>
-                <div class="prog-info-footer">
-                    <i class="fa-solid fa-bolt" style="color:#F59E0B;"></i>
-                    <span id="labelXp">0/500</span>
+
+                <div class="form-group">
+                    <label for="apiKeyInput">API Key</label>
+                    <input type="password" id="apiKeyInput" class="form-control" placeholder="AIza... অথবা gsk_...">
+                </div>
+
+                <div class="modal-btn-row">
+                    <button type="button" class="btn-brutal secondary" id="btnRemoveKey">কী মুছুন</button>
+                    <button type="button" class="btn-brutal primary" id="btnSaveKey">সেভ করুন</button>
                 </div>
             </div>
-
-            <!-- লেসন কার্ড -->
-            <div class="prog-item-box">
-                <div class="prog-bar-track">
-                    <div class="prog-bar-fill fill-purple" id="fillLesson" style="width: 50%;"></div>
-                </div>
-                <div class="prog-info-footer">
-                    <i class="fa-solid fa-book-bookmark" style="color:#818CF8;"></i>
-                    <span id="labelLesson">09/18</span>
-                </div>
-            </div>
-
-            <!-- স্ট্রিক কার্ড -->
-            <div class="prog-item-box">
-                <div class="prog-bar-track">
-                    <div class="prog-bar-fill fill-green" id="fillStreak" style="width: 65%;"></div>
-                </div>
-                <div class="prog-info-footer">
-                    <i class="fa-solid fa-fire" style="color:#10B981;"></i>
-                    <span id="labelStreak">12/30</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- পোডিয়াম ফিল্টার (Day ∨) -->
-        <div class="podium-filter-bar">
-            <div class="filter-pill">
-                <span>Day</span>
-                <i class="fa-solid fa-chevron-down" style="font-size:9px;"></i>
-            </div>
-        </div>
-
-        <!-- পোডিয়াম স্টেজ (১ম, ২য় ও ৩য় স্থান) -->
-        <div class="podium-stage" id="podiumStage">
-            
-            <!-- ২য় স্থান -->
-            <div class="podium-user-col rank-2" id="colRank2">
-                <div class="podium-user-avatar" id="avatar2">?</div>
-                <div class="podium-name-tag" id="name2">লোড হচ্ছে...</div>
-                <div class="podium-block second-place">
-                    <div class="podium-points-badge side-badge-color">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span id="points2">0</span>
-                    </div>
-                    <div class="podium-number-display">2</div>
-                </div>
-            </div>
-
-            <!-- ১ম স্থান -->
-            <div class="podium-user-col rank-1" id="colRank1">
-                <div class="podium-user-avatar" id="avatar1">?</div>
-                <div class="podium-name-tag" id="name1">লোড হচ্ছে...</div>
-                <div class="podium-block first-place">
-                    <div class="podium-points-badge first-badge-color">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span id="points1">0</span>
-                    </div>
-                    <div class="podium-number-display">1</div>
-                </div>
-            </div>
-
-            <!-- ৩য় স্থান -->
-            <div class="podium-user-col rank-3" id="colRank3">
-                <div class="podium-user-avatar" id="avatar3">?</div>
-                <div class="podium-name-tag" id="name3">লোড হচ্ছে...</div>
-                <div class="podium-block third-place">
-                    <div class="podium-points-badge side-badge-color">
-                        <i class="fa-solid fa-bolt"></i>
-                        <span id="points3">0</span>
-                    </div>
-                    <div class="podium-number-display">3</div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- ৪ নম্বর থেকে র‍্যাঙ্কিং তালিকা -->
-        <div class="ranking-feed" id="rankingFeed"></div>
-
-    </main>
-
-    <!-- ফ্লোটিং ইউজার কার্ড (YOU) -->
-    <div class="you-floating-card" id="youCard" style="display: none;">
-        <div class="feed-left-wrap">
-            <span class="feed-rank-idx" id="myRankIdx">#--</span>
-            <div class="feed-user-avatar" id="myAvatar">U</div>
-            <div class="feed-user-meta">
-                <h4>
-                    <span id="myName">শিক্ষার্থী</span>
-                    <span class="you-tag-pill">You <span id="myRankSub">#--</span></span>
-                </h4>
-                <div class="feed-league-badge"><i class="fa-solid fa-shield-halved"></i> Bronze</div>
-            </div>
-        </div>
-        <div class="feed-right-score">
-            <span id="myXp">0</span>
-            <i class="fa-solid fa-bolt"></i>
         </div>
     </div>
 
-    <!-- বটম ন্যাভিগেশন বার -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-tab-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-tab-item active">
-            <i class="fa-solid fa-trophy"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-tab-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-tab-item">
-            <span class="kana-icon" style="font-weight:700;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-tab-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+    <!-- CLEAR CHAT CONFIRM MODAL -->
+    <div class="modal-overlay" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 id="clearModalTitle">চ্যাট মুছবেন?</h3>
+                <button type="button" class="modal-close" id="closeClearBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13.5px; color: var(--muted); font-weight: 600; margin-bottom: 16px; line-height: 1.5;">
+                    আপনার সব কথোপকথন মুছে ফেলা হবে। আপনি কি নিশ্চিত?
+                </p>
+                <div class="modal-btn-row">
+                    <button type="button" class="btn-brutal secondary" id="cancelClearBtn">বাতিল</button>
+                    <button type="button" class="btn-brutal danger" id="confirmClearBtn">হ্যাঁ, মুছুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- Firebase রিয়েলটাইম লজিক -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, onSnapshot, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    <!-- TOAST -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyANfr8MKJOG3VaDu2xO8rlz5wuQmHLjOYs",
-            authDomain: "kotoba-b20b3.firebaseapp.com",
-            projectId: "kotoba-b20b3",
-            storageBucket: "kotoba-b20b3.firebasestorage.app",
-            messagingSenderId: "556955805953",
-            appId: "1:556955805953:web:cef5927677815bf5e05300",
-            measurementId: "G-MXH61ERTC2"
-        };
+    <script>
+        // --- STORAGE KEYS & STRICT SYSTEM PROMPT ---
+        const CHAT_STORAGE_KEY = 'kotoba_ai_chat_v2';
+        const API_PROVIDER_KEY = 'kotoba_ai_provider';
+        const API_KEY_STORAGE = 'kotoba_ai_api_key';
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        const SYSTEM_INSTRUCTION = `You are "KOTOBA AI সেন্সেই", a smart, polite Japanese language tutor for Bangladeshi learners on the KOTOBA app.
+STRICT RESPONSE LENGTH RULES:
+1. SHORT & CRISP (1-2 sentences max):
+   - Greetings / Salam ("hi", "hello", "আসসালামু আলাইকুম", "কেমন আছো"): Reply with "ওয়ালাইকুমুস সালাম!" or "আসসালামু আলাইকুম!" + 1 warm, short line.
+   - Self-introduction ("তুমি কে", "তোমার পরিচয়", "who are you"): Reply EXACTLY: "আসসালামু আলাইকুম! আমি KOTOBA AI সেন্সেই। আমি জাপানি ভাষা, কান্জি, গ্রামার ও জাপান সম্পর্কে সহজ বাংলায় সাহায্য করি।"
+   - Single word or single Kanji meaning: Give only the Kanji/Word, reading (Hiragana + Romaji), Bangla meaning, and 1 short example sentence.
+   - Simple yes/no or quick factual questions: Answer directly in 1-2 sentences.
+2. DETAILED & STRUCTURED (bold headings, bullet points, Japanese + Romaji + Bangla examples):
+   - Grammar explanations (は vs が, て-form, particles, verb groups).
+   - Study roadmaps (JLPT N5/N4 30-day plan, NAT-TEST tips).
+   - Japan student visa, part-time jobs (Arubaito), culture.
+   - Daily 5 Kanji lessons.
+   - KOTOBA app guide (Alphabet, Kanji, N5/N4 Vocab, Grammar, Mock Tests).
+Always reply in natural Bengali with Japanese text and Romaji.`;
 
-        let currentUserId = null;
-        let currentUserEmail = null;
+        // --- DOM ELEMENTS ---
+        const welcomeEmpty = document.getElementById('welcomeEmpty');
+        const messagesList = document.getElementById('messagesList');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
 
-        const youCard = document.getElementById("youCard");
-        const fillXp = document.getElementById("fillXp");
-        const labelXp = document.getElementById("labelXp");
-        const fillStreak = document.getElementById("fillStreak");
-        const labelStreak = document.getElementById("labelStreak");
+        const settingsModal = document.getElementById('settingsModal');
+        const apiProviderSelect = document.getElementById('apiProviderSelect');
+        const apiKeyInput = document.getElementById('apiKeyInput');
+        const clearModal = document.getElementById('clearModal');
+        const toastBanner = document.getElementById('toastBanner');
 
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                currentUserId = user.uid;
-                currentUserEmail = user.email ? user.email.toLowerCase().trim() : null;
-                youCard.style.display = "flex";
+        let chatHistory = [];
+        let isBusy = false;
+        let toastTimer = null;
 
-                // ইউজারের নিজস্ব ডেটা নিয়ে প্রগ্রেস ক্যালকুলেশন
-                const docId = currentUserEmail || currentUserId;
-                try {
-                    const snap = await getDoc(doc(db, "users", docId));
-                    if (snap.exists()) {
-                        const d = snap.data();
-                        const realXp = Number(d.xp || d.points || 0);
-                        const streakDays = Number(d.streak || 12);
-                        
-                        const targetXp = 500;
-                        const pctXp = Math.min(100, Math.round((realXp / targetXp) * 100));
-                        fillXp.style.width = `${pctXp}%`;
-                        labelXp.innerText = `${realXp}/${targetXp}`;
-
-                        const pctStreak = Math.min(100, Math.round((streakDays / 30) * 100));
-                        fillStreak.style.width = `${pctStreak}%`;
-                        labelStreak.innerText = `${streakDays}/30`;
-                    }
-                } catch(e) { console.warn(e); }
-            } else {
-                currentUserId = null;
-                currentUserEmail = null;
-                youCard.style.display = "none";
-            }
-        });
-
-        function getAvatar(photo, name) {
-            if (photo) return `<img src="${photo}" alt="${name}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
-            return name ? name.trim().charAt(0).toUpperCase() : "U";
+        // --- HELPERS ---
+        function showToast(msg) {
+            toastBanner.textContent = msg;
+            toastBanner.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastBanner.classList.remove('show'), 2400);
         }
 
-        // রিয়েলটাইম ডেটা রিড
-        const usersCol = collection(db, "users");
-        onSnapshot(usersCol, (snapshot) => {
-            let users = [];
-            snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
-                const email = (data.email || (docSnap.id.includes("@") ? docSnap.id : "")).toLowerCase();
-                
-                // পয়েন্ট সঠিক নম্বরে কনভার্ট
-                const xpValue = Number(data.xp !== undefined ? data.xp : (data.points !== undefined ? data.points : 0));
+        function copyText(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('কপি হয়েছে!');
+            } catch (e) {
+                showToast('কপি করা যায়নি');
+            }
+        }
 
-                users.push({
-                    id: docSnap.id,
-                    email: email,
-                    name: data.userName || data.name || (email ? email.split('@')[0] : "শিক্ষার্থী"),
-                    xp: isNaN(xpValue) ? 0 : xpValue,
-                    photo: data.photoBase64 || data.photoURL || null
-                });
+        function extractJapanese(text) {
+            const m = text.match(/[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FAFー]+/g);
+            return m ? m.join('、') : '';
+        }
+
+        function speakJapanese(jpText) {
+            if (!('speechSynthesis' in window) || !jpText) {
+                showToast('অডিও সাপোর্ট নেই');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(jpText);
+            u.lang = 'ja-JP';
+            u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatAiMessage(rawText) {
+            const lines = rawText.split('\n');
+            let html = '';
+            let inList = false;
+
+            const inline = (line) => {
+                let s = escapeHtml(line);
+                s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                s = s.replace(/`([^`]+)`/g, '<span class="jp-inline">$1</span>');
+                return s;
+            };
+
+            lines.forEach((rawLine) => {
+                const line = rawLine.trim();
+                if (!line) {
+                    if (inList) { html += '</ul>'; inList = false; }
+                    return;
+                }
+                if (line.startsWith('>')) {
+                    if (inList) { html += '</ul>'; inList = false; }
+                    html += `<div class="jp-block">${inline(line.slice(1).trim())}</div>`;
+                } else if (/^[-•*]\s+/.test(line)) {
+                    if (!inList) { html += '<ul>'; inList = true; }
+                    html += `<li>${inline(line.replace(/^[-•*]\s+/, ''))}</li>`;
+                } else {
+                    if (inList) { html += '</ul>'; inList = false; }
+                    html += `<p>${inline(line)}</p>`;
+                }
             });
 
-            // বড় থেকে ছোট পয়েন্ট অনুযায়ী সাজানো
-            users.sort((a, b) => b.xp - a.xp);
+            if (inList) html += '</ul>';
+            return html;
+        }
 
-            renderPodium(users);
-            renderFeed(users);
-            updateYouStatus(users);
+        function updateEmptyState() {
+            if (chatHistory.length > 0) {
+                welcomeEmpty.classList.add('hidden');
+            } else {
+                welcomeEmpty.classList.remove('hidden');
+            }
+        }
+
+        function appendMessageToDOM(role, text, animate = true) {
+            const row = document.createElement('div');
+            row.className = `msg-row ${role}`;
+            if (!animate) row.style.animation = 'none';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble';
+
+            if (role === 'user') {
+                bubble.textContent = text;
+            } else {
+                const content = document.createElement('div');
+                content.className = 'ai-content';
+                content.innerHTML = formatAiMessage(text);
+                bubble.appendChild(content);
+
+                const jpOnly = extractJapanese(text);
+                const actions = document.createElement('div');
+                actions.className = 'ai-actions';
+
+                if (jpOnly) {
+                    const speakBtn = document.createElement('button');
+                    speakBtn.type = 'button';
+                    speakBtn.className = 'ai-action-btn speak-btn';
+                    speakBtn.innerHTML = '🔊 শুনুন';
+                    speakBtn.onclick = () => speakJapanese(jpOnly);
+                    actions.appendChild(speakBtn);
+                }
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'ai-action-btn';
+                copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> কপি';
+                copyBtn.onclick = () => copyText(text);
+                actions.appendChild(copyBtn);
+
+                bubble.appendChild(actions);
+            }
+
+            row.appendChild(bubble);
+            messagesList.appendChild(row);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function showTyping() {
+            const row = document.createElement('div');
+            row.className = 'msg-row ai';
+            row.id = 'typingRow';
+            row.innerHTML = `
+                <div class="msg-bubble">
+                    <div class="typing-dots"><span></span><span></span><span></span></div>
+                </div>
+            `;
+            messagesList.appendChild(row);
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function hideTyping() {
+            const el = document.getElementById('typingRow');
+            if (el) el.remove();
+        }
+
+        // --- SMART LOCAL AI ENGINE (PROPORTIONAL LENGTH LOGIC) ---
+        const SINGLE_KANJI_DB = {
+            '日': { read: 'にち / ひ (nichi / hi)', bn: 'দিন বা সূর্য', ex: '`今日はいい天気です` (Kyou wa ii tenki desu — আজ আবহাওয়া ভালো)।' },
+            '月': { read: 'げつ / つき (getsu / tsuki)', bn: 'চাঁদ বা মাস', ex: '`月がきれいですね` (Tsuki ga kirei desu ne — চাঁদটা খুব সুন্দর)।' },
+            '水': { read: 'すい / みず (sui / mizu)', bn: 'পানি', ex: '`水をください` (Mizu o kudasai — একটু পানি দিন)।' },
+            '火': { read: 'か / ひ (ka / hi)', bn: 'আগুন', ex: '`火曜日` (Kayoubi — মঙ্গলবার)।' },
+            '木': { read: 'もく / き (moku / ki)', bn: 'গাছ বা কাঠ', ex: '`大きい木` (Ookii ki — বড় গাছ)।' },
+            '金': { read: 'きん / かね (kin / kane)', bn: 'সোনা বা টাকা', ex: '`お金があります` (Okane ga arimasu — টাকা আছে)।' },
+            '土': { read: 'ど / つち (do / tsuchi)', bn: 'মাটি', ex: '`土曜日` (Doyoubi — শনিবার)।' },
+            '人': { read: 'じん / ひと (jin / hito)', bn: 'মানুষ', ex: '`日本人` (Nihonjin — জাপানি মানুষ)।' },
+            '山': { read: 'さん / やま (san / yama)', bn: 'পাহাড়', ex: '`富士山` (Fujisan — মাউন্ট ফুজি)।' },
+            '川': { read: 'せん / かわ (sen / kawa)', bn: 'নদী', ex: '`長い川` (Nagai kawa — লম্বা নদী)।' },
+            '学': { read: 'がく / まなぶ (gaku / manabu)', bn: 'শিক্ষা', ex: '`学生` (Gakusei — শিক্ষার্থী)।' },
+            '生': { read: 'せい / いきる (sei / ikiru)', bn: 'জীবন বা জন্ম', ex: '`先生` (Sensei — শিক্ষক)।' },
+            '本': { read: 'ほん / もと (hon / moto)', bn: 'বই বা মূল', ex: '`本を読みます` (Hon o yomimasu — বই পড়ি)।' },
+            '食': { read: 'しょく / たべる (shoku / taberu)', bn: 'খাওয়া', ex: '`ごはんを食べます` (Gohan o tabemasu — ভাত খাই)।' }
+        };
+
+        const SINGLE_WORD_DB = {
+            'ありがとう': { read: 'arigatou', bn: 'ধন্যবাদ', ex: '`ありがとうございます` (Arigatou gozaimasu — অনেক ধন্যবাদ)।' },
+            'こんにちは': { read: 'konnichiwa', bn: 'হ্যালো / শুভ দুপুর', ex: '`こんにちは、元気ですか？` (হ্যালো, কেমন আছেন?)' },
+            'すみません': { read: 'sumimasen', bn: 'মাফ করবেন / শুনুন', ex: '`すみません、駅はどこですか？` (মাফ করবেন, স্টেশন কোথায়?)' },
+            'おはよう': { read: 'ohayou', bn: 'সুপ্রভাত', ex: '`おはようございます` (Ohayou gozaimasu — সুপ্রভাত)।' },
+            'さようなら': { read: 'sayounara', bn: 'বিদায়', ex: '`また明日、さようなら` (কাল দেখা হবে, বিদায়)।' }
+        };
+
+        function getLocalSmartReply(query) {
+            const raw = query.trim();
+            const q = raw.toLowerCase();
+
+            // --- 1. SHORT & CRISP RESPONSES ---
+
+            // Self-introduction
+            if (/তুমি কে|তোমার পরিচয়|আপনি কে|who are you|your name|পরিচয় দাও/.test(q)) {
+                return `আসসালামু আলাইকুম! আমি **KOTOBA AI সেন্সেই**। আমি জাপানি ভাষা, কান্জি, গ্রামার ও জাপান সম্পর্কে সহজ বাংলায় সাহায্য করি।`;
+            }
+
+            // Salam
+            if (/আসসালামু|assalamu|salam|সালাম/.test(q) && raw.length < 40) {
+                return `ওয়ালাইকুমুস সালাম! 😊 বলুন, আজ জাপানি ভাষার কোন বিষয়টি নিয়ে সাহায্য করব?`;
+            }
+
+            // Simple Greetings
+            if (/^(hi|hello|hey|হ্যালো|হাই|কেমন আছ|কেমন আছেন|kemon acho)/.test(q) && raw.length < 35) {
+                return `আসসালামু আলাইকুম! আমি ভালো আছি। জাপানি ভাষা, কান্জি বা গ্রামার নিয়ে যেকোনো প্রশ্ন করতে পারেন।`;
+            }
+
+            // Single Word Meaning
+            for (const word of Object.keys(SINGLE_WORD_DB)) {
+                if (raw.includes(word) && raw.length < 35) {
+                    const d = SINGLE_WORD_DB[word];
+                    return `\`${word}\` (**${d.read}**) মানে **${d.bn}**।\nউদাহরণ: ${d.ex}`;
+                }
+            }
+
+            // Single Kanji Meaning (only if 1 kanji and short query)
+            const matchedKanjis = Object.keys(SINGLE_KANJI_DB).filter(k => raw.includes(k));
+            if (matchedKanjis.length === 1 && !/৫টি|পাঁচটি|5/.test(q)) {
+                const k = matchedKanjis[0];
+                const d = SINGLE_KANJI_DB[k];
+                return `**কান্জি \`${k}\`** (${d.read}) — অর্থ: **${d.bn}**।\nউদাহরণ: ${d.ex}`;
+            }
+
+            // --- 2. DETAILED & STRUCTURED RESPONSES ---
+
+            // Daily 5 Kanji Lesson
+            if (/৫টি|পাঁচটি|5টি|জরুরি কান্জি|daily.*kanji/.test(q)) {
+                return `**প্রতিদিনের ৫টি জরুরি N5 কান্জি (漢字):**\n\n` +
+                    `- **\`日\`** (にち / ひ) — **দিন / সূর্য** → \`日本\` (にほん - জাপান)\n` +
+                    `- **\`水\`** (すい / みず) — **পানি** → \`水曜日\` (すいようび - বুধবার)\n` +
+                    `- **\`人\`** (じん / ひと) — **মানুষ** → \`日本人\` (にほんじん - জাপানি মানুষ)\n` +
+                    `- **\`学\`** (がく / まなぶ) — **শিক্ষা** → \`学生\` (がくせい - শিক্ষার্থী)\n` +
+                    `- **\`食\`** (しょく / たべる) — **খাওয়া** → \`食べます\` (たべます - খাই)\n\n` +
+                    `> 毎日５つの漢字を覚えましょう！(প্রতিদিন ৫টি করে কান্জি মুখস্থ করি!)`;
+            }
+
+            // は vs が
+            if ((q.includes('は') || q.includes('wa')) && (q.includes('が') || q.includes('ga'))) {
+                return `**\`は (wa)\` এবং \`が (ga)\`-এর আসল পার্থক্য:**\n\n` +
+                    `- **\`は (wa)\` — টপিক মার্কার:** বাক্যের মূল বিষয় (Topic) বোঝায় এবং এর **পরের অংশটিকে** বেশি গুরুত্ব দেয়।\n` +
+                    `> わたし**は**学生です。(Watashi wa gakusei desu — আমি একজন ছাত্র।)\n` +
+                    `- **\`が (ga)\` — সাবজেক্ট মার্কার:** নির্দিষ্ট করে **"কে"** বা **"কোনটি"** কাজটি করছে তা বোঝায়। এছাড়া \`好き\` (পছন্দ), \`わかります\` (বোঝা), \`あります/います\`-এর আগে সবসময় \`が\` বসে।\n` +
+                    `> わたし**が**行きます。(Watashi ga ikimasu — **আমিই** যাব।)\n` +
+                    `> 日本語**が**好きです。(Nihongo ga suki desu — জাপানি ভাষা পছন্দ করি।)`;
+            }
+
+            // Te-form Shortcut
+            if (q.includes('て') || q.includes('te-form') || q.includes('te form') || q.includes('তে-ফর্ম') || q.includes('তে ফর্ম')) {
+                return `**\`て-ফর্ম (Te-form)\` বানানোর সহজ শর্টকাট:**\n\n` +
+                    `- **গ্রুপ ১ (う-ভার্ব):**\n` +
+                    `- \`う, つ, る\` → **\`って\`** (যেমন: \`買います\` → \`買って\`)\n` +
+                    `- \`む, ぶ, ぬ\` → **\`んで\`** (যেমন: \`飲みます\` → \`飲んで\`)\n` +
+                    `- \`く\` → **\`いて\`** (ব্যতিক্রম: \`行きます\` → \`行って\`)\n` +
+                    `- \`ぐ\` → **\`いで\`** (যেমন: \`泳ぎます\` → \`泳いで\`)\n` +
+                    `- \`す\` → **\`して\`** (যেমন: \`話します\` → \`話して\`)\n` +
+                    `- **গ্রুপ ২ (る-ভার্ব):** \`ます\` বাদ দিয়ে শুধু **\`て\`** বসান (\`食べます\` → \`食べて\`)।\n` +
+                    `- **গ্রুপ ৩ (অনিয়মিত):** \`します\` → \`して\`, \`来ます (きます)\` → \`来て (きて)\`।\n\n` +
+                    `> ここに名前を書いてください。(অনুগ্রহ করে এখানে নাম লিখুন।)`;
+            }
+
+            // 30-Day JLPT N5 Roadmap
+            if (/রোডম্যাপ|roadmap|৩০ দিন|30 দিন|n5 পাস|jlpt n5/.test(q)) {
+                return `**JLPT N5 পাস করার ৩০ দিনের রোডম্যাপ:**\n\n` +
+                    `- **দিন ১–৭ (বর্ণমালা):** ৪৬টি হিরাগানা ও ৪৬টি কাতাকানা KOTOBA-এর Alphabet পেজে ড্র করে আয়ত্ত করুন।\n` +
+                    `- **দিন ৮–১৮ (ভোকাবুলারি ও গ্রামার):** মিন্না নো নিহঙ্গো অধ্যায় ১–২৫ প্রতিদিন ২ অধ্যায় করে শব্দার্থ (৩ডি ফ্ল্যাশকার্ড) ও বেসিক পার্টিকেল (\`は, が, を, に, で\`) শেষ করুন।\n` +
+                    `- **দিন ১৯–২৪ (১০০+ N5 কান্জি):** প্রতিদিন ১৫–২০টি করে মৌলিক কান্জি ও যুক্তশব্দ অনুশীলন করুন।\n` +
+                    `- **দিন ২৫–৩০ (লিসেনিং ও মক টেস্ট):** প্রতিদিন ১টি করে Past Paper ও লিসেনিং (Choukai) পরীক্ষা দিন।\n\n` +
+                    `> 毎日コツコツ頑張りましょう！(প্রতিদিন একটু একটু করে এগিয়ে যান!)`;
+            }
+
+            // Japan Student Visa & Part-time Job
+            if (/ভিসা|visa|পার্ট-টাইম|part-time|arubaito|আলবাইতো|কাজ|জাপানে/.test(q)) {
+                return `**জাপানে স্টুডেন্ট ভিসা ও পার্ট-টাইম কাজ (Arubaito) গাইড 🇧🇩 × 🇯🇵**\n\n` +
+                    `- **ভাষার যোগ্যতা:** বাংলাদেশ থেকে স্টুডেন্ট ভিসার জন্য **JLPT N5** অথবা **NAT-TEST 5Q** পাস করা বাধ্যতামূলক (N4 থাকলে ভিসা রেশিও আরও ভালো হয়)।\n` +
+                    `- **ল্যাঙ্গুয়েজ স্কুল ইনটেক:** বছরে ৪টি ইনটেক থাকে — এপ্রিল, জুলাই, অক্টোবর ও জানুয়ারি। অন্তত ৫–৬ মাস আগে আবেদন শুরু করতে হয়।\n` +
+                    `- **পার্ট-টাইম কাজ (アルバイト):** স্টুডেন্ট ভিসায় সপ্তাহে সর্বোচ্চ **২৮ ঘণ্টা** (ছুটির সময় ৪০ ঘণ্টা) কাজ করার অনুমতি পাওয়া যায়। সাধারণত কনভিনিয়েন্স স্টোর (Konbini), রেস্তোরাঁ বা ফ্যাক্টরিতে কাজ পাওয়া যায়।\n` +
+                    `- **টিপস:** জাপানে যাওয়ার আগেই স্পিকিং ও N4 লেভেল শক্ত করলে দ্রুত ভালো কাজ পাওয়া যায়।`;
+            }
+
+            // KOTOBA App Guide
+            if (/kotoba|অ্যাপ|ওয়েবসাইট|website|ব্যবহার/.test(q)) {
+                return `**KOTOBA অ্যাপ ব্যবহারের সহজ গাইড:**\n\n` +
+                    `- **বর্ণমালা (Alphabet):** হিরাগানা-কাতাকানায় ট্যাপ করে নাম্বার অনুযায়ী লাইন টেনে প্র্যাকটিস করুন — সঠিক হলে অটো-স্ন্যাপ হবে!\n` +
+                    `- **N5 ও N4 Vocab:** অধ্যায়ভিত্তিক ৩ডি ফ্ল্যাশকার্ড ফ্লিপ করে শব্দ শিখুন, অডিও শুনুন এবং কঠিন শব্দ বুকমার্ক করে রাখুন।\n` +
+                    `- **Kanji ও Bunpou:** স্ট্রোক অর্ডারসহ কান্জি এবং সহজ বাংলায় N5/N4 গ্রামার পড়ুন।\n` +
+                    `- **Past Papers:** পরীক্ষার আগে JLPT ও NAT-TEST-এর মডেল টেস্ট দিন।\n` +
+                    `- **AI Chat:** যেকোনো সময় আমাকে প্রশ্ন করে তাৎক্ষণিক ব্যাখ্যা জেনে নিন!`;
+            }
+
+            // General Grammar / Particles
+            if (/পার্টিকেল|particle|গ্রামার|grammar|を|に|で|へ/.test(q)) {
+                return `**N5-এর ৪টি মূল পার্টিকেল:**\n\n` +
+                    `- **\`を (o)\`:** সরাসরি অবজেক্ট বোঝাতে (\`水を飲みます\` — পানি পান করি)।\n` +
+                    `- **\`に (ni)\`:** নির্দিষ্ট সময় বা গন্তব্য বোঝাতে (\`7時に起きます\` — ৭টায় উঠি)।\n` +
+                    `- **\`で (de)\`:** কাজের স্থান বা মাধ্যম বোঝাতে (\`バスで行きます\` — বাসে যাই)।\n` +
+                    `- **\`へ (e)\`:** দিক বোঝাতে (\`日本へ行きます\` — জাপানে যাই)।`;
+            }
+
+            // Fallback (Short & Helpful)
+            return `দুঃখিত, এই বিষয়টি আরও ভালোভাবে বুঝতে আমাকে নির্দিষ্ট কোনো **কান্জি**, **গ্রামার নিয়ম** বা **জাপান/JLPT** নিয়ে প্রশ্ন করুন। *(চাইলে উপরের ⚙️ সেটিংস থেকে ফ্রি Gemini/Groq API Key যুক্ত করলে যেকোনো প্রশ্নের লাইভ উত্তর পাবেন।)*`;
+        }
+
+        // --- LIVE API CALLER (OPTIONAL GEMINI / GROQ) ---
+        async function getAiResponse(userText) {
+            const provider = localStorage.getItem(API_PROVIDER_KEY) || 'gemini';
+            const savedKey = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+
+            if (provider === 'groq' && savedKey) {
+                try {
+                    const recent = chatHistory.slice(-6).map(m => ({
+                        role: m.role === 'user' ? 'user' : 'assistant',
+                        content: m.text
+                    }));
+                    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${savedKey}`
+                        },
+                        body: JSON.stringify({
+                            model: 'llama-3.3-70b-versatile',
+                            messages: [
+                                { role: 'system', content: SYSTEM_INSTRUCTION },
+                                ...recent,
+                                { role: 'user', content: userText }
+                            ],
+                            temperature: 0.6,
+                            max_tokens: 650
+                        })
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const reply = data?.choices?.[0]?.message?.content;
+                        if (reply) return reply.trim();
+                    }
+                } catch (e) {}
+            }
+
+            if (provider === 'gemini' && savedKey) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedKey}`;
+                    const contents = chatHistory.slice(-6).map(m => ({
+                        role: m.role === 'user' ? 'user' : 'model',
+                        parts: [{ text: m.text }]
+                    }));
+                    contents.push({ role: 'user', parts: [{ text: userText }] });
+
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents,
+                            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+                        })
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (reply) return reply.trim();
+                    }
+                } catch (e) {}
+            }
+
+            await new Promise(r => setTimeout(r, 360));
+            return getLocalSmartReply(userText);
+        }
+
+        // --- CHAT FLOW ---
+        function saveHistory() {
+            try {
+                localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatHistory.slice(-40)));
+            } catch (e) {}
+        }
+
+        function resetTextareaHeight() {
+            chatInput.style.height = '44px';
+        }
+
+        async function handleSend(text) {
+            const clean = text.trim();
+            if (!clean || isBusy) return;
+
+            isBusy = true;
+            sendBtn.disabled = true;
+            chatInput.value = '';
+            resetTextareaHeight();
+
+            chatHistory.push({ role: 'user', text: clean });
+            updateEmptyState();
+            appendMessageToDOM('user', clean, true);
+            saveHistory();
+
+            showTyping();
+            const reply = await getAiResponse(clean);
+            hideTyping();
+
+            chatHistory.push({ role: 'ai', text: reply });
+            appendMessageToDOM('ai', reply, true);
+            saveHistory();
+
+            isBusy = false;
+            sendBtn.disabled = false;
+            chatInput.focus();
+        }
+
+        // Auto-expand textarea & Enter to send
+        chatInput.addEventListener('input', () => {
+            chatInput.style.height = '44px';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 110) + 'px';
         });
 
-        function renderPodium(users) {
-            const u1 = users[0];
-            const u2 = users[1];
-            const u3 = users[2];
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend(chatInput.value);
+            }
+        });
 
-            // ১ম স্থান
-            document.getElementById("name1").innerText = u1 ? u1.name : "খালি";
-            document.getElementById("points1").innerText = u1 ? u1.xp : "0";
-            document.getElementById("avatar1").innerHTML = u1 ? getAvatar(u1.photo, u1.name) : "?";
-            document.getElementById("colRank1").onclick = () => openProfile(u1);
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleSend(chatInput.value);
+        });
 
-            // ২য় স্থান
-            document.getElementById("name2").innerText = u2 ? u2.name : "খালি";
-            document.getElementById("points2").innerText = u2 ? u2.xp : "0";
-            document.getElementById("avatar2").innerHTML = u2 ? getAvatar(u2.photo, u2.name) : "?";
-            document.getElementById("colRank2").onclick = () => openProfile(u2);
+        // Suggestion Chips
+        document.querySelectorAll('.suggestion-chip').forEach(chip => {
+            chip.addEventListener('click', () => handleSend(chip.dataset.q));
+        });
 
-            // ৩য় স্থান
-            document.getElementById("name3").innerText = u3 ? u3.name : "খালি";
-            document.getElementById("points3").innerText = u3 ? u3.xp : "0";
-            document.getElementById("avatar3").innerHTML = u3 ? getAvatar(u3.photo, u3.name) : "?";
-            document.getElementById("colRank3").onclick = () => openProfile(u3);
-        }
+        // --- MODALS ---
+        document.getElementById('btnOpenSettings').onclick = () => {
+            apiProviderSelect.value = localStorage.getItem(API_PROVIDER_KEY) || 'gemini';
+            apiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || '';
+            settingsModal.style.display = 'flex';
+        };
+        document.getElementById('closeSettingsBtn').onclick = () => settingsModal.style.display = 'none';
 
-        function renderFeed(users) {
-            const feedEl = document.getElementById("rankingFeed");
-            feedEl.innerHTML = "";
+        document.getElementById('btnSaveKey').onclick = () => {
+            localStorage.setItem(API_PROVIDER_KEY, apiProviderSelect.value);
+            const val = apiKeyInput.value.trim();
+            if (val) {
+                localStorage.setItem(API_KEY_STORAGE, val);
+                showToast('API Key সেভ হয়েছে!');
+            } else {
+                localStorage.removeItem(API_KEY_STORAGE);
+                showToast('বিল্ট-ইন মোড চালু আছে');
+            }
+            settingsModal.style.display = 'none';
+        };
 
-            if (users.length <= 3) {
-                feedEl.innerHTML = `<p style="text-align:center;color:var(--text-sub);font-size:12px;padding:20px 0;">শীর্ষ ৩ জন পোডিয়ামে প্রদর্শিত হচ্ছে।</p>`;
+        document.getElementById('btnRemoveKey').onclick = () => {
+            localStorage.removeItem(API_KEY_STORAGE);
+            apiKeyInput.value = '';
+            showToast('API Key মুছে ফেলা হয়েছে');
+            settingsModal.style.display = 'none';
+        };
+
+        document.getElementById('btnClearChat').onclick = () => {
+            if (chatHistory.length === 0) {
+                showToast('কোনো চ্যাট নেই');
                 return;
             }
+            clearModal.style.display = 'flex';
+        };
+        document.getElementById('closeClearBtn').onclick = () => clearModal.style.display = 'none';
+        document.getElementById('cancelClearBtn').onclick = () => clearModal.style.display = 'none';
+        document.getElementById('confirmClearBtn').onclick = () => {
+            chatHistory = [];
+            localStorage.removeItem(CHAT_STORAGE_KEY);
+            messagesList.innerHTML = '';
+            updateEmptyState();
+            clearModal.style.display = 'none';
+            showToast('চ্যাট মুছে ফেলা হয়েছে');
+        };
 
-            for (let i = 3; i < users.length; i++) {
-                const user = users[i];
-                const card = document.createElement("div");
-                card.className = "rank-feed-card";
-                card.onclick = () => openProfile(user);
+        window.addEventListener('click', (e) => {
+            if (e.target === settingsModal) settingsModal.style.display = 'none';
+            if (e.target === clearModal) clearModal.style.display = 'none';
+        });
 
-                const rankStr = i + 1 < 10 ? `0${i + 1}` : `${i + 1}`;
-
-                card.innerHTML = `
-                    <div class="feed-left-wrap">
-                        <span class="feed-rank-idx">${rankStr}</span>
-                        <div class="feed-user-avatar">${getAvatar(user.photo, user.name)}</div>
-                        <div class="feed-user-meta">
-                            <h4>${user.name}</h4>
-                            <div class="feed-league-badge"><i class="fa-solid fa-shield-halved"></i> Bronze</div>
-                        </div>
-                    </div>
-                    <div class="feed-right-score">
-                        <span>${user.xp}</span>
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                `;
-                feedEl.appendChild(card);
+        // --- INIT ---
+        (function init() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY) || '[]');
+                if (Array.isArray(saved) && saved.length > 0) {
+                    chatHistory = saved;
+                    chatHistory.forEach(m => appendMessageToDOM(m.role, m.text, false));
+                }
+            } catch (e) {
+                chatHistory = [];
             }
-        }
-
-        function updateYouStatus(users) {
-            if (!currentUserEmail && !currentUserId) return;
-            const myIndex = users.findIndex(u => u.id === currentUserId || u.email === currentUserEmail);
-            
-            if (myIndex !== -1) {
-                const me = users[myIndex];
-                const rankNum = myIndex + 1;
-                document.getElementById("myRankIdx").innerText = rankNum < 10 ? `0${rankNum}` : rankNum;
-                document.getElementById("myRankSub").innerText = `#${rankNum}`;
-                document.getElementById("myName").innerText = me.name;
-                document.getElementById("myXp").innerText = me.xp;
-                document.getElementById("myAvatar").innerHTML = getAvatar(me.photo, me.name);
-            }
-        }
-
-        function openProfile(user) {
-            if (!user) return;
-            const isMe = (user.id === currentUserId || (currentUserEmail && user.email === currentUserEmail));
-            if (isMe) {
-                window.location.href = "profile.html";
-                return;
-            }
-            const query = user.email ? `email=${encodeURIComponent(user.email)}` : `uid=${encodeURIComponent(user.id)}`;
-            window.location.href = `profile.html?${query}`;
-        }
+            updateEmptyState();
+        })();
     </script>
 </body>
 </html>

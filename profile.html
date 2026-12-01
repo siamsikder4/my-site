@@ -11,390 +11,822 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
-            --surface-card: #FFFFFF;
-            --text-dark: #1E252D;
-            --text-muted: #8E9AAB;
-            
-            --teal-primary: #00A896;
-            --teal-soft: #E3F8F2;
-            
-            --border-soft: #EEF1F6;
-            --shadow-subtle: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            --bg-outer: #F2F4F7;
+            --bg-canvas: #F8F9FA;
+            --bg-white: #FFFFFF;
+            --ink: #111111;
+            --text-sub: #525B66;
+
+            /* Bangladesh & Japan Neo-Brutalist Accents */
+            --bd-red: #D62828;
+            --bd-green: #006A4E;
+            --paper: #F4F1EA;
         }
 
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-dark);
-            padding-bottom: 100px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* স্টিকি টপ বার */
+        /* Mobile-first App Shell (480px centered on desktop, full width on mobile) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(rgba(17, 17, 17, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 17, 17, 0.08);
+            padding-bottom: 104px; /* Clears fixed 3-button bottom nav */
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
+        }
+
+        /* 1. STICKY NEO-BRUTALIST TOP BAR */
         .top-nav {
-            position: sticky; top: 0; z-index: 100;
-            background: var(--bg-canvas);
-            padding: 14px 18px;
-            display: flex; align-items: center; justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-white);
+            border-bottom: 2px solid var(--ink);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
         .back-btn {
-            color: var(--text-dark); text-decoration: none;
-            background: var(--surface-card);
-            width: 38px; height: 38px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            border: 1px solid var(--border-soft); font-size: 13px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: transform 0.15s ease;
+            color: var(--ink);
+            text-decoration: none;
+            background: var(--bg-white);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+            flex-shrink: 0;
         }
-        .back-btn:active { transform: scale(0.92); }
+
+        .back-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .nav-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
 
         .nav-title {
-            font-weight: 800; font-size: 15.5px; color: var(--text-dark);
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--ink);
+            letter-spacing: -0.2px;
+            line-height: 1.1;
         }
 
-        .page-content { padding: 4px 18px 24px; max-width: 440px; margin: 0 auto; }
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 30px;
+            height: 5px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 17, 17, 0.25);
+        }
 
-        /* প্রধান প্রোফাইল কার্ড */
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        .jp-badge {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 10.5px;
+            font-weight: 900;
+            color: var(--bd-green);
+            background: #E3F8F2;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 8px;
+            padding: 4px 8px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        /* MAIN CONTENT AREA */
+        .page-content {
+            padding: 20px 16px 24px;
+            width: 100%;
+        }
+
+        /* 2. HERO PROFILE CARD (DOUBLE-LAYER GREEN & RED SHADOW) */
+        .profile-card-wrap {
+            padding-right: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+        }
+
         .profile-card {
-            background: var(--surface-card);
-            border-radius: var(--radius-lg);
-            padding: 24px 18px 20px;
+            position: relative;
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 26px 18px 22px;
             text-align: center;
-            border: 1px solid var(--border-soft);
-            box-shadow: var(--shadow-subtle);
-            margin-bottom: 14px;
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            overflow: hidden;
         }
 
+        /* Subtle Japanese Watermark */
+        .profile-watermark {
+            position: absolute;
+            right: -6px;
+            top: -10px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+            font-size: 102px;
+            line-height: 1;
+            color: rgba(17, 17, 17, 0.04);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .profile-card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Avatar */
         .avatar-wrap {
-            position: relative; width: 86px; height: 86px; margin: 0 auto 12px; cursor: pointer;
+            position: relative;
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 14px;
+            cursor: pointer;
         }
 
         .avatar-circle {
-            width: 100%; height: 100%; border-radius: 50%;
-            background: var(--teal-soft); color: var(--teal-primary);
-            border: 3px solid #ffffff;
-            box-shadow: 0 4px 14px rgba(0, 168, 150, 0.15);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 30px; font-weight: 800; overflow: hidden;
+            width: 100%;
+            height: 100%;
+            border-radius: 24px; /* Crisp Squircle */
+            background: #E3F8F2;
+            color: var(--bd-green);
+            border: 2.5px solid var(--ink);
+            box-shadow: 3.5px 3.5px 0 var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: 900;
+            overflow: hidden;
+            transition: transform 0.15s ease;
         }
 
-        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-wrap:active .avatar-circle {
+            transform: scale(0.96);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         .camera-badge {
-            position: absolute; bottom: 0; right: 0;
-            width: 28px; height: 28px; background: var(--teal-primary); color: #ffffff;
-            border: 2px solid #ffffff; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 11px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 30px;
+            height: 30px;
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
         }
 
         .user-name {
-            font-size: 19px; font-weight: 800; color: var(--text-dark);
-            margin-bottom: 2px;
+            font-size: 21px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
         }
 
-        .user-email { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        .user-email {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            padding: 3px 12px;
+            margin-bottom: 14px;
+            word-break: break-all;
+        }
 
         .user-bio {
-            font-size: 12.5px; color: #475569; margin-bottom: 16px;
-            line-height: 1.45; padding: 0 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            background: #F8FAFC;
+            border: 1.5px dashed rgba(17, 17, 17, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            line-height: 1.5;
         }
 
-        /* দ্রুত এডিট বাটন */
+        /* Tactile Edit Profile Button */
         .btn-edit-profile {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: #F1F5F9; color: var(--text-dark);
-            border: none; padding: 7px 16px; border-radius: 20px;
-            font-size: 12px; font-weight: 700; cursor: pointer;
-            margin-bottom: 18px; transition: background 0.15s;
-        }
-        .btn-edit-profile:active { background: #E2E8F0; }
-
-        /* স্ট্যাটিস্টিক্স গ্রিড */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             gap: 8px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-soft);
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
+            padding: 9px 20px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
         }
 
-        .stat-box {
-            background: var(--bg-canvas);
-            border-radius: var(--radius-md);
-            padding: 10px 4px;
-            text-align: center;
+        .btn-edit-profile:hover {
+            background: var(--bd-green);
         }
 
-        .stat-value {
-            font-size: 16px; font-weight: 800; color: var(--teal-primary);
-            line-height: 1.2; margin-bottom: 2px;
+        .btn-edit-profile:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--bd-green);
         }
 
-        .stat-label {
-            font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+        /* 3. NEO-BRUTALIST STACKED MENU ITEMS */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 10px;
+            padding-left: 2px;
         }
 
-        /* মেনু লিস্ট */
         .menu-list {
-            background: var(--surface-card); border-radius: var(--radius-lg);
-            border: 1px solid var(--border-soft); box-shadow: var(--shadow-subtle);
-            overflow: hidden; margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 18px;
         }
 
         .menu-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 14px 16px; text-decoration: none; color: var(--text-dark);
-            font-size: 13.5px; font-weight: 700; border-bottom: 1px solid var(--border-soft);
-            cursor: pointer; background: transparent; border-left: none; border-right: none; border-top: none;
-            width: 100%; text-align: left; transition: background 0.15s ease;
-        }
-        .menu-item:last-child { border-bottom: none; }
-        .menu-item:active { background: #F8FAFC; }
-        
-        .menu-left { display: flex; align-items: center; gap: 12px; }
-        .menu-icon-wrap {
-            width: 34px; height: 34px; border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 14px;
+            text-decoration: none;
+            color: var(--ink);
             font-size: 14px;
+            font-weight: 800;
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
 
+        .menu-item:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+        }
+
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-icon-wrap {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .menu-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1.5px solid var(--ink);
+            background: var(--bg-canvas);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            font-size: 11px;
+        }
+
+        /* 4. BOLD NEO-BRUTALIST LOGOUT BUTTON */
         .logout-btn {
-            width: 100%; background: var(--surface-card);
-            border: 1px solid #FEE2E2; color: #EB5757;
-            padding: 12px; border-radius: var(--radius-lg);
-            font-size: 13.5px; font-weight: 800; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            box-shadow: var(--shadow-subtle);
-            transition: all 0.15s ease;
+            width: 100%;
+            background: #FFF0F2;
+            border: 2px solid var(--ink);
+            color: var(--bd-red);
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 3px 3px 0 var(--bd-red);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
         }
+
+        .logout-btn:hover {
+            background: var(--bd-red);
+            color: #FFFFFF;
+        }
+
         .logout-btn:active {
-            background: #FEECEF; transform: scale(0.98);
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--bd-red);
         }
 
-        /* এডিট মডাল */
+        /* 5. NEO-BRUTALIST MODALS */
         .modal-overlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(4px); z-index: 9999;
-            justify-content: center; align-items: flex-end; padding: 0;
-        }
-
-        @media (min-width: 520px) {
-            .modal-overlay { align-items: center; padding: 16px; }
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
         }
 
         .modal-card {
-            background: #ffffff; width: 100%; max-width: 420px;
-            border-radius: 24px 24px 0 0; overflow: hidden;
-            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.12);
+            background: var(--bg-white);
+            width: 100%;
+            max-width: 400px;
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--bd-green), 9px 9px 0 var(--bd-red);
+            overflow: hidden;
+            animation: modalPop 0.18s ease-out;
         }
 
-        @media (min-width: 520px) {
-            .modal-card { border-radius: 20px; }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .modal-head {
-            background: #ffffff; padding: 16px 20px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--border-soft);
+            background: var(--bg-white);
+            padding: 15px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--ink);
         }
-        .modal-head h3 { font-size: 15px; font-weight: 800; color: var(--text-dark); }
-        
+
+        .modal-head h3 {
+            font-size: 15.5px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
         .close-btn {
-            background: #F1F5F9; border: none; color: var(--text-muted);
-            width: 28px; height: 28px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 15px; cursor: pointer;
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            color: var(--ink);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
         }
 
-        .modal-body { padding: 20px; }
+        .modal-body {
+            padding: 18px;
+        }
 
-        .form-group { margin-bottom: 14px; }
+        .form-group {
+            margin-bottom: 14px;
+        }
+
         .form-group label {
-            display: block; font-size: 12px; font-weight: 700;
-            color: var(--text-dark); margin-bottom: 6px;
+            display: block;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 6px;
         }
-        .form-input, .form-select {
-            width: 100%; padding: 10px 14px; border: 1px solid var(--border-soft);
-            border-radius: 12px; font-size: 13px; outline: none;
-            background: #ffffff; color: var(--text-dark);
+
+        .form-input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 2px solid var(--ink);
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 600;
+            outline: none;
+            background: var(--bg-white);
+            color: var(--ink);
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
         }
-        .form-input:focus, .form-select:focus {
-            border-color: var(--teal-primary); box-shadow: 0 0 0 3px var(--teal-soft);
+
+        .form-input:focus {
+            border-color: var(--bd-green);
+            box-shadow: 3px 3px 0 var(--bd-green);
         }
 
         .btn-submit {
-            width: 100%; background: var(--teal-primary); color: #ffffff; border: none;
-            padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
-            cursor: pointer; margin-top: 6px; transition: opacity 0.15s;
+            width: 100%;
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
+            padding: 12px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
         }
-        .btn-submit:active { opacity: 0.9; }
 
-        /* ক্রপার মডাল */
+        .btn-submit:hover {
+            background: var(--bd-green);
+        }
+
+        .btn-submit:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--bd-green);
+        }
+
+        .modal-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Cropper Modal */
         .cropper-modal-overlay {
-            display: none; position: fixed; inset: 0;
-            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(4px);
-            z-index: 10000; justify-content: center; align-items: center; padding: 16px;
-        }
-        .cropper-box {
-            background: #ffffff; width: 100%; max-width: 340px;
-            border-radius: var(--radius-lg); overflow: hidden;
-        }
-        .crop-container { width: 100%; height: 260px; background: #000000; }
-        .crop-container img { max-width: 100%; }
-        .crop-actions {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 18px; background: #ffffff;
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
         }
 
-        /* বটম ন্যাভ */
+        .cropper-box {
+            background: var(--bg-white);
+            width: 100%;
+            max-width: 350px;
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--bd-green);
+            overflow: hidden;
+        }
+
+        .crop-container {
+            width: 100%;
+            height: 270px;
+            background: #111111;
+        }
+
+        .crop-container img {
+            max-width: 100%;
+        }
+
+        .crop-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-white);
+            border-top: 2px solid var(--ink);
+        }
+
+        /* Toast Notification (Replaces alert) */
+        .toast-banner {
+            position: fixed;
+            bottom: 92px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 2px solid var(--bd-green);
+            box-shadow: 3px 3px 0 var(--bd-red);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 10001;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 6. FIXED 3-BUTTON BOTTOM NAVIGATION BAR (MATCHING INDEX.HTML) */
         .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%;
-            background: #FFFFFF; border-top: 1px solid #ECEFF4;
-            display: flex; justify-content: space-around;
-            padding: 10px 10px 18px; z-index: 200;
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-white);
+            border-top: 2px solid var(--ink);
+            padding: 10px 16px 14px;
+            z-index: 200;
+        }
+
+        .bottom-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
         }
 
         .nav-item {
-            display: flex; flex-direction: column; align-items: center;
-            gap: 4px; text-decoration: none; color: #9AA5B5;
-            font-size: 10px; font-weight: 600; min-width: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            text-decoration: none;
+            color: #4B5563;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
         }
 
-        .nav-item i, .nav-item .nav-kana {
-            font-size: 18px; height: 20px;
-            display: flex; align-items: center; justify-content: center;
+        .nav-item i {
+            font-size: 17px;
+            height: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .nav-item.active { color: var(--teal-primary); font-weight: 800; }
+        .nav-item:active {
+            transform: translateY(1px);
+        }
+
+        .nav-item.active {
+            color: var(--bd-red);
+            background: #FFF0F2;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
+            font-weight: 800;
+        }
     </style>
 </head>
 <body>
 
-    <!-- টপ বার -->
-    <header class="top-nav">
-        <a href="index.html" class="back-btn" aria-label="হোমে যান"><i class="fa-solid fa-arrow-left"></i></a>
-        <span class="nav-title" id="navPageTitle">আমার প্রোফাইল</span>
-        <div style="width: 38px;"></div>
-    </header>
+    <div class="app-shell">
+        <!-- স্টিকি টপ বার -->
+        <header class="top-nav">
+            <a href="index.html" class="back-btn" aria-label="হোমে যান">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="nav-center">
+                <span class="nav-title" id="navPageTitle">আমার প্রোফাইল</span>
+                <span class="flag-mini-bar" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </div>
+            <span class="jp-badge" aria-hidden="true">プロフ</span>
+        </header>
 
-    <main class="page-content">
-        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+        <main class="page-content">
+            <input type="file" id="imageInput" accept="image/*" style="display: none;">
 
-        <div class="profile-card">
-            <!-- প্রোফাইল ছবি -->
-            <div class="avatar-wrap" id="avatarTrigger" title="ছবি পরিবর্তন করুন">
-                <div class="avatar-circle" id="avatarContainer">
-                    <span id="avatarInitial"><i class="fa-regular fa-user"></i></span>
-                </div>
-                <div class="camera-badge" id="cameraBadge"><i class="fa-solid fa-camera"></i></div>
+            <!-- হিরো প্রোফাইল কার্ড -->
+            <div class="profile-card-wrap">
+                <section class="profile-card">
+                    <div class="profile-watermark" aria-hidden="true">言葉</div>
+                    <div class="profile-card-inner">
+                        <!-- প্রোফাইল ছবি -->
+                        <div class="avatar-wrap" id="avatarTrigger" title="ছবি পরিবর্তন করুন">
+                            <div class="avatar-circle" id="avatarContainer">
+                                <span id="avatarInitial"><i class="fa-regular fa-user"></i></span>
+                            </div>
+                            <div class="camera-badge" id="cameraBadge">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                        </div>
+
+                        <!-- নাম, ইমেইল ও বায়ো -->
+                        <h2 class="user-name" id="displayUserName">লোড হচ্ছে...</h2>
+                        <p class="user-email" id="displayUserEmail">---</p>
+                        <p class="user-bio" id="displayUserBio">কোনো বায়ো যোগ করা হয়নি।</p>
+
+                        <button class="btn-edit-profile" id="openEditProfileBtn" type="button">
+                            <i class="fa-solid fa-pen"></i>
+                            <span>প্রোফাইল এডিট</span>
+                        </button>
+                    </div>
+                </section>
             </div>
 
-            <!-- নাম ও ইমেইল -->
-            <h2 class="user-name" id="displayUserName">লোড হচ্ছে...</h2>
-            <p class="user-email" id="displayUserEmail">---</p>
-            <p class="user-bio" id="displayUserBio">কোনো বায়ো যোগ করা হয়নি।</p>
-            
-            <button class="btn-edit-profile" id="openEditProfileBtn">
-                <i class="fa-solid fa-pen"></i> প্রোফাইল এডিট
-            </button>
-
-            <!-- ৩টি প্রয়োজনীয় স্ট্যাটিস্টিক্স -->
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <div class="stat-value" id="userXpCount">০</div>
-                    <div class="stat-label">XP পয়েন্ট</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="userStreakCount">১২ 🔥</div>
-                    <div class="stat-label">স্ট্রিক (দিন)</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="displayUserLevel">N5</div>
-                    <div class="stat-label">টার্গেট লেভেল</div>
-                </div>
+            <!-- দরকারি অপশনস -->
+            <div class="section-label" id="ownProfileLabel">
+                <span class="flag-mini-bar" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+                <span>অ্যাকাউন্ট ও সেটিংস</span>
             </div>
-        </div>
 
-        <!-- দরকারি অপশনস -->
-        <div class="menu-list" id="ownProfileMenus">
-            <a href="admin.html" class="menu-item" id="adminOption" style="display: none;">
-                <div class="menu-left">
-                    <div class="menu-icon-wrap" style="background:#E8F5FD; color:#0284C7;">
-                        <i class="fa-solid fa-sliders"></i>
+            <div class="menu-list" id="ownProfileMenus">
+                <a href="admin.html" class="menu-item" id="adminOption" style="display: none;">
+                    <div class="menu-left">
+                        <div class="menu-icon-wrap" style="background:#E8F5FD; color:#0284C7;">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <span>কন্ট্রোল প্যানেল</span>
                     </div>
-                    <span>কন্ট্রোল প্যানেল</span>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color: #CBD5E1; font-size: 11px;"></i>
-            </a>
+                    <span class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
 
-            <a href="leaderboard.html" class="menu-item">
-                <div class="menu-left">
-                    <div class="menu-icon-wrap" style="background:#FFF4E8; color:#F2994A;">
-                        <i class="fa-solid fa-trophy"></i>
+                <a href="leaderboard.html" class="menu-item">
+                    <div class="menu-left">
+                        <div class="menu-icon-wrap" style="background:#FFF4E8; color:#EA580C;">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <span>লিডারবোর্ড র‍্যাঙ্কিং</span>
                     </div>
-                    <span>লিডারবোর্ড র‍্যাঙ্কিং</span>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color: #CBD5E1; font-size: 11px;"></i>
-            </a>
+                    <span class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
 
-            <button class="menu-item" id="openPolicyBtn" type="button">
-                <div class="menu-left">
-                    <div class="menu-icon-wrap" style="background:#F5EDFA; color:#9B51E0;">
-                        <i class="fa-solid fa-shield-halved"></i>
+                <button class="menu-item" id="openPolicyBtn" type="button">
+                    <div class="menu-left">
+                        <div class="menu-icon-wrap" style="background:#F5EDFA; color:#9B51E0;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span>গোপনীয়তা নীতি</span>
                     </div>
-                    <span>গোপনীয়তা নীতি</span>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color: #CBD5E1; font-size: 11px;"></i>
+                    <span class="menu-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </button>
+            </div>
+
+            <!-- লগআউট বাটন -->
+            <button class="logout-btn" id="logoutBtn" type="button">
+                <i class="fa-solid fa-power-off"></i>
+                <span>লগআউট</span>
             </button>
-        </div>
+        </main>
 
-        <button class="logout-btn" id="logoutBtn">
-            <i class="fa-solid fa-power-off"></i> লগআউট
-        </button>
-    </main>
+        <!-- ৩-বাটনের বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </nav>
+    </div>
 
     <!-- প্রোফাইল এডিট মডাল -->
     <div class="modal-overlay" id="editProfileModal">
         <div class="modal-card">
             <div class="modal-head">
                 <h3>প্রোফাইল তথ্য আপডেট</h3>
-                <button class="close-btn" id="closeEditProfileBtn">&times;</button>
+                <button class="close-btn" id="closeEditProfileBtn" type="button">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="editProfileForm">
                     <div class="form-group">
-                        <label>নাম</label>
+                        <label for="editName">নাম</label>
                         <input type="text" class="form-input" id="editName" required placeholder="আপনার নাম">
                     </div>
 
                     <div class="form-group">
-                        <label>বায়ো (Bio)</label>
-                        <input type="text" class="form-input" id="editBio" maxlength="80" placeholder="যেমন: JLPT N5 পরীক্ষার্থী">
-                    </div>
-
-                    <div class="form-group">
-                        <label>টার্গেট লেভেল</label>
-                        <select class="form-select" id="editLevel">
-                            <option value="N5">N5 (বিগিনার)</option>
-                            <option value="N4">N4 (এলিমেন্টারি)</option>
-                            <option value="N3">N3 (ইন্টারমিডিয়েট)</option>
-                        </select>
+                        <label for="editBio">বায়ো (Bio)</label>
+                        <input type="text" class="form-input" id="editBio" maxlength="80" placeholder="যেমন: জাপানি ভাষা শিখছি">
                     </div>
 
                     <button type="submit" class="btn-submit" id="saveProfileBtn">সংরক্ষণ করুন</button>
@@ -408,13 +840,32 @@
         <div class="modal-card">
             <div class="modal-head">
                 <h3>গোপনীয়তা নীতি</h3>
-                <button class="close-btn" id="closePolicyBtn">&times;</button>
+                <button class="close-btn" id="closePolicyBtn" type="button">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="font-size: 12.5px; color: #475569; line-height: 1.6; margin-bottom: 12px;">
-                    KOTOBA প্ল্যাটফর্মে অ্যাকাউন্ট খোলার সময় সংগৃহীত তথ্য কেবল পড়াশোনার অগ্রগতি (XP), লিডারবোর্ড এবং ইউজার প্রোফাইল বজায় রাখতে ব্যবহার করা হয়। আপনার ডেটা ক্লাউড ডাটাবেসে সুরক্ষিতভাবে সংরক্ষিত থাকে।
+                <p style="font-size: 13px; color: #334155; line-height: 1.65; margin-bottom: 14px; font-weight: 500;">
+                    KOTOBA প্ল্যাটফর্মে অ্যাকাউন্ট খোলার সময় সংগৃহীত তথ্য কেবল পড়াশোনার অগ্রগতি, লিডারবোর্ড এবং ইউজার প্রোফাইল বজায় রাখতে ব্যবহার করা হয়। আপনার ডেটা ক্লাউড ডাটাবেসে সুরক্ষিতভাবে সংরক্ষিত থাকে।
                 </p>
-                <button class="btn-submit" id="closePolicyBottomBtn">বুঝেছি</button>
+                <button class="btn-submit" id="closePolicyBottomBtn" type="button">বুঝেছি</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- লগআউট কনফার্মেশন মডাল -->
+    <div class="modal-overlay" id="logoutConfirmModal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3>লগআউট নিশ্চিত করুন</h3>
+                <button class="close-btn" id="closeLogoutModalBtn" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 13.5px; color: #334155; font-weight: 600; line-height: 1.55;">
+                    আপনি কি সত্যিই আপনার KOTOBA অ্যাকাউন্ট থেকে লগআউট করতে চান?
+                </p>
+                <div class="modal-btn-row">
+                    <button type="button" class="btn-secondary" id="cancelLogoutBtn">বাতিল</button>
+                    <button type="button" class="btn-danger" id="confirmLogoutBtn">হ্যাঁ, লগআউট</button>
+                </div>
             </div>
         </div>
     </div>
@@ -426,35 +877,14 @@
                 <img id="imageToCrop" src="" alt="Crop">
             </div>
             <div class="crop-actions">
-                <button style="background: none; border: none; color: var(--text-muted); font-weight: 700; cursor: pointer;" id="btnCancelCrop">বাতিল</button>
-                <button style="background: var(--teal-primary); color: #fff; border: none; padding: 7px 18px; border-radius: 8px; font-weight: 700; cursor: pointer;" id="btnSaveCrop">সেভ</button>
+                <button type="button" class="btn-secondary" style="padding: 7px 16px;" id="btnCancelCrop">বাতিল</button>
+                <button type="button" class="btn-submit" style="width: auto; margin-top: 0; padding: 7px 20px;" id="btnSaveCrop">সেভ</button>
             </div>
         </div>
     </div>
 
-    <!-- বটম বার -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-item">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-item">
-            <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-item active">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+    <!-- টোস্ট নোটিফিকেশন -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
     <!-- 0-Latency Local Cache Engine -->
     <script>
@@ -467,36 +897,32 @@
                 const cachedName = localStorage.getItem("kotoba_cached_user_name");
                 const cachedEmail = localStorage.getItem("kotoba_cached_user_email");
                 const cachedBio = localStorage.getItem("kotoba_cached_user_bio");
-                const cachedLevel = localStorage.getItem("kotoba_cached_user_level");
-                const cachedXp = localStorage.getItem("kotoba_cached_user_xp");
-                const cachedStreak = localStorage.getItem("kotoba_cached_user_streak");
                 const cachedAvatar = localStorage.getItem("kotoba_cached_user_avatar");
 
+                const nameEl = document.getElementById("displayUserName");
+                const editNameEl = document.getElementById("editName");
+                const emailEl = document.getElementById("displayUserEmail");
+                const bioEl = document.getElementById("displayUserBio");
+                const editBioEl = document.getElementById("editBio");
+                const avatarEl = document.getElementById("avatarContainer");
+
                 if (cachedName) {
-                    document.getElementById("displayUserName").innerText = cachedName;
-                    document.getElementById("editName").value = cachedName;
+                    if (nameEl) nameEl.innerText = cachedName;
+                    if (editNameEl) editNameEl.value = cachedName;
                 }
-                if (cachedEmail) {
-                    document.getElementById("displayUserEmail").innerText = cachedEmail;
+                if (cachedEmail && emailEl) {
+                    emailEl.innerText = cachedEmail;
                 }
                 if (cachedBio !== null) {
-                    document.getElementById("displayUserBio").innerText = cachedBio || "কোনো বায়ো যোগ করা হয়নি।";
-                    document.getElementById("editBio").value = cachedBio;
+                    if (bioEl) bioEl.innerText = cachedBio || "কোনো বায়ো যোগ করা হয়নি।";
+                    if (editBioEl) editBioEl.value = cachedBio;
                 }
-                if (cachedLevel) {
-                    document.getElementById("displayUserLevel").innerText = cachedLevel;
-                    document.getElementById("editLevel").value = cachedLevel;
-                }
-                if (cachedXp !== null) {
-                    document.getElementById("userXpCount").innerText = cachedXp;
-                }
-                if (cachedStreak !== null) {
-                    document.getElementById("userStreakCount").innerText = `${cachedStreak} 🔥`;
-                }
-                if (cachedAvatar) {
-                    document.getElementById("avatarContainer").innerHTML = `<img src="${cachedAvatar}" alt="Avatar">`;
-                } else if (cachedName) {
-                    document.getElementById("avatarContainer").innerHTML = cachedName.trim().charAt(0).toUpperCase();
+                if (avatarEl) {
+                    if (cachedAvatar) {
+                        avatarEl.innerHTML = `<img src="${cachedAvatar}" alt="Avatar">`;
+                    } else if (cachedName) {
+                        avatarEl.innerHTML = cachedName.trim().charAt(0).toUpperCase();
+                    }
                 }
             }
         })();
@@ -533,11 +959,13 @@
         let cropper = null;
         let targetDocId = null;
         let unsubscribeLiveListener = null;
+        let toastTimeout = null;
 
         const avatarTrigger = document.getElementById("avatarTrigger");
         const avatarContainer = document.getElementById("avatarContainer");
         const cameraBadge = document.getElementById("cameraBadge");
         const imageInput = document.getElementById("imageInput");
+        const ownProfileLabel = document.getElementById("ownProfileLabel");
         const ownProfileMenus = document.getElementById("ownProfileMenus");
         const logoutBtn = document.getElementById("logoutBtn");
 
@@ -550,6 +978,23 @@
         const openEditProfileBtn = document.getElementById("openEditProfileBtn");
         const closeEditProfileBtn = document.getElementById("closeEditProfileBtn");
         const editProfileForm = document.getElementById("editProfileForm");
+
+        const logoutConfirmModal = document.getElementById("logoutConfirmModal");
+        const closeLogoutModalBtn = document.getElementById("closeLogoutModalBtn");
+        const cancelLogoutBtn = document.getElementById("cancelLogoutBtn");
+        const confirmLogoutBtn = document.getElementById("confirmLogoutBtn");
+
+        const toastBanner = document.getElementById("toastBanner");
+
+        function showToast(message) {
+            if (!toastBanner) return;
+            toastBanner.textContent = message;
+            toastBanner.classList.add("show");
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBanner.classList.remove("show");
+            }, 2800);
+        }
 
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
@@ -574,6 +1019,7 @@
                 cameraBadge.style.display = "none";
                 avatarTrigger.style.cursor = "default";
                 openEditProfileBtn.style.display = "none";
+                if (ownProfileLabel) ownProfileLabel.style.display = "none";
                 ownProfileMenus.style.display = "none";
                 logoutBtn.style.display = "none";
             } else {
@@ -581,11 +1027,13 @@
                 cameraBadge.style.display = "flex";
                 avatarTrigger.style.cursor = "pointer";
                 openEditProfileBtn.style.display = "inline-flex";
-                ownProfileMenus.style.display = "block";
+                if (ownProfileLabel) ownProfileLabel.style.display = "flex";
+                ownProfileMenus.style.display = "flex";
                 logoutBtn.style.display = "flex";
 
                 if (myEmail === OWNER_EMAIL.toLowerCase()) {
-                    document.getElementById("adminOption").style.display = "flex";
+                    const adminOpt = document.getElementById("adminOption");
+                    if (adminOpt) adminOpt.style.display = "flex";
                 }
             }
 
@@ -613,26 +1061,27 @@
             const name = data.userName || data.name || (data.email ? data.email.split("@")[0] : "শিক্ষার্থী");
             const email = data.email || docId;
             const bio = data.bio || "কোনো বায়ো যোগ করা হয়নি।";
-            const level = data.targetLevel || "N5";
-            const realXp = Number(data.xp !== undefined ? data.xp : (data.points !== undefined ? data.points : 0));
-            const streak = Number(data.streak || 12);
             const avatarUrl = data.photoBase64 || data.photoURL || null;
 
-            document.getElementById("displayUserName").innerText = name;
-            document.getElementById("displayUserEmail").innerText = email;
-            document.getElementById("displayUserBio").innerText = bio;
-            document.getElementById("displayUserLevel").innerText = level;
-            document.getElementById("userXpCount").innerText = isNaN(realXp) ? 0 : realXp;
-            document.getElementById("userStreakCount").innerText = `${streak} 🔥`;
+            const nameEl = document.getElementById("displayUserName");
+            const emailEl = document.getElementById("displayUserEmail");
+            const bioEl = document.getElementById("displayUserBio");
+            const editNameEl = document.getElementById("editName");
+            const editBioEl = document.getElementById("editBio");
 
-            document.getElementById("editName").value = name;
-            document.getElementById("editBio").value = data.bio || "";
-            document.getElementById("editLevel").value = level;
+            if (nameEl) nameEl.innerText = name;
+            if (emailEl) emailEl.innerText = email;
+            if (bioEl) bioEl.innerText = bio;
 
-            if (avatarUrl) {
-                avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Avatar">`;
-            } else {
-                avatarContainer.innerHTML = name.trim().charAt(0).toUpperCase();
+            if (editNameEl) editNameEl.value = name;
+            if (editBioEl) editBioEl.value = data.bio || "";
+
+            if (avatarContainer) {
+                if (avatarUrl) {
+                    avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Avatar">`;
+                } else {
+                    avatarContainer.innerHTML = name.trim().charAt(0).toUpperCase();
+                }
             }
 
             // Sync to local cache if user is viewing their own profile
@@ -640,9 +1089,6 @@
                 localStorage.setItem("kotoba_cached_user_name", name);
                 localStorage.setItem("kotoba_cached_user_email", email);
                 localStorage.setItem("kotoba_cached_user_bio", data.bio || "");
-                localStorage.setItem("kotoba_cached_user_level", level);
-                localStorage.setItem("kotoba_cached_user_xp", isNaN(realXp) ? 0 : realXp);
-                localStorage.setItem("kotoba_cached_user_streak", streak);
                 if (avatarUrl) {
                     localStorage.setItem("kotoba_cached_user_avatar", avatarUrl);
                 } else {
@@ -665,23 +1111,21 @@
             const updatedData = {
                 userName: document.getElementById("editName").value.trim(),
                 bio: document.getElementById("editBio").value.trim(),
-                targetLevel: document.getElementById("editLevel").value,
                 updatedAt: Date.now()
             };
 
             // Immediate optimistic local update
             document.getElementById("displayUserName").innerText = updatedData.userName;
             document.getElementById("displayUserBio").innerText = updatedData.bio || "কোনো বায়ো যোগ করা হয়নি।";
-            document.getElementById("displayUserLevel").innerText = updatedData.targetLevel;
             localStorage.setItem("kotoba_cached_user_name", updatedData.userName);
             localStorage.setItem("kotoba_cached_user_bio", updatedData.bio);
-            localStorage.setItem("kotoba_cached_user_level", updatedData.targetLevel);
 
             try {
                 await setDoc(doc(db, "users", currentUser.email.toLowerCase()), updatedData, { merge: true });
                 editProfileModal.style.display = "none";
+                showToast("প্রোফাইল সফলভাবে আপডেট হয়েছে!");
             } catch (err) {
-                alert("তথ্য আপডেট করতে সমস্যা হয়েছে!");
+                showToast("তথ্য আপডেট করতে সমস্যা হয়েছে!");
             } finally {
                 btn.innerText = "সংরক্ষণ করুন";
                 btn.disabled = false;
@@ -695,6 +1139,7 @@
         window.onclick = (e) => {
             if (e.target === policyModal) policyModal.style.display = "none";
             if (e.target === editProfileModal) editProfileModal.style.display = "none";
+            if (e.target === logoutConfirmModal) logoutConfirmModal.style.display = "none";
         };
 
         avatarTrigger.onclick = () => {
@@ -745,27 +1190,37 @@
                 }, { merge: true });
 
                 if (cropper) cropper.destroy();
-            } catch(e) {
-                alert("ছবি সেভ করা যায়নি!");
+                showToast("প্রোফাইল ছবি আপডেট হয়েছে!");
+            } catch (e) {
+                showToast("ছবি সেভ করা যায়নি!");
             } finally {
                 btn.innerText = "সেভ";
                 btn.disabled = false;
             }
         };
 
-        logoutBtn.onclick = async () => {
-            if (confirm("লগআউট করতে চান?")) {
-                localStorage.removeItem("kotoba_cached_user_name");
-                localStorage.removeItem("kotoba_cached_user_email");
-                localStorage.removeItem("kotoba_cached_user_bio");
-                localStorage.removeItem("kotoba_cached_user_level");
-                localStorage.removeItem("kotoba_cached_user_xp");
-                localStorage.removeItem("kotoba_cached_user_streak");
-                localStorage.removeItem("kotoba_cached_user_avatar");
+        // Logout Modal Flow (Replaces native confirm)
+        logoutBtn.onclick = () => {
+            logoutConfirmModal.style.display = "flex";
+        };
 
-                await signOut(auth);
-                window.location.href = "login.html";
-            }
+        closeLogoutModalBtn.onclick = () => logoutConfirmModal.style.display = "none";
+        cancelLogoutBtn.onclick = () => logoutConfirmModal.style.display = "none";
+
+        confirmLogoutBtn.onclick = async () => {
+            confirmLogoutBtn.innerText = "লগআউট হচ্ছে...";
+            confirmLogoutBtn.disabled = true;
+
+            localStorage.removeItem("kotoba_cached_user_name");
+            localStorage.removeItem("kotoba_cached_user_email");
+            localStorage.removeItem("kotoba_cached_user_bio");
+            localStorage.removeItem("kotoba_cached_user_level");
+            localStorage.removeItem("kotoba_cached_user_xp");
+            localStorage.removeItem("kotoba_cached_user_streak");
+            localStorage.removeItem("kotoba_cached_user_avatar");
+
+            await signOut(auth);
+            window.location.href = "login.html";
         };
     </script>
 </body>

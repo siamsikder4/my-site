@@ -583,10 +583,10 @@
         /* 9. DARK NEO-BRUTALIST FOOTER */
         .site-footer {
             margin-top: 28px;
-            background-color: var(--ink);
+            background-color: #111827;
             color: #FFFFFF;
             border-top: 2px solid var(--ink);
-            padding-bottom: 92px; /* Clears fixed bottom navigation cleanly */
+            padding-bottom: 110px; /* Clears fixed 3-button bottom navigation cleanly */
         }
 
         .footer-flag-stripe {
@@ -598,38 +598,61 @@
         .footer-flag-stripe span:first-child {
             width: 50%;
             height: 100%;
-            background: var(--bd-red);
+            background: var(--bd-green);
         }
 
         .footer-flag-stripe span:last-child {
             width: 50%;
             height: 100%;
-            background: var(--bd-green);
+            background: var(--bd-red);
         }
 
         .footer-inner {
-            padding: 22px 18px 18px;
+            padding: 24px 18px 20px;
         }
 
-        .footer-top {
+        .footer-brand-card {
+            background: #1E293B;
+            border: 2px solid #000000;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 4px 4px 0 var(--bd-green);
+            margin-bottom: 18px;
+        }
+
+        .footer-brand-header {
             display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
+            align-items: center;
             gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            margin-bottom: 16px;
+            margin-bottom: 10px;
+        }
+
+        .footer-kanji-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            box-shadow: 2.5px 2.5px 0 #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            flex-shrink: 0;
         }
 
         .footer-brand-title {
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 6px;
+            flex-wrap: wrap;
         }
 
         .footer-brand-title strong {
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 900;
             letter-spacing: -0.2px;
             color: #FFFFFF;
@@ -645,65 +668,170 @@
             background: rgba(0, 106, 78, 0.25);
         }
 
+        .footer-jpbd-pill.bd {
+            border-color: #F87171;
+            color: #F87171;
+            background: rgba(200, 16, 46, 0.25);
+        }
+
         .footer-tagline {
             font-size: 12.5px;
             color: #CBD5E1;
-            line-height: 1.5;
-            max-width: 270px;
+            line-height: 1.55;
+            font-weight: 500;
         }
 
-        .scroll-top-btn {
-            background: #1C1F24;
+        /* 2-Column Quick Links Grid */
+        .footer-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .footer-col-card {
+            background: #1E293B;
+            border: 2px solid #000000;
+            border-radius: 14px;
+            padding: 14px 12px;
+            box-shadow: 3px 3px 0 #000000;
+        }
+
+        .footer-col-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-col-title .dot-green {
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: #34D399;
+            display: inline-block;
+        }
+
+        .footer-col-title .dot-red {
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: #F87171;
+            display: inline-block;
+        }
+
+        .footer-col-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .footer-col-list a {
+            text-decoration: none;
+            color: #CBD5E1;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .footer-col-list a:hover {
+            color: #FFFFFF;
+            transform: translateX(2px);
+        }
+
+        /* Social & Community Row */
+        .footer-social-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            background: #1E293B;
+            border: 2px solid #000000;
+            border-radius: 12px;
+        }
+
+        .footer-social-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #E2E8F0;
+        }
+
+        .footer-social-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-brutal-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: #111827;
             color: #FFFFFF;
             border: 1.5px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 2.5px 2.5px 0 var(--bd-red);
-            border-radius: 9px;
-            padding: 7px 11px;
-            font-size: 11.5px;
-            font-weight: 800;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: transform 0.15s ease, background-color 0.2s ease;
+            box-shadow: 2px 2px 0 #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 14px;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        .scroll-top-btn:active {
+        .social-brutal-btn:hover {
+            background: var(--bd-green);
+            border-color: #FFFFFF;
+            transform: translate(-1px, -1px);
+        }
+
+        .social-brutal-btn:active {
             transform: translate(1px, 1px);
         }
 
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .footer-link-pill {
-            text-decoration: none;
-            color: #E2E8F0;
-            background: #1B1E23;
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 11.5px;
-            font-weight: 700;
-            transition: border-color 0.15s ease, color 0.15s ease;
-        }
-
-        .footer-link-pill:hover {
-            border-color: var(--bd-green);
-            color: #FFFFFF;
-        }
-
+        /* Footer Bottom Bar */
         .footer-bottom {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.14);
             font-size: 11.5px;
             color: #94A3B8;
             font-weight: 600;
         }
 
-        /* 10. FIXED BOTTOM NAVIGATION BAR */
+        .scroll-top-btn {
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            box-shadow: 2.5px 2.5px 0 var(--bd-green);
+            border-radius: 9px;
+            padding: 6px 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .scroll-top-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--bd-green);
+        }
+
+        /* 10. FIXED 3-BUTTON BOTTOM NAVIGATION BAR */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -713,30 +841,36 @@
             max-width: 480px;
             background: var(--bg-white);
             border-top: 2px solid var(--ink);
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            padding: 8px 8px 14px;
+            padding: 10px 16px 14px;
             z-index: 200;
+        }
+
+        .bottom-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            justify-content: center;
+            gap: 4px;
             text-decoration: none;
-            color: #6B7280;
-            font-size: 10.5px;
+            color: #4B5563;
+            font-size: 11px;
             font-weight: 700;
-            min-width: 56px;
-            padding: 5px 8px;
-            border-radius: 10px;
-            border: 1.5px solid transparent;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
             transition: all 0.15s ease;
         }
 
-        .nav-item i, .nav-item .nav-kana {
+        .nav-item i {
             font-size: 17px;
             height: 19px;
             display: flex;
@@ -744,11 +878,15 @@
             justify-content: center;
         }
 
+        .nav-item:active {
+            transform: translateY(1px);
+        }
+
         .nav-item.active {
             color: var(--bd-red);
             background: #FFF0F2;
-            border: 1.5px solid var(--ink);
-            box-shadow: 2px 2px 0 var(--bd-green);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
             font-weight: 800;
         }
     </style>
@@ -768,16 +906,6 @@
                         <span class="tag-jp">JP</span>
                         <span class="tag-bd">BD</span>
                     </div>
-                </div>
-            </div>
-            <div class="header-stats">
-                <div class="streak-pill" title="Daily Streak">
-                    <i class="fa-solid fa-fire fire-icon"></i>
-                    <span id="streakCountText">0</span>
-                </div>
-                <div class="xp-pill" title="XP Points">
-                    <i class="fa-solid fa-bolt xp-bolt-icon"></i>
-                    <span id="userXpText">0</span>
                 </div>
             </div>
         </header>
@@ -1017,62 +1145,93 @@
 
         </main>
 
-        <!-- ডার্ক নিও-ব্রুটালিস্ট ফুটার -->
+        <!-- আপগ্রেডেড ডার্ক নিও-ব্রুটালিস্ট ফুটার -->
         <footer class="site-footer">
             <div class="footer-flag-stripe" aria-hidden="true">
                 <span></span>
                 <span></span>
             </div>
             <div class="footer-inner">
-                <div class="footer-top">
-                    <div>
-                        <div class="footer-brand-title">
-                            <strong>KOTOBA</strong>
-                            <span class="footer-jpbd-pill">JP · BD</span>
+                <!-- Brand Card -->
+                <div class="footer-brand-card">
+                    <div class="footer-brand-header">
+                        <div class="footer-kanji-mark" aria-hidden="true">言葉</div>
+                        <div>
+                            <div class="footer-brand-title">
+                                <strong>KOTOBA</strong>
+                                <span class="footer-jpbd-pill">JP</span>
+                                <span class="footer-jpbd-pill bd">BD</span>
+                            </div>
                         </div>
-                        <p class="footer-tagline">বাংলাদেশ থেকে সহজ ও আধুনিক উপায়ে জাপানি ভাষা শিখুন।</p>
                     </div>
+                    <p class="footer-tagline">বাংলাদেশ থেকে জাপানি ভাষা শেখার সহজ ও আধুনিক প্ল্যাটফর্ম।</p>
+                </div>
+
+                <!-- 2-Column Quick Links -->
+                <div class="footer-links-grid">
+                    <div class="footer-col-card">
+                        <div class="footer-col-title">
+                            <span class="dot-green"></span>
+                            <span>শেখার বিভাগ</span>
+                        </div>
+                        <ul class="footer-col-list">
+                            <li><a href="alphabet.html">বর্ণমালা (Kana)</a></li>
+                            <li><a href="kanji.html">Kanji (字)</a></li>
+                            <li><a href="n5-grammar.html">Bunpou (文法)</a></li>
+                            <li><a href="n5-vocab.html">Vocab (語)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col-card">
+                        <div class="footer-col-title">
+                            <span class="dot-red"></span>
+                            <span>রিসোর্স ও লেভেল</span>
+                        </div>
+                        <ul class="footer-col-list">
+                            <li><a href="n4-vocab.html">N4 Vocab</a></li>
+                            <li><a href="n4kanji.html">N4 Kanji</a></li>
+                            <li><a href="mock-test.html">Past Papers</a></li>
+                            <li><a href="appendices.html">Appendices</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social & Community Row -->
+                <div class="footer-social-row">
+                    <span class="footer-social-label">কমিউনিটিতে যুক্ত হোন</span>
+                    <div class="footer-social-btns">
+                        <a href="#" class="social-brutal-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-brutal-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-brutal-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Bottom Copyright & Scroll Top -->
+                <div class="footer-bottom">
+                    <span>© 2026 KOTOBA • Made in BD 🇧🇩</span>
                     <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
                         উপরে যান &uarr;
                     </button>
                 </div>
-
-                <div class="footer-links">
-                    <a href="#n5-section" class="footer-link-pill">N5</a>
-                    <a href="#n4-section" class="footer-link-pill">N4</a>
-                    <a href="mock-test.html" class="footer-link-pill">Past Papers</a>
-                    <a href="alphabet.html" class="footer-link-pill">Kana</a>
-                </div>
-
-                <div class="footer-bottom">
-                    <span>© 2026 KOTOBA BD</span>
-                    <span>🇧🇩 &times; 🇯🇵</span>
-                </div>
             </div>
         </footer>
 
-        <!-- বটম ন্যাভিগেশন বার -->
-        <nav class="bottom-nav">
-            <a href="index.html" class="nav-item active">
-                <i class="fa-solid fa-house"></i>
-                <span>Home</span>
-            </a>
-            <a href="leaderboard.html" class="nav-item">
-                <i class="fa-regular fa-calendar-check"></i>
-                <span>Path</span>
-            </a>
-            <a href="speak.html" class="nav-item">
-                <i class="fa-solid fa-bars-staggered"></i>
-                <span>Speak</span>
-            </a>
-            <a href="alphabet.html" class="nav-item">
-                <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-                <span>Kana</span>
-            </a>
-            <a href="profile.html" class="nav-item">
-                <i class="fa-regular fa-user"></i>
-                <span>Profile</span>
-            </a>
+        <!-- ৩-বাটনের বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
         </nav>
     </div>
 
@@ -1117,25 +1276,32 @@
             const xpEl = document.getElementById("userXpText");
             const streakEl = document.getElementById("streakCountText");
 
-            if (cachedXp !== null) {
-                animateRollingNumber(xpEl, cachedXp, 900);
-            } else {
-                animateRollingNumber(xpEl, 0, 400);
+            if (xpEl) {
+                if (cachedXp !== null) {
+                    animateRollingNumber(xpEl, cachedXp, 900);
+                } else {
+                    animateRollingNumber(xpEl, 0, 400);
+                }
             }
 
-            if (cachedStreak !== null) {
-                animateRollingNumber(streakEl, cachedStreak, 700);
-            } else {
-                animateRollingNumber(streakEl, 12, 700);
+            if (streakEl) {
+                if (cachedStreak !== null) {
+                    animateRollingNumber(streakEl, cachedStreak, 700);
+                } else {
+                    animateRollingNumber(streakEl, 12, 700);
+                }
             }
 
-            if (cachedLogo) {
-                document.getElementById("mainAppLogo").src = cachedLogo;
+            const logoEl = document.getElementById("mainAppLogo");
+            if (cachedLogo && logoEl) {
+                logoEl.src = cachedLogo;
             }
             if (cachedAlert) {
                 const alertEl = document.getElementById("homeGlobalAlert");
-                alertEl.style.display = "block";
-                alertEl.innerText = cachedAlert;
+                if (alertEl) {
+                    alertEl.style.display = "block";
+                    alertEl.innerText = cachedAlert;
+                }
             }
         })();
     </script>
@@ -1250,14 +1416,18 @@
                         const streakDays = Number(data.streak || 12);
 
                         // ক্যাশ মানের সাথে পার্থক্য থাকলে অ্যানিমেট করে নতুন মানে যাবে
-                        const prevXp = parseInt(userXpText.innerText) || 0;
-                        if (prevXp !== realXp) {
-                            animateRollingNumber(userXpText, realXp, 800);
+                        if (userXpText) {
+                            const prevXp = parseInt(userXpText.innerText) || 0;
+                            if (prevXp !== realXp) {
+                                animateRollingNumber(userXpText, realXp, 800);
+                            }
                         }
 
-                        const prevStreak = parseInt(streakCountText.innerText) || 0;
-                        if (prevStreak !== streakDays) {
-                            animateRollingNumber(streakCountText, streakDays, 600);
+                        if (streakCountText) {
+                            const prevStreak = parseInt(streakCountText.innerText) || 0;
+                            if (prevStreak !== streakDays) {
+                                animateRollingNumber(streakCountText, streakDays, 600);
+                            }
                         }
 
                         localStorage.setItem("kotoba_cached_user_xp", realXp);
@@ -1266,7 +1436,7 @@
                 }, (error) => {
                     console.warn("Live XP sync error:", error);
                 });
-            } else {
+            } else if (userXpText) {
                 const fallbackXp = localStorage.getItem("kotoba_cached_user_xp") || "0";
                 animateRollingNumber(userXpText, fallbackXp, 600);
             }

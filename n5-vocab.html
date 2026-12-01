@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Hind+Siliguri:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Hind+Siliguri:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- OneSignal SDK -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -29,23 +29,25 @@
 
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
+            --bg-outer: #F2F4F7;
+            --bg-canvas: #F9FAFB;
             --surface-card: #FFFFFF;
-            --text-dark: #1E252D;
-            --text-muted: #8E9AAB;
+            --ink: #111827;
+            --text-muted: #525B66;
 
-            --teal-primary: #00A896;
-            --teal-soft: #E3F8F2;
-            --blue-primary: #2D9CDB;
-            --blue-soft: #E8F5FD;
-            --pink-accent: #EB5757;
-            --pink-soft: #FEECEF;
+            /* Bangladesh & Japan Neo-Brutalist Accents */
+            --bd-green: #006A4E;
+            --bd-red: #D91E36;
+            --soft-green: #E6F4F0;
+            --soft-red: #FDECEC;
+            --paper: #F4F1EA;
 
-            --border-soft: #EEF1F6;
-            --shadow-subtle: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
-            --shadow-float: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            /* Soft Pastel Card Tints */
+            --tint-mint: #E6F7F1;
+            --tint-blue: #EBF5FE;
+            --tint-purple: #F5EEFC;
+            --tint-pink: #FEEEEF;
+            --tint-orange: #FFF4E8;
         }
 
         * {
@@ -56,19 +58,49 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-dark);
-            padding-bottom: 100px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Mobile-first App Shell (480px centered on desktop) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(rgba(17, 24, 39, 0.11) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 24, 39, 0.08);
+            padding-bottom: 104px;
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
+        }
+
+        /* NEO-BRUTALIST LOADER OVERLAY */
         .loader-overlay {
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(244, 246, 249, 0.95);
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(249, 250, 251, 0.96);
             backdrop-filter: blur(4px);
             display: flex;
             flex-direction: column;
@@ -84,46 +116,65 @@
             pointer-events: none;
         }
 
+        .loader-box {
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 24px 32px;
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         .book-loader {
             position: relative;
             width: 58px;
             height: 42px;
             perspective: 200px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .book-loader .cover-left {
             position: absolute;
-            left: 2px; top: 2px;
-            width: 27px; height: 38px;
-            border: 2px solid var(--teal-primary);
+            left: 2px;
+            top: 2px;
+            width: 27px;
+            height: 38px;
+            border: 2px solid var(--ink);
             border-right: none;
             border-radius: 4px 0 0 4px;
-            background: #ffffff;
+            background: var(--soft-green);
         }
 
         .book-loader .cover-right {
             position: absolute;
-            right: 2px; top: 2px;
-            width: 27px; height: 38px;
-            border: 2px solid var(--teal-primary);
+            right: 2px;
+            top: 2px;
+            width: 27px;
+            height: 38px;
+            border: 2px solid var(--ink);
             border-left: none;
             border-radius: 0 4px 4px 0;
-            background: #ffffff;
+            background: var(--soft-red);
         }
 
         .book-loader .spine {
             position: absolute;
-            left: 28px; top: 0;
-            width: 2px; height: 42px;
-            background: var(--teal-primary);
+            left: 28px;
+            top: 0;
+            width: 2px;
+            height: 42px;
+            background: var(--ink);
         }
 
         .book-loader .page {
             position: absolute;
-            width: 26px; height: 38px;
-            top: 2px; right: 3px;
-            border: 2px solid var(--blue-primary);
+            width: 26px;
+            height: 38px;
+            top: 2px;
+            right: 3px;
+            border: 2px solid var(--bd-green);
             border-left: none;
             border-radius: 0 4px 4px 0;
             background: #ffffff;
@@ -143,91 +194,175 @@
         .loading-text {
             font-family: 'Noto Sans JP', sans-serif;
             font-size: 14px;
-            font-weight: 700;
-            color: var(--teal-primary);
+            font-weight: 900;
+            color: var(--ink);
             letter-spacing: 0.8px;
         }
 
+        /* 1. STICKY NEO-BRUTALIST TOP BAR */
         .top-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 18px;
-            background: var(--bg-canvas);
+            padding: 12px 16px;
+            background: var(--surface-card);
+            border-bottom: 2px solid var(--ink);
             position: sticky;
             top: 0;
             z-index: 100;
+            gap: 10px;
         }
 
         .nav-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             cursor: pointer;
+            min-width: 0;
         }
 
         .back-btn {
             background: var(--surface-card);
-            color: var(--text-dark);
+            color: var(--ink);
             width: 38px;
             height: 38px;
-            border-radius: 50%;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--border-soft);
-            font-size: 13px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: transform 0.15s ease;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            font-size: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            flex-shrink: 0;
         }
-        .back-btn:active { transform: scale(0.92); }
+
+        .nav-left:active .back-btn {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
 
         .nav-title {
-            font-weight: 800;
+            font-weight: 900;
             font-size: 15.5px;
-            color: var(--text-dark);
+            color: var(--ink);
+            letter-spacing: -0.2px;
+            white-space: nowrap;
         }
 
         .nav-right {
             font-size: 11px;
-            font-weight: 700;
-            color: var(--teal-primary);
-            background: var(--teal-soft);
-            padding: 5px 12px;
-            border-radius: 20px;
+            font-weight: 800;
+            color: var(--bd-green);
+            background: var(--soft-green);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 5px 10px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 5px;
-            max-width: 170px;
+            max-width: 155px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .main-container {
-            padding: 6px 18px 24px;
-            max-width: 440px;
-            margin: 0 auto;
+            padding: 16px 16px 24px;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Mini Bangladesh Flag Pill */
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 28px;
+            height: 6px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 24, 39, 0.28);
+            flex-shrink: 0;
+        }
+
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        /* 2. LESSON GRID HEADER BANNER */
+        .grid-hero-wrap {
+            padding-right: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
         }
 
         .grid-header-wrap {
-            text-align: center;
-            margin-bottom: 16px;
+            position: relative;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            overflow: hidden;
+        }
+
+        .grid-watermark {
+            position: absolute;
+            right: 4px;
+            top: -10px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+            font-size: 92px;
+            line-height: 1;
+            color: rgba(17, 24, 39, 0.045);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .grid-hero-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-hero-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--bd-green);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
         }
 
         .main-category-title {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 3px;
+            position: relative;
+            z-index: 1;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
         }
 
         .sub-category-desc {
-            font-size: 12px;
+            position: relative;
+            z-index: 1;
+            font-size: 12.5px;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
+        /* 2-COLUMN NEO-BRUTALIST LESSON GRID */
         .lesson-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -236,18 +371,29 @@
 
         .lesson-card {
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 18px;
-            padding: 16px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 14px 13px;
             cursor: pointer;
-            box-shadow: var(--shadow-subtle);
-            transition: transform 0.15s ease, border-color 0.15s ease;
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 122px;
         }
 
         .lesson-card:active {
-            transform: scale(0.96);
+            transform: translate(2px, 2px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
         }
+
+        .lesson-card.tint-0 { background-color: var(--tint-mint); }
+        .lesson-card.tint-1 { background-color: var(--tint-blue); }
+        .lesson-card.tint-2 { background-color: var(--tint-purple); }
+        .lesson-card.tint-3 { background-color: var(--tint-pink); }
+        .lesson-card.tint-4 { background-color: var(--tint-orange); }
 
         .card-top {
             display: flex;
@@ -257,30 +403,36 @@
         }
 
         .l-badge {
-            background: var(--blue-soft);
-            color: var(--blue-primary);
-            font-size: 10px;
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 1.5px solid var(--ink);
+            font-size: 10.5px;
             font-weight: 800;
             padding: 3px 8px;
-            border-radius: 8px;
+            border-radius: 7px;
+            letter-spacing: 0.3px;
         }
 
         .kanji-lesson-tag {
             font-family: 'Noto Sans JP', sans-serif;
-            font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 700;
+            font-size: 11.5px;
+            color: var(--ink);
+            background: var(--surface-card);
+            border: 1.5px solid var(--ink);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 800;
         }
 
         .card-lesson-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--ink);
             margin-bottom: 3px;
         }
 
         .card-lesson-desc {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             font-weight: 600;
             line-height: 1.35;
@@ -290,10 +442,22 @@
             display: flex;
             justify-content: flex-end;
             margin-top: 10px;
-            color: #CBD5E1;
+        }
+
+        .card-arrow-box {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--surface-card);
+            border: 1.5px solid var(--ink);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 11px;
         }
 
+        /* 3. DETAIL VIEW (FLASHCARD & TABLE) */
         .detail-view {
             display: none;
         }
@@ -302,13 +466,15 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 8px;
             margin-bottom: 14px;
         }
 
         .fc-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 17.5px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.2px;
         }
 
         .fc-tools {
@@ -316,34 +482,47 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            padding: 0 4px;
         }
 
         .fc-tool-btn {
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            width: 38px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             height: 38px;
-            border-radius: 50%;
-            display: flex;
+            padding: 0 14px;
+            border-radius: 10px;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-dark);
-            font-size: 14px;
+            gap: 6px;
+            color: var(--ink);
+            font-size: 12.5px;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: all 0.15s;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
 
         .fc-tool-btn:active {
-            transform: scale(0.92);
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .fc-tool-btn.speak-tool {
+            background: var(--soft-green);
+            color: var(--bd-green);
+        }
+
+        /* 3D FLASHCARD WITH DOUBLE-LAYER GREEN+RED NEO-BRUTALIST SHADOW */
+        .flashcard-stage-wrap {
+            padding-right: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
 
         .flashcard-container {
             perspective: 1200px;
             width: 100%;
-            height: 250px;
-            margin-bottom: 16px;
+            height: 256px;
             cursor: pointer;
         }
 
@@ -352,9 +531,9 @@
             width: 100%;
             height: 100%;
             text-align: center;
-            transition: transform 0.6s cubic-bezier(0.34, 1.35, 0.64, 1);
+            transition: transform 0.58s cubic-bezier(0.34, 1.35, 0.64, 1);
             transform-style: preserve-3d;
-            border-radius: 24px;
+            border-radius: 18px;
         }
 
         .flashcard-container.flipped .flashcard-inner {
@@ -367,41 +546,42 @@
             height: 100%;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 24px;
+            border-radius: 18px;
             background: var(--surface-card);
-            border: 1.5px solid var(--border-soft);
+            border: 2px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 24px 16px;
-            box-shadow: var(--shadow-subtle);
             box-sizing: border-box;
-            transition: all 0.25s ease;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .flashcard-front {
-            border-top: 5px solid var(--teal-primary);
+            border-top: 6px solid var(--bd-green);
         }
 
         .flashcard-back {
             transform: rotateY(180deg);
-            background: #FAFCFE;
-            border-top: 5px solid var(--blue-primary);
+            background: #FCFDFD;
+            border-top: 6px solid var(--bd-red);
         }
 
+        /* Orange Neo-Brutalist Highlight State */
         .flashcard-container.is-highlighted .flashcard-face {
-            border-color: #FED7AA !important;
-            border-top-color: #F97316 !important;
-            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.1) !important;
-            background: #FFFBF7 !important;
+            background: #FFF7ED !important;
+            border-color: var(--ink) !important;
+            border-top-color: #EA580C !important;
+            box-shadow: 4px 4px 0 #F97316, 8px 8px 0 var(--ink) !important;
         }
 
         .fc-jp-text {
             font-family: 'Noto Sans JP', sans-serif;
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--ink);
             line-height: 1.25;
             margin-bottom: 6px;
             padding: 0 10px;
@@ -409,23 +589,27 @@
         }
 
         .fc-meaning-text {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--teal-primary);
-            margin-bottom: 4px;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--bd-green);
+            margin-bottom: 6px;
             line-height: 1.3;
             padding: 0 10px;
         }
 
         .fc-ro-text {
-            font-size: 13px;
-            color: var(--text-muted);
-            font-weight: 700;
+            font-size: 13.5px;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-weight: 800;
         }
 
         .fc-tap-hint {
             position: absolute;
-            bottom: 16px;
+            bottom: 14px;
             font-size: 11px;
             color: var(--text-muted);
             display: flex;
@@ -436,76 +620,86 @@
 
         .fc-highlight-btn {
             position: absolute;
-            top: 16px;
-            left: 18px;
-            color: var(--text-muted);
-            background: #F1F5F9;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
+            top: 14px;
+            left: 14px;
+            color: var(--ink);
+            background: var(--surface-card);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 13px;
-            border: none;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.14s ease, background-color 0.15s ease;
+        }
+
+        .fc-highlight-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
         .fc-highlight-btn.active {
-            color: #ffffff;
+            color: #FFFFFF;
             background: #F97316;
-            box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
         }
 
         .fc-speaker-icon {
             position: absolute;
-            top: 16px;
-            right: 18px;
-            color: var(--teal-primary);
-            background: var(--teal-soft);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
+            top: 14px;
+            right: 14px;
+            color: var(--bd-green);
+            background: var(--soft-green);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 13px;
-            border: none;
             cursor: pointer;
-            transition: all 0.15s;
+            transition: transform 0.14s ease;
         }
 
         .fc-speaker-icon:active {
-            transform: scale(0.9);
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
+        /* NEO-BRUTALIST PROGRESS BAR & PREV/NEXT ARROWS */
         .fc-nav-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin: 18px 0 22px;
+            margin: 16px 0 20px;
             gap: 12px;
         }
 
         .fc-arrow-btn {
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-dark);
-            font-size: 14px;
+            color: var(--ink);
+            font-size: 15px;
             cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: all 0.15s;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
         }
 
         .fc-arrow-btn:active {
-            transform: scale(0.92);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+            background: var(--soft-green);
         }
 
         .fc-progress-wrap {
@@ -517,62 +711,71 @@
         }
 
         .fc-counter-text {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--ink);
             letter-spacing: 0.5px;
         }
 
         .fc-progress-bar {
             width: 100%;
-            height: 6px;
-            background: #E2E8F0;
+            height: 12px;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
             border-radius: 99px;
             overflow: hidden;
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         .fc-progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #2DD4BF, var(--teal-primary));
+            background: var(--bd-green);
             width: 5%;
             transition: width 0.25s ease;
         }
 
+        /* NEO-BRUTALIST ACCORDION & VOCAB TABLE */
         .vocab-accordion-header {
             background: var(--surface-card);
-            color: var(--text-dark);
-            border: 1px solid var(--border-soft);
-            border-radius: 18px;
-            padding: 15px 16px;
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 14px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             font-weight: 800;
             font-size: 13.5px;
-            box-shadow: var(--shadow-subtle);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .vocab-accordion-header:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
         }
 
         .vocab-accordion-header .acc-title {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
         }
 
         .vocab-accordion-header .acc-icon {
-            font-size: 12px;
-            color: var(--text-muted);
+            font-size: 13px;
+            color: var(--ink);
             transition: transform 0.25s ease;
         }
 
         .vocab-table-card {
             display: none;
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 18px;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
             margin-top: 10px;
             overflow: hidden;
-            box-shadow: var(--shadow-subtle);
+            box-shadow: 4px 4px 0 var(--ink);
         }
 
         .vocab-table {
@@ -582,56 +785,56 @@
         }
 
         .vocab-table th {
-            background: #F8FAFC;
-            color: var(--text-dark);
+            background: var(--ink);
+            color: #FFFFFF;
             font-weight: 800;
             font-size: 11.5px;
             padding: 12px 6px;
-            border-bottom: 1px solid var(--border-soft);
+            border-bottom: 2px solid var(--ink);
             line-height: 1.3;
         }
 
         .vocab-table td {
-            padding: 12px 6px;
+            padding: 11px 6px;
             font-size: 12px;
-            border-bottom: 1px solid var(--border-soft);
-            color: var(--text-dark);
+            border-bottom: 1.5px solid #E5E7EB;
+            color: var(--ink);
             vertical-align: middle;
         }
 
         .vocab-table tr:nth-child(even) {
-            background: #FAFCFE;
+            background: #F9FAFB;
         }
 
         .vocab-table tr.highlighted-row {
             background-color: #FFF7ED !important;
-            border-left: 4px solid #F97316;
+            box-shadow: inset 4px 0 0 #F97316;
         }
 
         .col-kana {
             font-family: 'Noto Sans JP', sans-serif;
             font-size: 13.5px;
-            font-weight: 700;
-            color: var(--text-dark);
+            font-weight: 800;
+            color: var(--ink);
         }
 
         .col-ro {
             font-size: 11px;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .col-bn {
             font-size: 12px;
-            font-weight: 700;
-            color: var(--teal-primary);
+            font-weight: 800;
+            color: var(--bd-green);
         }
 
         .table-hl-btn {
             background: none;
             border: none;
-            font-size: 14px;
-            color: #CBD5E1;
+            font-size: 15px;
+            color: #9CA3AF;
             cursor: pointer;
             transition: transform 0.15s, color 0.15s;
         }
@@ -640,35 +843,31 @@
             color: #F97316;
         }
 
+        /* NEO-BRUTALIST PREVIOUS / NEXT LESSON JUMP CARDS */
         .lesson-jump-nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 24px;
-            margin-bottom: 20px;
-            padding: 16px 8px;
-            position: relative;
-        }
-
-        .lesson-jump-nav::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 20%;
-            height: 60%;
-            width: 1px;
-            background-color: var(--border-soft);
-            transform: translateX(-50%);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 22px;
+            margin-bottom: 16px;
         }
 
         .jump-btn {
             display: flex;
             flex-direction: column;
             text-decoration: none;
-            background: none;
-            border: none;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 12px 14px;
+            box-shadow: 3px 3px 0 var(--ink);
             cursor: pointer;
-            width: 48%;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .jump-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
         }
 
         .jump-btn.prev-btn {
@@ -679,28 +878,34 @@
         .jump-btn.next-btn {
             align-items: flex-end;
             text-align: right;
+            background: var(--soft-green);
         }
 
         .jump-label {
             font-size: 10px;
-            font-weight: 800;
-            color: var(--teal-primary);
+            font-weight: 900;
+            color: var(--bd-red);
             letter-spacing: 0.8px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
+        }
+
+        .jump-btn.next-btn .jump-label {
+            color: var(--bd-green);
         }
 
         .jump-title {
             font-size: 14px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-weight: 900;
+            color: var(--ink);
             line-height: 1.3;
         }
 
         .jump-btn:disabled,
         .jump-btn.disabled {
-            opacity: 0.3;
+            opacity: 0.4;
             cursor: not-allowed;
             pointer-events: none;
+            box-shadow: none;
         }
 
         .ad-banner-slot {
@@ -713,196 +918,240 @@
             overflow: hidden;
         }
 
+        /* 4. FIXED 3-BUTTON NEO-BRUTALIST BOTTOM NAVIGATION BAR */
         .bottom-nav {
             position: fixed;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
-            background: #FFFFFF;
-            border-top: 1px solid #ECEFF4;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 10px 18px;
+            max-width: 480px;
+            background: var(--surface-card);
+            border-top: 2px solid var(--ink);
+            padding: 10px 16px 14px;
             z-index: 200;
+        }
+
+        .bottom-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             text-decoration: none;
-            color: #9AA5B5;
-            font-size: 10px;
-            font-weight: 600;
-            min-width: 50px;
+            color: #4B5563;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
         }
 
-        .nav-item i, .nav-item .nav-kana {
-            font-size: 18px;
-            height: 20px;
+        .nav-item i {
+            font-size: 17px;
+            height: 19px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .nav-item:active {
+            transform: translateY(1px);
+        }
+
         .nav-item.active {
-            color: var(--teal-primary);
+            color: var(--bd-red);
+            background: var(--soft-red);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
             font-weight: 800;
         }
     </style>
 </head>
 <body>
 
+    <!-- নিও-ব্রুটালিস্ট পেজ লোডার -->
     <div id="pageLoader" class="loader-overlay">
-        <div class="book-loader">
-            <div class="cover-left"></div>
-            <div class="cover-right"></div>
-            <div class="spine"></div>
-            <div class="page"></div>
-            <div class="page"></div>
-            <div class="page"></div>
+        <div class="loader-box">
+            <div class="book-loader">
+                <div class="cover-left"></div>
+                <div class="cover-right"></div>
+                <div class="spine"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+                <div class="page"></div>
+            </div>
+            <div class="loading-text">読み込み中...</div>
         </div>
-        <div class="loading-text">読み込み中...</div>
     </div>
 
-    <header class="top-nav">
-        <div class="nav-left" id="btnBackToGrid">
-            <div class="back-btn">
-                <i class="fa-solid fa-arrow-left" id="menuIcon"></i>
+    <div class="app-shell">
+        <!-- স্টিকি টপ বার -->
+        <header class="top-nav">
+            <div class="nav-left" id="btnBackToGrid">
+                <div class="back-btn">
+                    <i class="fa-solid fa-arrow-left" id="menuIcon"></i>
+                </div>
+                <span class="nav-title">N5 শব্দভাণ্ডার</span>
             </div>
-            <span class="nav-title">N5 শব্দভাণ্ডার</span>
-        </div>
-        <div class="nav-right" id="userEmailDisplay">
-            <i class="fa-solid fa-cloud"></i> <span id="syncText">লোড হচ্ছে...</span>
-        </div>
-    </header>
+            <div class="nav-right" id="userEmailDisplay">
+                <i class="fa-solid fa-cloud"></i> <span id="syncText">লোড হচ্ছে...</span>
+            </div>
+        </header>
 
-    <main class="main-container">
+        <main class="main-container">
 
-        <!-- ভিউ ১: লেসন গ্রিড -->
-        <div id="lessonGridView">
-            <div class="grid-header-wrap">
-                <h2 class="main-category-title">লেসন নির্বাচন করুন</h2>
-                <p class="sub-category-desc">লেসন ১ থেকে ২৫ • সম্পূর্ণ শব্দভাণ্ডার</p>
+            <!-- ভিউ ১: লেসন গ্রিড -->
+            <div id="lessonGridView">
+                <div class="grid-hero-wrap">
+                    <div class="grid-header-wrap">
+                        <div class="grid-watermark" aria-hidden="true">語</div>
+                        <div class="grid-hero-top">
+                            <span class="flag-mini-bar" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                            <span class="grid-hero-tag">JLPT N5 VOCABULARY</span>
+                        </div>
+                        <h2 class="main-category-title">লেসন নির্বাচন করুন</h2>
+                        <p class="sub-category-desc">লেসন ১ থেকে ২৫ • সম্পূর্ণ শব্দভাণ্ডার</p>
+                    </div>
+                </div>
+
+                <div class="lesson-grid" id="gridContainer"></div>
+                <div class="ad-banner-slot" id="gridBottomAd"></div>
             </div>
 
-            <div class="lesson-grid" id="gridContainer"></div>
-            <div class="ad-banner-slot" id="gridBottomAd"></div>
-        </div>
+            <!-- ভিউ ২: ফ্ল্যাশকার্ড ও টেবিল -->
+            <div id="lessonDetailView" class="detail-view">
+                <div class="fc-top-header">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 class="fc-title" id="fcHeaderTitle">শব্দার্থ ফ্ল্যাশকার্ড</h3>
+                </div>
 
-        <!-- ভিউ ২: ফ্ল্যাশকার্ড ও টেবিল -->
-        <div id="lessonDetailView" class="detail-view">
-            <div class="fc-top-header">
-                <h3 class="fc-title" id="fcHeaderTitle">শব্দার্থ ফ্ল্যাশকার্ড</h3>
-            </div>
+                <div class="fc-tools">
+                    <button class="fc-tool-btn" id="btnShuffle" title="মিক্স করুন">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>মিক্স</span>
+                    </button>
+                    <button class="fc-tool-btn speak-tool" id="btnSpeakMain" title="উচ্চারণ শুনুন">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>শুনুন</span>
+                    </button>
+                </div>
 
-            <div class="fc-tools">
-                <button class="fc-tool-btn" id="btnShuffle" title="মিক্স করুন"><i class="fa-solid fa-shuffle"></i></button>
-                <button class="fc-tool-btn" id="btnSpeakMain" title="উচ্চারণ শুনুন"><i class="fa-solid fa-volume-high"></i></button>
-            </div>
-
-            <div class="flashcard-container" id="flashcardContainer">
-                <div class="flashcard-inner">
-                    <div class="flashcard-face flashcard-front">
-                        <button class="fc-highlight-btn" id="fcFrontHlBtn" title="বুকমার্ক">
-                            <i class="fa-solid fa-bookmark"></i>
-                        </button>
-                        <button class="fc-speaker-icon fc-speak-voice-btn" title="উচ্চারণ"><i class="fa-solid fa-volume-high"></i></button>
-                        <div class="fc-jp-text" id="fcKana">わたし</div>
-                        <div class="fc-tap-hint">
-                            <i class="fa-solid fa-hand-pointer"></i>
-                            <span>ফ্লিপ করতে ট্যাপ করুন</span>
+                <div class="flashcard-stage-wrap">
+                    <div class="flashcard-container" id="flashcardContainer">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-face flashcard-front">
+                                <button class="fc-highlight-btn" id="fcFrontHlBtn" title="বুকমার্ক">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+                                <button class="fc-speaker-icon fc-speak-voice-btn" title="উচ্চারণ"><i class="fa-solid fa-volume-high"></i></button>
+                                <div class="fc-jp-text" id="fcKana">わたし</div>
+                                <div class="fc-tap-hint">
+                                    <i class="fa-solid fa-hand-pointer"></i>
+                                    <span>ফ্লিপ করতে ট্যাপ করুন</span>
+                                </div>
+                            </div>
+                            <div class="flashcard-face flashcard-back">
+                                <button class="fc-highlight-btn" id="fcBackHlBtn" title="বুকমার্ক">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+                                <button class="fc-speaker-icon fc-speak-voice-btn" title="উচ্চারণ"><i class="fa-solid fa-volume-high"></i></button>
+                                <div class="fc-meaning-text" id="fcMeaning">আমি</div>
+                                <div class="fc-ro-text" id="fcRomaji">watashi</div>
+                                <div class="fc-tap-hint">
+                                    <i class="fa-solid fa-rotate-left"></i>
+                                    <span>পুনরায় ফ্লিপ করুন</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="flashcard-face flashcard-back">
-                        <button class="fc-highlight-btn" id="fcBackHlBtn" title="বুকমার্ক">
-                            <i class="fa-solid fa-bookmark"></i>
-                        </button>
-                        <button class="fc-speaker-icon fc-speak-voice-btn" title="উচ্চারণ"><i class="fa-solid fa-volume-high"></i></button>
-                        <div class="fc-meaning-text" id="fcMeaning">আমি</div>
-                        <div class="fc-ro-text" id="fcRomaji">watashi</div>
-                        <div class="fc-tap-hint">
-                            <i class="fa-solid fa-rotate-left"></i>
-                            <span>পুনরায় ফ্লিপ করুন</span>
+                </div>
+
+                <div class="fc-nav-bar">
+                    <button class="fc-arrow-btn" id="btnPrevCard" aria-label="আগের কার্ড"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="fc-progress-wrap">
+                        <div class="fc-counter-text" id="cardCounter">CARD 1 / 10</div>
+                        <div class="fc-progress-bar">
+                            <div class="fc-progress-fill" id="progressFill"></div>
                         </div>
                     </div>
+                    <button class="fc-arrow-btn" id="btnNextCard" aria-label="পরের কার্ড"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-            </div>
 
-            <div class="fc-nav-bar">
-                <button class="fc-arrow-btn" id="btnPrevCard"><i class="fa-solid fa-chevron-left"></i></button>
-                <div class="fc-progress-wrap">
-                    <div class="fc-counter-text" id="cardCounter">CARD 1 / 10</div>
-                    <div class="fc-progress-bar">
-                        <div class="fc-progress-fill" id="progressFill"></div>
+                <div class="ad-banner-slot" id="cardMiddleAd"></div>
+
+                <div class="vocab-accordion-header" id="btnToggleTable">
+                    <div class="acc-title">
+                        <i class="fa-solid fa-list-ul" style="color:var(--bd-green);"></i>
+                        <span id="accButtonText">লেসন ১ এর শব্দার্থ তালিকা দেখুন</span>
                     </div>
+                    <i class="fa-solid fa-chevron-right acc-icon" id="accChevron"></i>
                 </div>
-                <button class="fc-arrow-btn" id="btnNextCard"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
 
-            <div class="ad-banner-slot" id="cardMiddleAd"></div>
-
-            <div class="vocab-accordion-header" id="btnToggleTable">
-                <div class="acc-title">
-                    <i class="fa-solid fa-list-ul" style="color:var(--teal-primary);"></i>
-                    <span id="accButtonText">লেসন ১ এর শব্দার্থ তালিকা দেখুন</span>
+                <div class="vocab-table-card" id="tableCard">
+                    <table class="vocab-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 34%;">জাপানিজ (কানা)</th>
+                                <th style="width: 28%;">রোমাজি</th>
+                                <th style="width: 28%;">বাংলা অর্থ</th>
+                                <th style="width: 10%;">মার্ক</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
                 </div>
-                <i class="fa-solid fa-chevron-right acc-icon" id="accChevron"></i>
+
+                <div class="lesson-jump-nav">
+                    <button class="jump-btn prev-btn" id="btnPrevLesson">
+                        <span class="jump-label">&larr; PREVIOUS</span>
+                        <span class="jump-title" id="prevLessonTitle">লেসন ০১</span>
+                    </button>
+                    <button class="jump-btn next-btn" id="btnNextLesson">
+                        <span class="jump-label">NEXT &rarr;</span>
+                        <span class="jump-title" id="nextLessonTitle">লেসন ০৩</span>
+                    </button>
+                </div>
+
+                <div class="ad-banner-slot" id="detailBottomAd"></div>
             </div>
 
-            <div class="vocab-table-card" id="tableCard">
-                <table class="vocab-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 34%;">জাপানিজ (কানা)</th>
-                            <th style="width: 28%;">রোমাজি</th>
-                            <th style="width: 28%;">বাংলা অর্থ</th>
-                            <th style="width: 10%;">মার্ক</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody"></tbody>
-                </table>
+        </main>
+
+        <!-- ৩-বাটনের বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
             </div>
-
-            <div class="lesson-jump-nav">
-                <button class="jump-btn prev-btn" id="btnPrevLesson">
-                    <span class="jump-label">PREVIOUS</span>
-                    <span class="jump-title" id="prevLessonTitle">লেসন ০১</span>
-                </button>
-                <button class="jump-btn next-btn" id="btnNextLesson">
-                    <span class="jump-label">NEXT</span>
-                    <span class="jump-title" id="nextLessonTitle">লেসন ০৩</span>
-                </button>
-            </div>
-
-            <div class="ad-banner-slot" id="detailBottomAd"></div>
-        </div>
-
-    </main>
-
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-item">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-item">
-            <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+        </nav>
+    </div>
 
     <!-- 0-Latency Local Cache Engine -->
     <script>
@@ -999,7 +1248,7 @@
 
         initPageAds();
 
-        // সম্পূর্ণ ১ থেকে ২৫ লেসনের পূর্ণাঙ্গ শব্দভাণ্ডার
+        // সম্পূর্ণ ১ থেকে ২৫ লেসনের পূর্ণাঙ্গ শব্দভাণ্ডার (১০০% অক্ষুণ্ণ)
         const lessons = {
             1: {
                 title: "প্রারম্ভিক শব্দার্থ ও পরিচয়",
@@ -1888,18 +2137,23 @@
 
             for (let i = 1; i <= 25; i++) {
                 const lesson = lessons[i] || { title: "শিঘ্রই আসছে", kanji: `第${i}課` };
+                const tintClass = `tint-${(i - 1) % 5}`;
 
                 const card = document.createElement("div");
-                card.className = "lesson-card";
+                card.className = `lesson-card ${tintClass}`;
                 card.onclick = () => openLesson(i);
                 card.innerHTML = `
-                    <div class="card-top">
-                        <span class="l-badge">L-${i < 10 ? '0' + i : i}</span>
-                        <span class="kanji-lesson-tag">${lesson.kanji}</span>
+                    <div>
+                        <div class="card-top">
+                            <span class="l-badge">L-${i < 10 ? '0' + i : i}</span>
+                            <span class="kanji-lesson-tag">${lesson.kanji}</span>
+                        </div>
+                        <div class="card-lesson-title">লেসন ${convertBengaliNumber(i)}</div>
+                        <div class="card-lesson-desc">${lesson.title}</div>
                     </div>
-                    <div class="card-lesson-title">লেসন ${convertBengaliNumber(i)}</div>
-                    <div class="card-lesson-desc">${lesson.title}</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="card-arrow">
+                        <span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
                 `;
                 container.appendChild(card);
             }
@@ -1934,10 +2188,7 @@
         }
 
         function openLesson(num, pushToHistory = true) {
-            if (!lessons[num]) {
-                alert("এই লেসনের ডেটা খুব শীঘ্রই যুক্ত করা হবে!");
-                return;
-            }
+            if (!lessons[num]) return;
             currentLesson = num;
             currentWords = [...lessons[num].words];
             currentIndex = 0;
@@ -1947,7 +2198,7 @@
             document.getElementById("lessonDetailView").style.display = "block";
             document.getElementById("fcHeaderTitle").innerText = `লেসন ${convertBengaliNumber(num)} ফ্ল্যাশকার্ড`;
             document.getElementById("accButtonText").innerText = `লেসন ${convertBengaliNumber(num)} এর শব্দার্থ তালিকা দেখুন`;
-            
+
             document.getElementById("tableCard").style.display = "none";
             document.getElementById("accChevron").style.transform = "rotate(0deg)";
 

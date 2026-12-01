@@ -8,34 +8,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Klee+One:wght@600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Klee+One:wght@600;700&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
+            --bg-outer: #EEF1F5;
+            --bg-canvas: #FAFAFA;
             --surface-card: #FFFFFF;
-            --text-dark: #1E252D;
-            --text-muted: #8E9AAB;
+            --ink: #111111;
+            --text-muted: #525B66;
 
-            --teal-primary: #00A896;
-            --teal-soft: #E3F8F2;
-
-            --pink-main: #EB5757;
-            --pink-soft: #FEECEF;
-
-            --purple-main: #9B51E0;
-            --purple-soft: #F5EDFA;
-
-            --orange-main: #F2994A;
-            --orange-soft: #FFF4E8;
-
-            --blue-main: #2D9CDB;
-            --blue-soft: #E8F5FD;
-
-            --border-soft: #EEF1F6;
-            --shadow-subtle: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            /* Bangladesh & Japan Neo-Brutalist Palette */
+            --bd-green: #006A4E;
+            --bd-red: #D62828;
+            --soft-green: #E6F7F0;
+            --soft-red: #FEF0F0;
+            --soft-blue: #EAF4FE;
+            --soft-amber: #FFF6E5;
+            --soft-purple: #F5EEFE;
+            --paper: #F4F1EA;
+            --blue-ink: #1D4ED8;
         }
 
         * {
@@ -46,88 +38,214 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-dark);
-            padding-bottom: 100px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* স্টিকি টপ বার */
+        /* Mobile-first App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+            background-size: 18px 18px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 17, 17, 0.08);
+            padding-bottom: 104px;
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
+        }
+
+        /* 1. STICKY NEO-BRUTALIST TOP BAR */
         .top-nav {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--bg-canvas);
-            padding: 14px 18px;
+            background: var(--surface-card);
+            border-bottom: 2px solid var(--ink);
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .nav-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .back-btn {
-            color: var(--text-dark);
+            color: var(--ink);
             text-decoration: none;
             background: var(--surface-card);
             width: 38px;
             height: 38px;
-            border-radius: 50%;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--border-soft);
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             cursor: pointer;
-            font-size: 13px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: transform 0.15s ease;
+            font-size: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            flex-shrink: 0;
         }
-        .back-btn:active { transform: scale(0.92); }
+
+        .back-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
 
         .logo-text {
-            font-weight: 800;
-            font-size: 15.5px;
-            color: var(--text-dark);
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--ink);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
+            letter-spacing: -0.2px;
         }
 
         .level-pill {
-            background: var(--pink-soft);
-            color: var(--pink-main);
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 1.5px solid var(--ink);
+            box-shadow: 1.5px 1.5px 0 var(--bd-green);
             font-size: 10px;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 8px;
+            padding: 2.5px 7px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .count-pill {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--bd-green);
+            background: var(--soft-green);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 4px 10px;
+            border-radius: 9px;
+            white-space: nowrap;
         }
 
         .container {
-            padding: 6px 18px 24px;
-            max-width: 440px;
-            margin: 0 auto;
+            padding: 16px 16px 24px;
+            width: 100%;
+            flex: 1;
         }
 
-        .subtitle-bar {
-            text-align: center;
-            font-size: 11.5px;
+        /* Flag Bullet Bar */
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 28px;
+            height: 6px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 17, 17, 0.25);
+            flex-shrink: 0;
+        }
+
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        /* 2. HERO BANNER ON GRID VIEW */
+        .hero-card-wrap {
+            padding-right: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .hero-banner-card {
+            position: relative;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            overflow: hidden;
+        }
+
+        .hero-watermark {
+            position: absolute;
+            right: 6px;
+            top: -10px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+            font-size: 92px;
+            line-height: 1;
+            color: rgba(17, 17, 17, 0.045);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero-top-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--bd-green);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 1;
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 4px;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-subtitle {
+            position: relative;
+            z-index: 1;
+            font-size: 12.5px;
             color: var(--text-muted);
             font-weight: 700;
-            margin-bottom: 16px;
-            background: var(--surface-card);
-            padding: 8px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border-soft);
-            box-shadow: var(--shadow-subtle);
+            line-height: 1.4;
         }
 
-        /* লেসন গ্রিড */
+        /* 3. 2-COLUMN NEO-BRUTALIST LESSON GRID */
         .lesson-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -136,49 +254,70 @@
 
         .lesson-card {
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 18px;
-            padding: 16px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 15px 13px;
             cursor: pointer;
-            box-shadow: var(--shadow-subtle);
-            transition: transform 0.15s ease, border-color 0.15s ease;
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 124px;
         }
 
-        .lesson-card:active { transform: scale(0.96); }
+        .lesson-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* Alternating Soft Pastel Lesson Cards */
+        .lesson-card:nth-child(5n+1) { background-color: var(--soft-green); }
+        .lesson-card:nth-child(5n+2) { background-color: var(--soft-red); }
+        .lesson-card:nth-child(5n+3) { background-color: var(--soft-blue); }
+        .lesson-card:nth-child(5n+4) { background-color: var(--soft-amber); }
+        .lesson-card:nth-child(5n+5) { background-color: var(--soft-purple); }
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
+            gap: 6px;
         }
 
         .kl-badge {
-            background: var(--pink-soft);
-            color: var(--pink-main);
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 1.5px solid var(--ink);
             font-size: 10px;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 8px;
+            padding: 3px 7px;
+            border-radius: 7px;
+            letter-spacing: 0.3px;
         }
 
         .kanji-watermark {
-            font-family: 'Klee One', sans-serif;
-            font-size: 14px;
-            color: var(--text-muted);
+            font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+            font-size: 12.5px;
+            color: var(--ink);
+            background: var(--surface-card);
+            border: 1.5px solid var(--ink);
+            padding: 2px 6px;
+            border-radius: 6px;
             font-weight: 700;
         }
 
         .card-lesson-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 14.5px;
+            font-weight: 900;
+            color: var(--ink);
             margin-bottom: 3px;
         }
 
         .card-lesson-desc {
-            font-size: 11px;
+            font-size: 11.5px;
             color: var(--text-muted);
             font-weight: 600;
             line-height: 1.35;
@@ -188,49 +327,70 @@
             display: flex;
             justify-content: flex-end;
             margin-top: 10px;
-            color: #CBD5E1;
+        }
+
+        .card-arrow-box {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--surface-card);
+            border: 1.5px solid var(--ink);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 11px;
         }
 
-        /* কাঞ্জি ভিউ */
-        .kanji-view { display: none; }
+        /* 4. KANJI ACCORDION LIST VIEW */
+        .kanji-view {
+            display: none;
+        }
 
         .view-header {
-            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             margin-bottom: 16px;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
+            border-radius: 12px;
+            padding: 11px 14px;
         }
 
         .view-header h3 {
-            font-size: 16.5px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-size: 15.5px;
+            font-weight: 900;
+            color: var(--ink);
         }
 
         .kanji-item {
             margin-bottom: 12px;
-            border-radius: 18px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: var(--shadow-subtle);
-            border: 1px solid var(--border-soft);
+            box-shadow: 3px 3px 0 var(--ink);
+            border: 2px solid var(--ink);
             background: var(--surface-card);
         }
 
         .kanji-header {
             background: var(--surface-card);
-            color: var(--text-dark);
-            padding: 15px 16px;
+            color: var(--ink);
+            padding: 13px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            font-weight: 700;
-            font-size: 14px;
-            transition: background 0.15s;
+            font-weight: 800;
+            font-size: 15px;
+            transition: background-color 0.15s ease;
         }
 
         .kanji-item.open .kanji-header {
-            background: #FAFCFE;
-            border-bottom: 1px solid var(--border-soft);
+            background: var(--soft-green);
+            border-bottom: 2px solid var(--ink);
         }
 
         .kanji-header .left-info {
@@ -240,28 +400,52 @@
         }
 
         .kanji-header .left-info .icon-box {
-            background: var(--pink-soft);
-            color: var(--pink-main);
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 12px;
+            background: var(--bd-red);
+            color: #FFFFFF;
+            border: 1.5px solid var(--ink);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+            padding: 3px 8px;
+            border-radius: 7px;
+            font-size: 11.5px;
             font-weight: 800;
         }
 
-        .kanji-header .arrow-icon {
+        .kanji-char-preview {
+            font-family: 'Klee One', 'Noto Sans JP', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .kanji-meaning-preview {
             font-size: 12px;
+            font-weight: 600;
             color: var(--text-muted);
-            transition: transform 0.25s ease;
+        }
+
+        .kanji-header .arrow-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1.5px solid var(--ink);
+            background: var(--surface-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--ink);
+            transition: transform 0.22s ease, background-color 0.15s ease;
         }
 
         .kanji-item.open .arrow-icon {
             transform: rotate(90deg);
-            color: var(--teal-primary);
+            background: var(--bd-green);
+            color: #FFFFFF;
         }
 
         .kanji-body {
-            background: #ffffff;
-            padding: 18px 16px;
+            background: var(--surface-card);
+            padding: 18px 15px;
             display: none;
         }
 
@@ -270,13 +454,14 @@
         }
 
         .kanji-anim-stage {
-            width: 160px;
-            height: 160px;
+            width: 164px;
+            height: 164px;
             margin: 0 auto 16px;
             position: relative;
-            background: var(--bg-canvas);
-            border: 1.5px dashed #CBD5E1;
-            border-radius: 20px;
+            background: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -286,9 +471,11 @@
         .kanji-anim-stage::before {
             content: "";
             position: absolute;
-            left: 50%; top: 0; bottom: 0;
+            left: 50%;
+            top: 0;
+            bottom: 0;
             width: 1px;
-            border-left: 1px dashed #CBD5E1;
+            border-left: 1.5px dashed #CBD5E1;
             pointer-events: none;
             z-index: 1;
         }
@@ -296,16 +483,18 @@
         .kanji-anim-stage::after {
             content: "";
             position: absolute;
-            top: 50%; left: 0; right: 0;
+            top: 50%;
+            left: 0;
+            right: 0;
             height: 1px;
-            border-top: 1px dashed #CBD5E1;
+            border-top: 1.5px dashed #CBD5E1;
             pointer-events: none;
             z-index: 1;
         }
 
         .kanji-svg-wrap {
-            width: 130px;
-            height: 130px;
+            width: 132px;
+            height: 132px;
             position: relative;
             z-index: 2;
             display: flex;
@@ -319,93 +508,123 @@
             display: block;
         }
 
+        /* 3 Tactile Neo-Brutalist Action Buttons */
         .action-btns {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             margin-bottom: 16px;
         }
 
         .action-btn {
-            border: 1px solid transparent;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 12px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 12.5px;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 5px;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
 
-        .action-btn:active { transform: scale(0.95); }
-        .action-btn.play { color: var(--teal-primary); background: var(--teal-soft); }
-        .action-btn.practice { color: var(--blue-main); background: var(--blue-soft); }
-        .action-btn.test { color: var(--pink-main); background: var(--pink-soft); }
+        .action-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .action-btn.play {
+            background: var(--bd-green);
+            color: #FFFFFF;
+        }
+
+        .action-btn.practice {
+            background: var(--soft-blue);
+            color: var(--blue-ink);
+        }
+
+        .action-btn.test {
+            background: var(--bd-red);
+            color: #FFFFFF;
+        }
 
         .readings-box {
-            text-align: center;
+            text-align: left;
             font-size: 13px;
             line-height: 1.85;
             margin-bottom: 14px;
-            color: var(--text-dark);
-            background: var(--bg-canvas);
+            color: var(--ink);
+            background: var(--paper);
             padding: 12px 14px;
-            border-radius: 14px;
-            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            border: 2px solid var(--ink);
         }
 
         .readings-box span.jp-font {
-            font-family: 'Klee One', sans-serif;
+            font-family: 'Klee One', 'Noto Sans JP', sans-serif;
             font-weight: 700;
-            color: var(--teal-primary);
+            color: var(--bd-green);
         }
 
         .detail-sub-title {
             font-size: 13.5px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-weight: 900;
+            color: var(--ink);
             margin: 12px 0 8px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
         }
 
         .vocab-list {
             list-style: none;
-            font-size: 12.5px;
-            line-height: 1.75;
-            color: #475569;
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
         .vocab-list li {
             position: relative;
-            padding-left: 14px;
-            margin-bottom: 4px;
+            padding: 7px 10px 7px 22px;
+            background: var(--bg-canvas);
+            border: 1.5px solid rgba(17, 17, 17, 0.2);
+            border-radius: 9px;
+            font-weight: 600;
         }
 
         .vocab-list li::before {
-            content: "•";
+            content: "";
             position: absolute;
-            left: 2px;
-            color: var(--teal-primary);
-            font-weight: bold;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--bd-green);
         }
 
         .vocab-list span.jp-word {
-            font-family: 'Klee One', sans-serif;
+            font-family: 'Klee One', 'Noto Sans JP', sans-serif;
             font-weight: 700;
-            color: var(--text-dark);
+            color: var(--ink);
         }
 
-        /* ব্লাইন্ড টেস্ট পপ-আপ */
+        /* 5. BLIND TEST / PRACTICE MODAL (DOUBLE-LAYER GREEN & RED SHADOW) */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(15, 23, 42, 0.45);
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(17, 17, 17, 0.58);
             backdrop-filter: blur(4px);
             z-index: 9999;
             justify-content: center;
@@ -414,46 +633,55 @@
         }
 
         .blind-test-card {
-            background: #ffffff;
+            background: var(--surface-card);
             width: 100%;
-            max-width: 340px;
-            border-radius: 24px;
-            padding: 24px 20px 22px;
+            max-width: 344px;
+            border: 2px solid var(--ink);
+            border-radius: 20px;
+            padding: 22px 18px 20px;
             text-align: center;
             position: relative;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
-            animation: popUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 5px 5px 0 var(--bd-green), 10px 10px 0 var(--bd-red);
+            animation: popUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes popUp {
-            from { transform: scale(0.94); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from { transform: scale(0.94) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
         }
 
         .modal-close-icon {
             position: absolute;
             top: 14px;
-            right: 16px;
-            background: #F1F5F9;
-            border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
+            right: 14px;
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
-            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
             cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close-icon:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
         .blind-title {
             font-size: 16px;
-            font-weight: 800;
-            color: var(--text-dark);
+            font-weight: 900;
+            color: var(--ink);
             line-height: 1.35;
             margin-bottom: 14px;
-            padding-right: 24px;
+            padding-right: 28px;
         }
 
         .blind-canvas-box {
@@ -461,8 +689,9 @@
             width: 240px;
             height: 240px;
             margin: 0 auto 12px;
-            border: 2px dashed #CBD5E1;
-            border-radius: 20px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 16px;
             background: #FFFFFF;
             display: flex;
             align-items: center;
@@ -470,9 +699,32 @@
             overflow: hidden;
         }
 
+        .blind-canvas-box::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            border-left: 1.5px dashed #CBD5E1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blind-canvas-box::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 1.5px dashed #CBD5E1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
         .blind-svg-layer {
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             width: 240px;
             height: 240px;
             pointer-events: none;
@@ -487,7 +739,8 @@
 
         #drawCanvas {
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             width: 240px;
             height: 240px;
             cursor: crosshair;
@@ -496,191 +749,290 @@
         }
 
         .blind-status-text {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 800;
             min-height: 24px;
             margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            color: var(--text-muted);
         }
 
         .status-correct {
-            color: var(--teal-primary) !important;
+            color: var(--bd-green) !important;
         }
 
         .status-completed {
-            color: var(--blue-main) !important;
+            color: var(--bd-red) !important;
         }
 
         .blind-btn-group {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
         .blind-btn {
-            border: none;
-            padding: 9px 20px;
-            border-radius: 24px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 10px 14px;
+            border-radius: 11px;
             font-size: 13px;
             font-weight: 800;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
 
-        .blind-btn:active { transform: scale(0.95); }
-        .btn-hint { background: var(--orange-soft); color: var(--orange-main); }
-        .btn-retry { background: #F1F5F9; color: var(--text-dark); }
+        .blind-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
 
-        /* বটম বার */
+        .btn-hint {
+            background: var(--soft-amber);
+            color: #B45309;
+        }
+
+        .btn-retry {
+            background: var(--surface-card);
+            color: var(--ink);
+        }
+
+        /* 6. FIXED 3-BUTTON BOTTOM NAVIGATION BAR */
         .bottom-nav {
             position: fixed;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
-            background: #FFFFFF;
-            border-top: 1px solid #ECEFF4;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 10px 18px;
+            max-width: 480px;
+            background: var(--surface-card);
+            border-top: 2px solid var(--ink);
+            padding: 10px 16px 14px;
             z-index: 200;
+        }
+
+        .bottom-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             text-decoration: none;
-            color: #9AA5B5;
-            font-size: 10px;
-            font-weight: 600;
-            min-width: 50px;
+            color: #4B5563;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
         }
 
-        .nav-item i, .nav-item .nav-kana {
-            font-size: 18px;
-            height: 20px;
+        .nav-item i {
+            font-size: 17px;
+            height: 19px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .nav-item:active {
+            transform: translateY(1px);
+        }
+
         .nav-item.active {
-            color: var(--teal-primary);
+            color: var(--bd-red);
+            background: var(--soft-red);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
             font-weight: 800;
         }
     </style>
 </head>
 <body>
 
-    <header class="top-nav">
-        <div class="nav-left">
-            <button class="back-btn" onclick="handleBack()"><i class="fa-solid fa-arrow-left"></i></button>
-            <div class="logo-text">
-                KOTOBA <span class="level-pill">N5 KANJI</span>
-            </div>
-        </div>
-        <div style="font-size: 12px; font-weight: 800; color: var(--teal-primary);">১–১২০ কাঞ্জি</div>
-    </header>
-
-    <main class="container">
-        <!-- ১. লেসন গ্রিড ভিউ (১২টি লেসন) -->
-        <div id="lessonGridView">
-            <div class="subtitle-bar">কাঞ্জি সিলেক্ট করুন • স্ট্রোক অর্ডার অ্যানিমেশন ও টেস্ট</div>
-            <div class="lesson-grid">
-                <div class="lesson-card" onclick="openLesson(1)">
-                    <div class="card-top"><span class="kl-badge">KL-01</span><span class="kanji-watermark">一〜十</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ১</div>
-                    <div class="card-lesson-desc">সংখ্যা ও মানুষ (১–১০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(2)">
-                    <div class="card-top"><span class="kl-badge">KL-02</span><span class="kanji-watermark">日〜千</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ২</div>
-                    <div class="card-lesson-desc">বার ও সংখ্যা (১১–২০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(3)">
-                    <div class="card-top"><span class="kl-badge">KL-03</span><span class="kanji-watermark">万〜小</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৩</div>
-                    <div class="card-lesson-desc">মৌলিক ক্রিয়া ও আকার (২১–৩০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(4)">
-                    <div class="card-top"><span class="kl-badge">KL-04</span><span class="kanji-watermark">上〜男</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৪</div>
-                    <div class="card-lesson-desc">অবস্থান ও প্রকৃতি (৩১–৪০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(5)">
-                    <div class="card-top"><span class="kl-badge">KL-05</span><span class="kanji-watermark">女〜時</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৫</div>
-                    <div class="card-lesson-desc">পরিবার ও সময় (৪১–৫০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(6)">
-                    <div class="card-top"><span class="kl-badge">KL-06</span><span class="kanji-watermark">間〜車</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৬</div>
-                    <div class="card-lesson-desc">সময় ও পরিমাপ (৫১–৬০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(7)">
-                    <div class="card-top"><span class="kl-badge">KL-07</span><span class="kanji-watermark">天〜外</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৭</div>
-                    <div class="card-lesson-desc">প্রকৃতি ও ক্রিয়াপদ (৬১–৭০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(8)">
-                    <div class="card-top"><span class="kl-badge">KL-08</span><span class="kanji-watermark">語〜北</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৮</div>
-                    <div class="card-lesson-desc">দিক ও ভাষা (৭১–৮০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(9)">
-                    <div class="card-top"><span class="kl-badge">KL-09</span><span class="kanji-watermark">長〜買</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ৯</div>
-                    <div class="card-lesson-desc">শরীর ও বিশেষণ (৮১–৯০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(10)">
-                    <div class="card-top"><span class="kl-badge">KL-10</span><span class="kanji-watermark">朝〜飲</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ১০</div>
-                    <div class="card-lesson-desc">দৈনন্দিন কাজ ও সময় (৯১–১০০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(11)">
-                    <div class="card-top"><span class="kl-badge">KL-11</span><span class="kanji-watermark">多〜走</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ১১</div>
-                    <div class="card-lesson-desc">অবস্থা ও গতি (১০১–১১০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-                </div>
-                <div class="lesson-card" onclick="openLesson(12)">
-                    <div class="card-top"><span class="kl-badge">KL-12</span><span class="kanji-watermark">歩〜駅</span></div>
-                    <div class="card-lesson-title">কাঞ্জি লেসন ১২</div>
-                    <div class="card-lesson-desc">স্থান ও ভ্রমণ (১১১–১২০)</div>
-                    <div class="card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+    <div class="app-shell">
+        <!-- স্টিকি টপ বার -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <button class="back-btn" onclick="handleBack()" aria-label="পেছনে যান">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="logo-text">
+                    KOTOBA <span class="level-pill">N5 KANJI</span>
                 </div>
             </div>
-        </div>
+            <div class="count-pill">১–১২০ কাঞ্জি</div>
+        </header>
 
-        <!-- ২. কাঞ্জি লিস্ট ভিউ -->
-        <div id="kanjiDetailView" class="kanji-view">
-            <div class="view-header">
-                <h3 id="lessonHeaderTitle">কাঞ্জি তালিকা</h3>
+        <main class="container">
+            <!-- ১. লেসন গ্রিড ভিউ (১২টি লেসন) -->
+            <div id="lessonGridView">
+                <div class="hero-card-wrap">
+                    <div class="hero-banner-card">
+                        <div class="hero-watermark" aria-hidden="true">字</div>
+                        <div class="hero-top-meta">
+                            <span class="flag-mini-bar" aria-hidden="true">
+                                <span></span>
+                                <span></span>
+                            </span>
+                            <span class="hero-tag">JLPT N5 KANJI</span>
+                        </div>
+                        <h2 class="hero-title">N5 কাঞ্জি লেসন</h2>
+                        <p class="hero-subtitle">১ থেকে ১২০টি কাঞ্জি • স্ট্রোক অর্ডার অ্যানিমেশন ও টেস্ট</p>
+                    </div>
+                </div>
+
+                <div class="lesson-grid">
+                    <div class="lesson-card" onclick="openLesson(1)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-01</span><span class="kanji-watermark">一〜十</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ১</div>
+                            <div class="card-lesson-desc">সংখ্যা ও মানুষ (১–১০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(2)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-02</span><span class="kanji-watermark">日〜千</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ২</div>
+                            <div class="card-lesson-desc">বার ও সংখ্যা (১১–২০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(3)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-03</span><span class="kanji-watermark">万〜小</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৩</div>
+                            <div class="card-lesson-desc">মৌলিক ক্রিয়া ও আকার (২১–৩০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(4)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-04</span><span class="kanji-watermark">上〜男</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৪</div>
+                            <div class="card-lesson-desc">অবস্থান ও প্রকৃতি (৩১–৪০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(5)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-05</span><span class="kanji-watermark">女〜時</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৫</div>
+                            <div class="card-lesson-desc">পরিবার ও সময় (৪১–৫০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(6)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-06</span><span class="kanji-watermark">間〜車</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৬</div>
+                            <div class="card-lesson-desc">সময় ও পরিমাপ (৫১–৬০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(7)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-07</span><span class="kanji-watermark">天〜外</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৭</div>
+                            <div class="card-lesson-desc">প্রকৃতি ও ক্রিয়াপদ (৬১–৭০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(8)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-08</span><span class="kanji-watermark">語〜北</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৮</div>
+                            <div class="card-lesson-desc">দিক ও ভাষা (৭১–৮০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(9)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-09</span><span class="kanji-watermark">長〜買</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ৯</div>
+                            <div class="card-lesson-desc">শরীর ও বিশেষণ (৮১–৯০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(10)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-10</span><span class="kanji-watermark">朝〜飲</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ১০</div>
+                            <div class="card-lesson-desc">দৈনন্দিন কাজ ও সময় (৯১–১০০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(11)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-11</span><span class="kanji-watermark">多〜走</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ১১</div>
+                            <div class="card-lesson-desc">অবস্থা ও গতি (১০১–১১০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                    <div class="lesson-card" onclick="openLesson(12)">
+                        <div>
+                            <div class="card-top"><span class="kl-badge">KL-12</span><span class="kanji-watermark">歩〜駅</span></div>
+                            <div class="card-lesson-title">কাঞ্জি লেসন ১২</div>
+                            <div class="card-lesson-desc">স্থান ও ভ্রমণ (১১১–১২০)</div>
+                        </div>
+                        <div class="card-arrow"><span class="card-arrow-box"><i class="fa-solid fa-arrow-right"></i></span></div>
+                    </div>
+                </div>
             </div>
-            <div id="kanjiListContainer"></div>
-        </div>
-    </main>
 
-    <!-- ৩. ব্লাইন্ড টেস্ট পপ-আপ -->
+            <!-- ২. কাঞ্জি লিস্ট ভিউ -->
+            <div id="kanjiDetailView" class="kanji-view">
+                <div class="view-header">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 id="lessonHeaderTitle">কাঞ্জি তালিকা</h3>
+                </div>
+                <div id="kanjiListContainer"></div>
+            </div>
+        </main>
+
+        <!-- ৩-বাটনের বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ৩. ব্লাইন্ড টেস্ট / প্র্যাকটিস পপ-আপ -->
     <div class="modal-overlay" id="blindTestModal">
         <div class="blind-test-card">
-            <button class="modal-close-icon" onclick="closeBlindModal()">&times;</button>
+            <button class="modal-close-icon" onclick="closeBlindModal()" aria-label="বন্ধ করুন">&times;</button>
             <h4 class="blind-title" id="blindModalTitle">Blind Test (না দেখে লিখুন)</h4>
 
             <div class="blind-canvas-box">
@@ -691,37 +1043,18 @@
             <div class="blind-status-text" id="blindStatus"></div>
 
             <div class="blind-btn-group">
-                <button class="blind-btn btn-hint" id="hintBtn" onclick="toggleHint()"><i class="fa-regular fa-lightbulb"></i> Hint</button>
-                <button class="blind-btn btn-retry" onclick="restartTest()"><i class="fa-solid fa-arrow-rotate-right"></i> Retry</button>
+                <button class="blind-btn btn-hint" id="hintBtn" onclick="toggleHint()">
+                    <i class="fa-regular fa-lightbulb"></i> Hint
+                </button>
+                <button class="blind-btn btn-retry" onclick="restartTest()">
+                    <i class="fa-solid fa-arrow-rotate-right"></i> Retry
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- বটম ন্যাভিগেশন বার -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-item">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-item">
-            <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
-
     <script>
+        // সম্পূর্ণ ১ থেকে ১২০টি N5 কাঞ্জি ডেটা (১০০% অক্ষুণ্ণ)
         const kanjiData = {
             1: [
                 { id: "01", char: "人", code: "04eba", kun: "ひと (hito)", on: "ジン・ニン (jin / nin)", meaning: "মানুষ / ব্যক্তি", vocab: [{ w: "あの人 (あのひと)", m: "ঐ ব্যক্তি" }, { w: "日本人 (にほんじん)", m: "জাপানি ব্যক্তি" }, { w: "三人 (さんにん)", m: "তিনজন ব্যক্তি" }] },
@@ -784,7 +1117,7 @@
                 { id: "50", char: "時", code: "06642", kun: "とき (toki)", on: "ジ (ji)", meaning: "সময় / ঘন্টা", vocab: [{ w: "時 (とき)", m: "সময়" }, { w: "一時 (いちじ)", m: "১ টা বাজে" }, { w: "時間 (じかん)", m: "সময় (Time)" }] }
             ],
             6: [
-                { id: "51", char: "间", code: "09593", kun: "あいだ・ま (aida / ma)", on: "カン・ケン (kan / ken)", meaning: "ব্যবধান / মাঝে", vocab: [{ w: "間 (あいだ)", m: "মাঝখানে" }, { w: "時間 (じかん)", m: "সময়" }, { w: "二時間 (にじかん)", m: "দুই ঘণ্টা" }] },
+                { id: "51", char: "間", code: "09593", kun: "あいだ・ま (aida / ma)", on: "カン・ケン (kan / ken)", meaning: "ব্যবধান / মাঝে", vocab: [{ w: "間 (あいだ)", m: "মাঝখানে" }, { w: "時間 (じかん)", m: "সময়" }, { w: "二時間 (にじかん)", m: "দুই ঘণ্টা" }] },
                 { id: "52", char: "分", code: "05206", kun: "わ(ける) (wa-keru)", on: "フン・ブン (fun / bun)", meaning: "মিনিট / ভাগ করা", vocab: [{ w: "五分 (ごふん)", m: "৫ মিনিট" }, { w: "十分 (じゅっぷん)", m: "১০ মিনিট" }, { w: "分けます (わけます)", m: "ভাগ করা" }] },
                 { id: "53", char: "半", code: "0534a", kun: "なか(ば) (naka-ba)", on: "ハン (han)", meaning: "অর্ধেক / Half", vocab: [{ w: "半 (はん)", m: "অর্ধেক" }, { w: "八時半 (はちじはん)", m: "সাড়ে আটটা" }, { w: "半分 (はんぶん)", m: "অর্ধেক অংশ" }] },
                 { id: "54", char: "毎", code: "06bce", kun: "ごと (goto)", on: "マイ (mai)", meaning: "প্রতি / Every", vocab: [{ w: "毎日 (まいにち)", m: "প্রতিদিন" }, { w: "毎月 (まいつき)", m: "প্রতি মাসে" }, { w: "毎週 (まいしゅう)", m: "প্রতি সপ্তাহে" }] },
@@ -913,7 +1246,7 @@
 
                 const paths = svg.querySelectorAll("path");
                 paths.forEach(p => {
-                    p.style.stroke = "#1E252D";
+                    p.style.stroke = "#111111";
                     p.style.strokeWidth = "4.2";
                     p.style.strokeLinecap = "round";
                     p.style.strokeLinejoin = "round";
@@ -933,18 +1266,19 @@
 
             items.forEach((k, index) => {
                 const itemDiv = document.createElement("div");
-                itemDiv.className = `kanji-item`;
+                itemDiv.className = "kanji-item";
                 itemDiv.id = `kanjiItem_${index}`;
 
-                let vocabHtml = k.vocab.map(v => `<li><span class="jp-word">${v.w}</span> — ${v.m}</li>`).join('');
+                const vocabHtml = k.vocab.map(v => `<li><span class="jp-word">${v.w}</span> — ${v.m}</li>`).join('');
 
                 itemDiv.innerHTML = `
                     <div class="kanji-header" onclick="toggleKanji(${index})">
                         <div class="left-info">
                             <span class="icon-box">${k.id}</span>
-                            <span>Kanji: ${k.char}</span>
+                            <span class="kanji-char-preview">${k.char}</span>
+                            <span class="kanji-meaning-preview">• ${k.meaning}</span>
                         </div>
-                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                        <span class="arrow-icon"><i class="fa-solid fa-chevron-right"></i></span>
                     </div>
                     <div class="kanji-body">
                         <div class="kanji-anim-stage">
@@ -967,7 +1301,7 @@
                             <div><strong>Onyomi:</strong> <span class="jp-font">${k.on}</span></div>
                             <div><strong>Meaning:</strong> ${k.meaning}</div>
                         </div>
-                        <div class="detail-sub-title"><i class="fa-solid fa-book-bookmark" style="color:var(--teal-primary);"></i> Vocabulary</div>
+                        <div class="detail-sub-title"><i class="fa-solid fa-book-bookmark" style="color:var(--bd-green);"></i> Vocabulary</div>
                         <ul class="vocab-list">${vocabHtml}</ul>
                     </div>
                 `;
@@ -1028,9 +1362,9 @@
             const paths = svgEl.querySelectorAll("path");
             let delay = 0;
 
-            paths.forEach((path, i) => {
+            paths.forEach((path) => {
                 const len = path.getTotalLength();
-                path.style.stroke = "#00A896";
+                path.style.stroke = "#006A4E";
                 path.style.strokeWidth = "4.5";
                 path.style.strokeLinecap = "round";
                 path.style.strokeLinejoin = "round";
@@ -1048,7 +1382,7 @@
             });
         }
 
-        /* অটো-স্ন্যাপ ব্লাইন্ড টেস্ট ইঞ্জিন */
+        /* অটো-স্ন্যাপ ব্লাইন্ড টেস্ট ও প্র্যাকটিস ইঞ্জিন */
         const canvas = document.getElementById("drawCanvas");
         const ctx = canvas.getContext("2d");
         const testSvgLayer = document.getElementById("testSvgLayer");
@@ -1080,7 +1414,7 @@
                 gain.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
-            } catch(e) {}
+            } catch (e) {}
         }
 
         function playSnapSound() {
@@ -1094,12 +1428,16 @@
         }
 
         async function openCanvasModal(char, hexCode, mode) {
-            showHint = true;
+            showHint = (mode === 'practice');
             currentStrokeIdx = 0;
 
-            modalTitle.innerText = "Blind Test (না দেখে লিখুন)";
+            modalTitle.innerText = mode === 'practice'
+                ? `Practice (দেখে লিখুন) — ${char}`
+                : `Blind Test (না দেখে লিখুন) — ${char}`;
             statusText.className = "blind-status-text";
-            statusText.innerText = "";
+            statusText.innerText = mode === 'practice'
+                ? "হালকা রেখা ধরে লিখুন"
+                : "না দেখে স্ট্রোক অনুযায়ী লিখুন";
 
             document.getElementById("blindTestModal").style.display = "flex";
 
@@ -1153,7 +1491,7 @@
 
                 if (index < currentStrokeIdx) {
                     p.style.display = "block";
-                    p.style.stroke = "#1E252D";
+                    p.style.stroke = "#006A4E";
                     p.style.strokeWidth = "6.5";
                     p.style.opacity = "1";
                 } else if (index === currentStrokeIdx) {
@@ -1199,12 +1537,12 @@
         ctx.lineWidth = 14;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "#1E252D";
+        ctx.strokeStyle = "#111111";
 
         function getCanvasCoords(e) {
             const rect = canvas.getBoundingClientRect();
-            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0].clientY);
             return {
                 x: (clientX - rect.left),
                 y: (clientY - rect.top)

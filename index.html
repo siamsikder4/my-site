@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -31,23 +32,28 @@
 
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
-            --text-title: #1E252D;
-            --text-sub: #8B95A5;
-            
-            --teal-banner: #00A896;
-            
+            --bg-outer: #F2F4F7;
+            --bg-canvas: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --ink: #111111;
+            --text-sub: #525B66;
+
+            /* Bangladesh & Japan Neo-Brutalist Accents */
+            --bd-red: #C8102E;
+            --bd-green: #006A4E;
+
+            /* Soft Pastel Card Tints */
             --card-purple-bg: #F5EDFA;
             --badge-purple: #9B51E0;
-            
+
             --card-blue-bg: #E8F5FD;
             --badge-blue: #2D9CDB;
-            
+
             --card-pink-bg: #FEECEF;
             --badge-pink: #EB5757;
-            
+
             --card-mint-bg: #E3F8F2;
-            --badge-mint: #27AE60;
+            --badge-mint: #006A4E;
 
             --card-orange-bg: #FFF4E8;
             --badge-orange: #F2994A;
@@ -61,26 +67,51 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-title);
-            padding-bottom: 100px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Mobile-first App Shell (480px centered on desktop, full width on mobile) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 17, 17, 0.08);
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
         }
 
         .container {
-            max-width: 440px;
-            margin: 0 auto;
-            padding: 0 18px;
+            width: 100%;
+            padding: 0 16px;
+            flex: 1;
         }
 
-        /* হেডার ও স্ট্যাটাস বার */
+        /* 1. STICKY TOP BAR */
         .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 18px;
-            background: var(--bg-canvas);
+            padding: 12px 16px;
+            background: var(--bg-white);
+            border-bottom: 2px solid var(--ink);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -93,14 +124,17 @@
         }
 
         .user-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #FEEBC8;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .user-avatar img {
@@ -109,11 +143,44 @@
             object-fit: cover;
         }
 
+        .brand-stack {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
         .greeting-text {
-            font-size: 14px;
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.3px;
+        }
+
+        .brand-subtag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .brand-subtag .tag-jp {
+            font-size: 9px;
             font-weight: 800;
-            color: var(--text-title);
-            letter-spacing: -0.2px;
+            color: var(--bd-green);
+            background: #E3F8F2;
+            border: 1px solid var(--bd-green);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        .brand-subtag .tag-bd {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--bd-red);
+            background: #FEECEF;
+            border: 1px solid var(--bd-red);
+            padding: 1px 4px;
+            border-radius: 4px;
         }
 
         .header-stats {
@@ -122,40 +189,43 @@
             gap: 8px;
         }
 
-        /* অ্যানিমেটেড স্ট্রিক ও এক্সপি পিল */
-        .streak-pill {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 6px 12px;
+        /* Neo-Brutalist Streak & XP Pills */
+        .streak-pill,
+        .xp-pill {
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            padding: 5px 10px;
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
+            gap: 5px;
+            font-size: 12.5px;
             font-weight: 800;
-            color: var(--text-title);
-            box-shadow: 0 2px 8px rgba(235, 87, 87, 0.08);
-            border: 1px solid rgba(235, 87, 87, 0.15);
-            transition: transform 0.2s ease;
+            color: var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .streak-pill:active {
-            transform: scale(0.95);
+        .streak-pill:active,
+        .xp-pill:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
         }
 
         /* আগুনের লাইভ ফ্লেম অ্যানিমেশন */
         .fire-icon {
-            color: #EB5757;
+            color: var(--bd-red);
             font-size: 14px;
             display: inline-block;
             transform-origin: center bottom;
             animation: fireFlamePulse 1.4s infinite alternate ease-in-out;
-            filter: drop-shadow(0 2px 4px rgba(235, 87, 87, 0.4));
+            filter: drop-shadow(0 2px 4px rgba(200, 16, 46, 0.35));
         }
 
         @keyframes fireFlamePulse {
             0% {
                 transform: scale(0.95) rotate(-3deg);
-                filter: drop-shadow(0 2px 4px rgba(235, 87, 87, 0.35));
+                filter: drop-shadow(0 2px 4px rgba(200, 16, 46, 0.35));
             }
             50% {
                 transform: scale(1.12) rotate(3deg);
@@ -163,31 +233,12 @@
             }
             100% {
                 transform: scale(1.22) rotate(-2deg);
-                filter: drop-shadow(0 4px 10px rgba(235, 87, 87, 0.7));
+                filter: drop-shadow(0 4px 10px rgba(200, 16, 46, 0.7));
             }
         }
 
-        .xp-pill {
-            background: #FFFFFF;
-            border-radius: 20px;
-            padding: 6px 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-title);
-            box-shadow: 0 2px 8px rgba(242, 201, 76, 0.12);
-            border: 1px solid rgba(242, 201, 76, 0.25);
-            transition: transform 0.2s ease;
-        }
-
-        .xp-pill:active {
-            transform: scale(0.95);
-        }
-
         .xp-bolt-icon {
-            color: #F2C94C;
+            color: #F2B705;
             font-size: 13px;
             display: inline-block;
             animation: boltGlowPulse 1.8s infinite ease-in-out;
@@ -196,11 +247,11 @@
         @keyframes boltGlowPulse {
             0%, 100% {
                 transform: scale(1);
-                filter: drop-shadow(0 0 1px rgba(242, 201, 76, 0.3));
+                filter: drop-shadow(0 0 1px rgba(242, 183, 5, 0.3));
             }
             50% {
                 transform: scale(1.18);
-                filter: drop-shadow(0 0 6px rgba(242, 201, 76, 0.8));
+                filter: drop-shadow(0 0 6px rgba(242, 183, 5, 0.8));
             }
         }
 
@@ -216,64 +267,168 @@
             100% { transform: scale(1); opacity: 1; }
         }
 
-        /* ব্যানার অ্যালার্ট */
+        /* 2. GLOBAL ALERT BANNER */
         .global-alert-banner {
             display: none;
-            background: #FEECEF;
-            border: 1px solid #FCD3D9;
-            color: #EB5757;
-            padding: 8px 14px;
-            font-size: 12px;
-            font-weight: 600;
+            background: #FFF0F2;
+            border: 2px solid var(--bd-red);
+            color: var(--bd-red);
+            padding: 10px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
             text-align: center;
             border-radius: 12px;
-            margin-bottom: 12px;
+            margin-top: 14px;
+            box-shadow: 3px 3px 0 var(--bd-red);
         }
 
-        /* টিল গ্রিন হিরো কার্ড */
-        .hero-banner {
-            background-color: var(--teal-banner);
-            border-radius: 20px;
-            padding: 20px 20px;
-            color: #ffffff;
-            margin: 10px 0 20px;
+        /* 3. NEO-BRUTALIST HERO SECTION WITH DOT-GRID & WATERMARK */
+        .hero-wrapper {
             position: relative;
+            margin: 16px -16px 20px;
+            padding: 14px 16px 22px;
+            background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+            background-size: 18px 18px;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(17, 17, 17, 0.08);
+        }
+
+        .hero-watermark {
+            position: absolute;
+            right: -6px;
+            top: -8px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+            font-size: 108px;
+            line-height: 1;
+            color: rgba(17, 17, 17, 0.045);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        .hero-banner {
+            position: relative;
+            z-index: 1;
+            background-color: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            color: var(--ink);
+            margin-right: 8px;
+            box-shadow: 5px 5px 0 var(--bd-green), 10px 10px 0 var(--bd-red);
+        }
+
+        .hero-top-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 26px;
+            height: 7px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 17, 17, 0.25);
+            flex-shrink: 0;
+        }
+
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        .hero-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: var(--bd-green);
+            text-transform: uppercase;
         }
 
         .hero-banner h2 {
-            font-size: 15.5px;
-            font-weight: 800;
-            line-height: 1.4;
+            font-size: 16.5px;
+            font-weight: 900;
+            line-height: 1.38;
+            color: var(--ink);
             margin-bottom: 6px;
         }
 
         .hero-banner p {
-            font-size: 12px;
-            opacity: 0.9;
-            line-height: 1.45;
+            font-size: 12.5px;
+            color: var(--text-sub);
+            font-weight: 600;
+            line-height: 1.48;
+            margin-bottom: 12px;
         }
 
-        /* সেকশন হেডার */
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .hero-mini-pill {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--ink);
+            background: #F4F1EA;
+            border: 1.5px solid var(--ink);
+            border-radius: 7px;
+            padding: 3px 8px;
+        }
+
+        .hero-mini-pill.accent {
+            color: var(--bd-red);
+            background: #FFF0F2;
+            border-color: var(--bd-red);
+        }
+
+        /* SECTION HEADERS */
         .section-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             margin: 22px 0 12px;
+            gap: 8px;
+        }
+
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .section-title {
-            font-size: 14.5px;
-            font-weight: 800;
-            color: var(--text-title);
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: -0.2px;
         }
 
         .section-subtag {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-sub);
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--ink);
+            background: var(--bg-white);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            padding: 3px 9px;
+            box-shadow: 2px 2px 0 var(--ink);
+            white-space: nowrap;
         }
 
-        /* কার্ড গ্রিড */
+        /* 2-COLUMN NEO-BRUTALIST CARD GRID */
         .card-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -281,19 +436,22 @@
         }
 
         .app-card {
-            border-radius: 18px;
-            padding: 16px 14px;
+            border-radius: 14px;
+            padding: 15px 14px;
             text-decoration: none;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            min-height: 112px;
-            transition: transform 0.15s ease;
+            min-height: 116px;
+            border: 2px solid var(--ink);
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
             position: relative;
         }
 
         .app-card:active {
-            transform: scale(0.97);
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         .card-purple { background-color: var(--card-purple-bg); }
@@ -303,17 +461,19 @@
         .card-orange { background-color: var(--card-orange-bg); }
 
         .card-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             color: #ffffff;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             font-family: 'Noto Sans JP', sans-serif;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .card-badge.badge-purple { background-color: var(--badge-purple); }
@@ -323,14 +483,14 @@
         .card-badge.badge-orange { background-color: var(--badge-orange); }
 
         .app-card h4 {
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 800;
-            color: var(--text-title);
-            margin-bottom: 2px;
+            color: var(--ink);
+            margin-bottom: 3px;
         }
 
         .app-card p {
-            font-size: 10.5px;
+            font-size: 11px;
             color: var(--text-sub);
             font-weight: 600;
             line-height: 1.35;
@@ -338,33 +498,42 @@
 
         .mini-alert-tag {
             position: absolute;
-            top: 12px;
-            right: 12px;
-            background: #ffffff;
-            color: var(--badge-orange);
-            font-size: 8px;
-            font-weight: 800;
-            padding: 2px 6px;
+            top: 10px;
+            right: 10px;
+            background: var(--bg-white);
+            color: var(--bd-red);
+            border: 1.5px solid var(--ink);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 7px;
             border-radius: 6px;
+            text-transform: uppercase;
         }
 
-        /* All Session */
+        /* ALL SESSION VERTICAL NEO-BRUTALIST LIST */
         .session-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 11px;
         }
 
         .session-item {
-            background: #FFFFFF;
-            border-radius: 16px;
+            background: var(--bg-white);
+            border-radius: 14px;
             padding: 13px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             text-decoration: none;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            border: 1px solid #EEF1F6;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .session-item:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
         }
 
         .session-left {
@@ -374,38 +543,181 @@
         }
 
         .session-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 15px;
+            flex-shrink: 0;
         }
 
         .session-info h4 {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-title);
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 1px;
         }
 
         .session-info p {
-            font-size: 10.5px;
+            font-size: 11px;
             color: var(--text-sub);
-            font-weight: 500;
+            font-weight: 600;
         }
 
-        /* বটম বার */
+        .session-arrow {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1.5px solid var(--ink);
+            background: #FAFAFA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* 9. DARK NEO-BRUTALIST FOOTER */
+        .site-footer {
+            margin-top: 28px;
+            background-color: var(--ink);
+            color: #FFFFFF;
+            border-top: 2px solid var(--ink);
+            padding-bottom: 92px; /* Clears fixed bottom navigation cleanly */
+        }
+
+        .footer-flag-stripe {
+            width: 100%;
+            height: 6px;
+            display: flex;
+        }
+
+        .footer-flag-stripe span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .footer-flag-stripe span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        .footer-inner {
+            padding: 22px 18px 18px;
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            margin-bottom: 16px;
+        }
+
+        .footer-brand-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .footer-brand-title strong {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: -0.2px;
+            color: #FFFFFF;
+        }
+
+        .footer-jpbd-pill {
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1.5px solid #34D399;
+            color: #34D399;
+            background: rgba(0, 106, 78, 0.25);
+        }
+
+        .footer-tagline {
+            font-size: 12.5px;
+            color: #CBD5E1;
+            line-height: 1.5;
+            max-width: 270px;
+        }
+
+        .scroll-top-btn {
+            background: #1C1F24;
+            color: #FFFFFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 2.5px 2.5px 0 var(--bd-red);
+            border-radius: 9px;
+            padding: 7px 11px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .scroll-top-btn:active {
+            transform: translate(1px, 1px);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .footer-link-pill {
+            text-decoration: none;
+            color: #E2E8F0;
+            background: #1B1E23;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .footer-link-pill:hover {
+            border-color: var(--bd-green);
+            color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            color: #94A3B8;
+            font-weight: 600;
+        }
+
+        /* 10. FIXED BOTTOM NAVIGATION BAR */
         .bottom-nav {
             position: fixed;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
-            background: #FFFFFF;
-            border-top: 1px solid #ECEFF4;
+            max-width: 480px;
+            background: var(--bg-white);
+            border-top: 2px solid var(--ink);
             display: flex;
             justify-content: space-around;
-            padding: 10px 10px 18px;
+            align-items: center;
+            padding: 8px 8px 14px;
             z-index: 200;
         }
 
@@ -413,270 +725,357 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             text-decoration: none;
-            color: #9AA5B5;
-            font-size: 10px;
-            font-weight: 600;
-            min-width: 50px;
+            color: #6B7280;
+            font-size: 10.5px;
+            font-weight: 700;
+            min-width: 56px;
+            padding: 5px 8px;
+            border-radius: 10px;
+            border: 1.5px solid transparent;
+            transition: all 0.15s ease;
         }
 
         .nav-item i, .nav-item .nav-kana {
-            font-size: 18px;
-            height: 20px;
+            font-size: 17px;
+            height: 19px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .nav-item.active {
-            color: var(--teal-banner);
+            color: var(--bd-red);
+            background: #FFF0F2;
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--bd-green);
             font-weight: 800;
         }
     </style>
 </head>
 <body>
 
-    <!-- টপ স্ট্যাটাস বার -->
-    <header class="top-bar">
-        <div class="user-greeting">
-            <div class="user-avatar">
-                <img id="mainAppLogo" src="logo.png" alt="Logo" onerror="this.src='https://placehold.co/100x100/00A896/ffffff?text=K'">
+    <div class="app-shell">
+        <!-- টপ স্ট্যাটাস বার -->
+        <header class="top-bar">
+            <div class="user-greeting">
+                <div class="user-avatar">
+                    <img id="mainAppLogo" src="logo.png" alt="Logo" onerror="this.src='https://placehold.co/100x100/006A4E/ffffff?text=K'">
+                </div>
+                <div class="brand-stack">
+                    <div class="greeting-text">KOTOBA</div>
+                    <div class="brand-subtag">
+                        <span class="tag-jp">JP</span>
+                        <span class="tag-bd">BD</span>
+                    </div>
+                </div>
             </div>
-            <div class="greeting-text">KOTOBA</div>
-        </div>
-        <div class="header-stats">
-            <div class="streak-pill" title="Daily Streak">
-                <i class="fa-solid fa-fire fire-icon"></i>
-                <span id="streakCountText">0</span>
+            <div class="header-stats">
+                <div class="streak-pill" title="Daily Streak">
+                    <i class="fa-solid fa-fire fire-icon"></i>
+                    <span id="streakCountText">0</span>
+                </div>
+                <div class="xp-pill" title="XP Points">
+                    <i class="fa-solid fa-bolt xp-bolt-icon"></i>
+                    <span id="userXpText">0</span>
+                </div>
             </div>
-            <div class="xp-pill" title="XP Points">
-                <i class="fa-solid fa-bolt xp-bolt-icon"></i>
-                <span id="userXpText">0</span>
+        </header>
+
+        <main class="container">
+
+            <!-- গ্লোবাল ব্যানার অ্যালার্ট -->
+            <div id="homeGlobalAlert" class="global-alert-banner"></div>
+
+            <!-- হিরো ব্যানার -->
+            <section class="hero-wrapper">
+                <div class="hero-watermark" aria-hidden="true">言葉</div>
+                <div class="hero-banner">
+                    <div class="hero-top-meta">
+                        <span class="flag-mini-bar" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span class="hero-tag">DAILY STREAK</span>
+                    </div>
+                    <h2>Consistency is key. You've crushed 12 days in a row! 🔥</h2>
+                    <p>So close! You're just 13 lessons away from finishing N5 Level.</p>
+                    <div class="hero-pills">
+                        <span class="hero-mini-pill">N5 &amp; N4 Ready</span>
+                        <span class="hero-mini-pill accent">JLPT / NAT / JFT</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- বিজ্ঞাপন স্লট -->
+            <div id="homeAdContainer" style="display:none; justify-content:center; margin-bottom:18px;"></div>
+
+            <!-- সেকশন ১: N5 ফাউন্ডেশন -->
+            <div class="section-header" id="n5-section">
+                <div class="section-title-wrap">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 class="section-title">N5 Level</h3>
+                </div>
+                <span class="section-subtag">JLPT / NAT / JLCT</span>
             </div>
-        </div>
-    </header>
+            <div class="card-grid">
 
-    <main class="container">
-
-        <!-- গ্লোবাল ব্যানার অ্যালার্ট -->
-        <div id="homeGlobalAlert" class="global-alert-banner"></div>
-
-        <!-- হিরো ব্যানার -->
-        <div class="hero-banner">
-            <h2>Consistency is key. You've crushed 12 days in a row! 🔥</h2>
-            <p>So close! You're just 13 lessons away from finishing N5 Level.</p>
-        </div>
-
-        <!-- বিজ্ঞাপন স্লট -->
-        <div id="homeAdContainer" style="display:none; justify-content:center; margin-bottom:14px;"></div>
-
-        <!-- সেকশন ১: N5 ফাউন্ডেশন -->
-        <div class="section-header">
-            <h3 class="section-title">N5 Level</h3>
-            <span class="section-subtag">JLPT / NAT / JLCT</span>
-        </div>
-        <div class="card-grid">
-            
-            <!-- বর্ণমালা -->
-            <a href="alphabet.html" class="app-card card-purple">
-                <div class="card-badge badge-purple">あ</div>
-                <div>
-                    <h4>বর্ণমালা</h4>
-                    <p>Hiragana & Katakana</p>
-                </div>
-            </a>
-
-            <!-- কাঞ্জি -->
-            <a href="kanji.html" class="app-card card-pink">
-                <div class="card-badge badge-pink">字</div>
-                <div>
-                    <h4>Kanji</h4>
-                    <p>Basic & Essential Kanji</p>
-                </div>
-            </a>
-
-            <!-- Bunpou -->
-            <a href="n5-grammar.html" class="app-card card-mint">
-                <div class="card-badge badge-mint">文法</div>
-                <div>
-                    <h4>Bunpou</h4>
-                    <p>Complete N5 Grammar</p>
-                </div>
-            </a>
-
-            <!-- Vocab -->
-            <a href="n5-vocab.html" class="app-card card-blue">
-                <div class="card-badge badge-blue">語</div>
-                <div>
-                    <h4>Vocab</h4>
-                    <p>N5 Vocabulary & Words</p>
-                </div>
-            </a>
-
-            <!-- Lesson Practice -->
-            <a href="#" class="app-card card-orange">
-                <div class="card-badge badge-orange"><i class="fa-solid fa-list-check"></i></div>
-                <div>
-                    <h4>Lesson Practice</h4>
-                    <p>Chapter-wise Mock Tests</p>
-                </div>
-            </a>
-
-            <!-- Appendices -->
-            <a href="appendices.html" class="app-card card-mint">
-                <div class="card-badge badge-mint"><i class="fa-solid fa-folder-open"></i></div>
-                <div>
-                    <h4>Appendices</h4>
-                    <p>Charts & Reference Lists</p>
-                </div>
-            </a>
-        </div>
-
-        <!-- All Session -->
-        <div class="section-header">
-            <h3 class="section-title">All Session</h3>
-            <span class="section-subtag">Practice & Past Papers</span>
-        </div>
-        <div class="session-list">
-            
-            <a href="#" class="session-item">
-                <div class="session-left">
-                    <div class="session-icon" style="background:#E8F5FD; color:var(--badge-blue);">
-                        <i class="fa-solid fa-headphones"></i>
+                <!-- বর্ণমালা -->
+                <a href="alphabet.html" class="app-card card-purple">
+                    <div class="card-badge badge-purple">あ</div>
+                    <div>
+                        <h4>বর্ণমালা</h4>
+                        <p>Hiragana &amp; Katakana</p>
                     </div>
-                    <div class="session-info">
-                        <h4>Choukai (聴解)</h4>
-                        <p>Vol. 1 · N5 Listening Practice</p>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:#C4CDD5; font-size:12px;"></i>
-            </a>
+                </a>
 
-            <a href="#" class="session-item">
-                <div class="session-left">
-                    <div class="session-icon" style="background:#E3F8F2; color:var(--badge-mint);">
-                        <i class="fa-solid fa-book-open"></i>
+                <!-- কাঞ্জি -->
+                <a href="kanji.html" class="app-card card-pink">
+                    <div class="card-badge badge-pink">字</div>
+                    <div>
+                        <h4>Kanji</h4>
+                        <p>Basic &amp; Essential Kanji</p>
                     </div>
-                    <div class="session-info">
-                        <h4>Dokkai (読解)</h4>
-                        <p>Vol. 1 · N5 Reading Practice</p>
+                </a>
+
+                <!-- Bunpou -->
+                <a href="n5-grammar.html" class="app-card card-mint">
+                    <div class="card-badge badge-mint">文法</div>
+                    <div>
+                        <h4>Bunpou</h4>
+                        <p>Complete N5 Grammar</p>
                     </div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:#C4CDD5; font-size:12px;"></i>
-            </a>
+                </a>
 
-            <a href="mock-test.html" class="session-item">
-                <div class="session-left">
-                    <div class="session-icon" style="background:#FFF4E8; color:var(--badge-orange);">
-                        <i class="fa-solid fa-file-signature"></i>
+                <!-- Vocab -->
+                <a href="n5-vocab.html" class="app-card card-blue">
+                    <div class="card-badge badge-blue">語</div>
+                    <div>
+                        <h4>Vocab</h4>
+                        <p>N5 Vocabulary &amp; Words</p>
                     </div>
-                    <div class="session-info">
-                        <h4>Past Papers</h4>
-                        <p>NAT / JLPT Previous Questions</p>
+                </a>
+
+                <!-- Lesson Practice -->
+                <a href="#" class="app-card card-orange">
+                    <div class="card-badge badge-orange"><i class="fa-solid fa-list-check"></i></div>
+                    <div>
+                        <h4>Lesson Practice</h4>
+                        <p>Chapter-wise Mock Tests</p>
                     </div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:#C4CDD5; font-size:12px;"></i>
-            </a>
+                </a>
 
-            <a href="#" class="session-item">
-                <div class="session-left">
-                    <div class="session-icon" style="background:#F5EDFA; color:var(--badge-purple);">
-                        <i class="fa-solid fa-video"></i>
+                <!-- Appendices -->
+                <a href="appendices.html" class="app-card card-mint">
+                    <div class="card-badge badge-mint"><i class="fa-solid fa-folder-open"></i></div>
+                    <div>
+                        <h4>Appendices</h4>
+                        <p>Charts &amp; Reference Lists</p>
                     </div>
-                    <div class="session-info">
-                        <h4>Skype / Zoom</h4>
-                        <p>Live Class & Mentorship Support</p>
+                </a>
+            </div>
+
+            <!-- All Session -->
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 class="section-title">All Session</h3>
+                </div>
+                <span class="section-subtag">Practice &amp; Past Papers</span>
+            </div>
+            <div class="session-list">
+
+                <a href="#" class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon" style="background:#E8F5FD; color:var(--badge-blue);">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+                        <div class="session-info">
+                            <h4>Choukai (聴解)</h4>
+                            <p>Vol. 1 · N5 Listening Practice</p>
+                        </div>
                     </div>
-                </div>
-                <i class="fa-solid fa-chevron-right" style="color:#C4CDD5; font-size:12px;"></i>
-            </a>
-        </div>
+                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
 
-        <!-- সেকশন ২: A1-A2 -->
-        <div class="section-header">
-            <h3 class="section-title">Beginner - Elementary</h3>
-            <span class="section-subtag">A1-A2 · JFT</span>
-        </div>
-        <div class="card-grid">
-            <a href="#" class="app-card card-pink">
-                <div class="card-badge badge-pink"><i class="fa-regular fa-comments"></i></div>
-                <div>
-                    <h4>Conversation</h4>
-                    <p>Daily Dialogue Guides</p>
-                </div>
-            </a>
-            <a href="#" class="app-card card-orange">
-                <span class="mini-alert-tag">Soon</span>
-                <div class="card-badge badge-orange"><i class="fa-solid fa-book-open-reader"></i></div>
-                <div>
-                    <h4>Grammar</h4>
-                    <p>Introductory Grammar Lessons</p>
-                </div>
-            </a>
-        </div>
+                <a href="#" class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon" style="background:#E3F8F2; color:var(--badge-mint);">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="session-info">
+                            <h4>Dokkai (読解)</h4>
+                            <p>Vol. 1 · N5 Reading Practice</p>
+                        </div>
+                    </div>
+                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
 
-        <!-- সেকশন ৩: N4 লেভেল -->
-        <div class="section-header">
-            <h3 class="section-title">N4 Level</h3>
-            <span class="section-subtag">Lesson 26-50</span>
-        </div>
-        <div class="card-grid" style="margin-bottom: 24px;">
-            <a href="n4-vocab.html" class="app-card card-blue">
-                <div class="card-badge badge-blue">語</div>
-                <div>
-                    <h4>Vocab</h4>
-                    <p>Lesson 26-50 Complete Vocabulary</p>
-                </div>
-            </a>
-            <a href="n4-grammar.html" class="app-card card-mint">
-                <div class="card-badge badge-mint">文法</div>
-                <div>
-                    <h4>Bunpou</h4>
-                    <p>Lesson 26-46 Grammar Rules</p>
-                </div>
-            </a>
-            <a href="n4kanji.html" class="app-card card-pink">
-                <div class="card-badge badge-pink">字</div>
-                <div>
-                    <h4>Kanji</h4>
-                    <p>N4 Essential Kanji Set</p>
-                </div>
-            </a>
-            <a href="#" class="app-card card-purple">
-                <div class="card-badge badge-purple"><i class="fa-solid fa-book-open"></i></div>
-                <div>
-                    <h4>Reading</h4>
-                    <p>N4 Reading Comprehension</p>
-                </div>
-            </a>
-        </div>
+                <a href="mock-test.html" class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon" style="background:#FFF4E8; color:var(--badge-orange);">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div class="session-info">
+                            <h4>Past Papers</h4>
+                            <p>NAT / JLPT Previous Questions</p>
+                        </div>
+                    </div>
+                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
 
-    </main>
+                <a href="#" class="session-item">
+                    <div class="session-left">
+                        <div class="session-icon" style="background:#F5EDFA; color:var(--badge-purple);">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <div class="session-info">
+                            <h4>Skype / Zoom</h4>
+                            <p>Live Class &amp; Mentorship Support</p>
+                        </div>
+                    </div>
+                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+            </div>
 
-    <!-- বটম ন্যাভিগেশন বার -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item active">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-item">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-item">
-            <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+            <!-- সেকশন ২: A1-A2 -->
+            <div class="section-header">
+                <div class="section-title-wrap">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 class="section-title">Beginner - Elementary</h3>
+                </div>
+                <span class="section-subtag">A1-A2 · JFT</span>
+            </div>
+            <div class="card-grid">
+                <a href="#" class="app-card card-pink">
+                    <div class="card-badge badge-pink"><i class="fa-regular fa-comments"></i></div>
+                    <div>
+                        <h4>Conversation</h4>
+                        <p>Daily Dialogue Guides</p>
+                    </div>
+                </a>
+                <a href="#" class="app-card card-orange">
+                    <span class="mini-alert-tag">Soon</span>
+                    <div class="card-badge badge-orange"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div>
+                        <h4>Grammar</h4>
+                        <p>Introductory Grammar Lessons</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- সেকশন ৩: N4 লেভেল -->
+            <div class="section-header" id="n4-section">
+                <div class="section-title-wrap">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <h3 class="section-title">N4 Level</h3>
+                </div>
+                <span class="section-subtag">Lesson 26-50</span>
+            </div>
+            <div class="card-grid">
+                <a href="n4-vocab.html" class="app-card card-blue">
+                    <div class="card-badge badge-blue">語</div>
+                    <div>
+                        <h4>Vocab</h4>
+                        <p>Lesson 26-50 Complete Vocabulary</p>
+                    </div>
+                </a>
+                <a href="n4-grammar.html" class="app-card card-mint">
+                    <div class="card-badge badge-mint">文法</div>
+                    <div>
+                        <h4>Bunpou</h4>
+                        <p>Lesson 26-46 Grammar Rules</p>
+                    </div>
+                </a>
+                <a href="n4kanji.html" class="app-card card-pink">
+                    <div class="card-badge badge-pink">字</div>
+                    <div>
+                        <h4>Kanji</h4>
+                        <p>N4 Essential Kanji Set</p>
+                    </div>
+                </a>
+                <a href="#" class="app-card card-purple">
+                    <div class="card-badge badge-purple"><i class="fa-solid fa-book-open"></i></div>
+                    <div>
+                        <h4>Reading</h4>
+                        <p>N4 Reading Comprehension</p>
+                    </div>
+                </a>
+            </div>
+
+        </main>
+
+        <!-- ডার্ক নিও-ব্রুটালিস্ট ফুটার -->
+        <footer class="site-footer">
+            <div class="footer-flag-stripe" aria-hidden="true">
+                <span></span>
+                <span></span>
+            </div>
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div>
+                        <div class="footer-brand-title">
+                            <strong>KOTOBA</strong>
+                            <span class="footer-jpbd-pill">JP · BD</span>
+                        </div>
+                        <p class="footer-tagline">বাংলাদেশ থেকে সহজ ও আধুনিক উপায়ে জাপানি ভাষা শিখুন।</p>
+                    </div>
+                    <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                        উপরে যান &uarr;
+                    </button>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#n5-section" class="footer-link-pill">N5</a>
+                    <a href="#n4-section" class="footer-link-pill">N4</a>
+                    <a href="mock-test.html" class="footer-link-pill">Past Papers</a>
+                    <a href="alphabet.html" class="footer-link-pill">Kana</a>
+                </div>
+
+                <div class="footer-bottom">
+                    <span>© 2026 KOTOBA BD</span>
+                    <span>🇧🇩 &times; 🇯🇵</span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="leaderboard.html" class="nav-item">
+                <i class="fa-regular fa-calendar-check"></i>
+                <span>Path</span>
+            </a>
+            <a href="speak.html" class="nav-item">
+                <i class="fa-solid fa-bars-staggered"></i>
+                <span>Speak</span>
+            </a>
+            <a href="alphabet.html" class="nav-item">
+                <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
+                <span>Kana</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
 
     <!-- 0-Latency Local Cache Engine & Rolling Animation Script -->
     <script>
@@ -876,3 +1275,4 @@
     </script>
 </body>
 </html>
+```

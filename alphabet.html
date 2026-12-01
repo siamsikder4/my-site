@@ -9,25 +9,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
+            --bg-outer: #F2F4F7;
+            --bg-canvas: #F9FAFB;
             --surface-card: #FFFFFF;
-            --text-dark: #1E252D;
-            --text-muted: #8E9AAB;
-            
-            --teal-primary: #00A896;
-            --teal-soft: #E3F8F2;
-            --purple-main: #9B51E0;
-            --purple-soft: #F5EDFA;
+            --ink: #111827;
+            --text-muted: #525B66;
 
-            --border-soft: #EEF1F6;
-            --shadow-subtle: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            /* Bangladesh & Japan Neo-Brutalist Palette */
+            --bd-red: #DC2626;
+            --bd-green: #006A4E;
+            --soft-green: #E6F4F0;
+            --soft-red: #FDECEC;
+            --paper: #F4F1EA;
         }
 
         * {
@@ -38,47 +36,112 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-dark);
-            padding-bottom: 100px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* স্টিকি টপ বার */
+        /* Mobile-first App Shell (480px centered on desktop, full width on mobile) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(rgba(17, 24, 39, 0.11) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 24, 39, 0.08);
+            padding-bottom: 104px; /* Clears fixed 3-button bottom nav */
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
+        }
+
+        /* 1. STICKY NEO-BRUTALIST TOP BAR */
         .top-nav {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--bg-canvas);
-            padding: 14px 18px;
+            background: var(--surface-card);
+            border-bottom: 2px solid var(--ink);
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
         }
 
         .back-btn {
-            color: var(--text-dark);
+            color: var(--ink);
             text-decoration: none;
             background: var(--surface-card);
             width: 38px;
             height: 38px;
-            border-radius: 50%;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid var(--border-soft);
-            font-size: 13px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: transform 0.15s ease;
+            font-size: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            flex-shrink: 0;
         }
-        .back-btn:active { transform: scale(0.92); }
+
+        .back-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .nav-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
 
         .nav-title {
-            font-weight: 800;
-            font-size: 15.5px;
-            color: var(--text-dark);
+            font-weight: 900;
+            font-size: 16px;
+            color: var(--ink);
+            letter-spacing: -0.2px;
+            line-height: 1.1;
+        }
+
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 30px;
+            height: 5px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 24, 39, 0.25);
+            flex-shrink: 0;
+        }
+
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
         }
 
         .xp-pill-header {
@@ -87,91 +150,129 @@
             gap: 5px;
             font-size: 12px;
             font-weight: 800;
-            color: var(--text-dark);
+            color: var(--ink);
             background: #FFFBEB;
-            border: 1px solid #FEF3C7;
-            padding: 4px 10px;
-            border-radius: 14px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 5px 10px;
+            border-radius: 10px;
+            flex-shrink: 0;
         }
 
         .content {
-            padding: 6px 18px 24px;
-            max-width: 440px;
-            margin: 0 auto;
+            padding: 16px 16px 24px;
+            width: 100%;
         }
 
-        /* সুইচ বাটন */
+        /* 2. MAIN SCRIPT SWITCHER (HIRAGANA / KATAKANA) */
         .main-switcher {
-            display: flex;
-            background: #E8EEF5;
-            border-radius: 16px;
-            padding: 4px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--surface-card);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 14px;
+            padding: 5px;
             margin-bottom: 14px;
         }
 
         .switch-btn {
-            flex: 1;
             padding: 10px 8px;
-            border: none;
+            border: 2px solid transparent;
             background: transparent;
             font-size: 13px;
-            font-weight: 700;
-            color: var(--text-muted);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .switch-btn.active {
-            background: var(--surface-card);
-            color: var(--text-dark);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             font-weight: 800;
-        }
-
-        /* সাব ক্যাটাগরি পিলস */
-        .sub-categories {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            margin-bottom: 14px;
-            scrollbar-width: none;
-        }
-
-        .sub-categories::-webkit-scrollbar { display: none; }
-
-        .sub-pill {
-            padding: 7px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border-soft);
-            background: var(--surface-card);
-            font-size: 11.5px;
-            font-weight: 700;
             color: var(--text-muted);
-            white-space: nowrap;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.15s ease;
         }
 
-        .sub-pill.active {
-            background: var(--teal-soft);
-            border-color: #BBEFE3;
-            color: var(--teal-primary);
+        .switch-btn.active {
+            background: var(--ink);
+            color: #FFFFFF;
+            border-color: var(--ink);
+            box-shadow: 2px 2px 0 var(--bd-green);
         }
 
+        /* 3. SUB-CATEGORY PILLS */
+        .sub-categories {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 2px 2px 8px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .sub-categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sub-pill {
+            padding: 7px 14px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            background: var(--surface-card);
+            box-shadow: 2px 2px 0 var(--ink);
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+        }
+
+        .sub-pill:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .sub-pill.active {
+            background: var(--bd-green);
+            color: #FFFFFF;
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+        }
+
+        /* 4. COMPACT NEO-BRUTALIST INFO BAR */
         .info-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-            padding: 0 4px;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--ink);
+            font-weight: 800;
+            background: var(--soft-green);
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 16px;
         }
 
-        /* ক্যারেক্টার গ্রিড */
+        .info-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-bar-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: var(--surface-card);
+            border: 1.5px solid var(--ink);
+            color: var(--bd-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        /* 5. CHARACTER 5-COLUMN GRID */
         .char-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -180,110 +281,134 @@
 
         .char-card {
             background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-radius: 16px;
-            padding: 10px 4px 8px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 10px 3px 8px;
             text-align: center;
-            box-shadow: var(--shadow-subtle);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             cursor: pointer;
             position: relative;
-            transition: transform 0.12s ease, border-color 0.12s ease;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
         }
 
         .char-card:active {
-            transform: scale(0.93);
-            border-color: var(--teal-primary);
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+            background-color: var(--soft-green);
         }
 
         .char-jp {
             font-family: 'Noto Sans JP', sans-serif;
             font-size: 24px;
-            font-weight: 700;
-            color: var(--text-dark);
+            font-weight: 900;
+            color: var(--ink);
             line-height: 1.15;
             margin-bottom: 2px;
         }
 
         .char-ro {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--text-muted);
             font-weight: 700;
         }
 
         .char-bn {
-            font-size: 10.5px;
-            color: var(--teal-primary);
-            font-weight: 700;
+            font-size: 11px;
+            color: var(--bd-green);
+            font-weight: 800;
         }
 
         .audio-icon {
             position: absolute;
             top: 5px;
-            right: 6px;
-            font-size: 8px;
-            color: #CBD5E1;
+            right: 5px;
+            font-size: 8.5px;
+            color: #9CA3AF;
         }
 
         .card-practice-dot {
             position: absolute;
             top: 5px;
-            left: 6px;
+            left: 5px;
             width: 6px;
             height: 6px;
             border-radius: 50%;
-            background: var(--teal-primary);
+            background: var(--bd-red);
+            border: 1px solid var(--ink);
         }
 
-        .empty-slot { visibility: hidden; }
+        .empty-slot {
+            visibility: hidden;
+        }
 
-        /* বটম বার */
+        /* 6. FIXED 3-BUTTON BOTTOM NAVIGATION BAR (MATCHING KOTOBA APP) */
         .bottom-nav {
             position: fixed;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 100%;
-            background: #FFFFFF;
-            border-top: 1px solid #ECEFF4;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 10px 18px;
+            max-width: 480px;
+            background: var(--surface-card);
+            border-top: 2px solid var(--ink);
+            padding: 10px 16px 14px;
             z-index: 200;
+        }
+
+        .bottom-nav-inner {
+            max-width: 440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-items: center;
         }
 
         .nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 4px;
             text-decoration: none;
-            color: #9AA5B5;
-            font-size: 10px;
-            font-weight: 600;
-            min-width: 50px;
+            color: #4B5563;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
         }
 
-        .nav-item i, .nav-item .nav-kana {
-            font-size: 18px;
-            height: 20px;
+        .nav-item i {
+            font-size: 17px;
+            height: 19px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
+        .nav-item:active {
+            transform: translateY(1px);
+        }
+
         .nav-item.active {
-            color: var(--teal-primary);
+            color: var(--bd-red);
+            background: var(--soft-red);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--bd-green);
             font-weight: 800;
         }
 
-        /* -------------------------------------------------------------
-           কাঞ্জির মতো পরিষ্কার লাইট প্র্যাকটিস মডাল (Kanji-Style Modal)
-        ------------------------------------------------------------- */
+        /* 7. NEO-BRUTALIST PRACTICE MODAL (DOUBLE-LAYER BANGLADESH SHADOW) */
         .modal-overlay {
             display: none;
             position: fixed;
-            top: 0; left: 0;
-            width: 100vw; height: 100vh;
-            background: rgba(15, 23, 42, 0.45);
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(17, 24, 39, 0.58);
             backdrop-filter: blur(4px);
             z-index: 9999;
             justify-content: center;
@@ -292,51 +417,83 @@
         }
 
         .kana-practice-card {
-            background: #ffffff;
+            background: var(--surface-card);
             width: 100%;
-            max-width: 340px;
-            border-radius: 24px;
+            max-width: 348px;
+            border: 2px solid var(--ink);
+            border-radius: 20px;
             padding: 22px 18px 20px;
             text-align: center;
             position: relative;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
-            animation: popUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 4px 4px 0 var(--bd-green), 8px 8px 0 var(--bd-red);
+            animation: popUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @keyframes popUp {
-            from { transform: scale(0.94); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+            from { transform: scale(0.94) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
         }
 
         .modal-close-icon {
             position: absolute;
             top: 14px;
-            right: 16px;
-            background: #F1F5F9;
-            border: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
+            right: 14px;
+            background: var(--paper);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 15px;
-            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--ink);
             cursor: pointer;
+            line-height: 1;
+            transition: transform 0.12s ease;
+        }
+
+        .modal-close-icon:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
         .modal-char-title {
-            font-size: 16px;
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .modal-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .stroke-progress-badge {
+            background: var(--paper);
+            color: var(--ink);
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
             font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .modal-sub-details {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 14px;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -344,12 +501,24 @@
         }
 
         .audio-play-badge {
-            background: var(--teal-soft);
-            color: var(--teal-primary);
-            padding: 2px 8px;
-            border-radius: 10px;
+            background: var(--soft-green);
+            color: var(--bd-green);
+            border: 1.5px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            padding: 3px 10px;
+            border-radius: 8px;
             cursor: pointer;
-            font-weight: 700;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.12s ease;
+        }
+
+        .audio-play-badge:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
         }
 
         .canvas-box-stage {
@@ -357,8 +526,9 @@
             width: 240px;
             height: 240px;
             margin: 0 auto 12px;
-            border: 2px dashed #CBD5E1;
-            border-radius: 20px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 16px;
             background: #FFFFFF;
             display: flex;
             align-items: center;
@@ -368,22 +538,26 @@
 
         .canvas-crosshair-h {
             position: absolute;
-            top: 50%; left: 0; right: 0;
-            border-top: 1px dashed #E2E8F0;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 1.5px dashed #CBD5E1;
             pointer-events: none;
         }
 
         .canvas-crosshair-v {
             position: absolute;
-            left: 50%; top: 0; bottom: 0;
-            border-left: 1px dashed #E2E8F0;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            border-left: 1.5px dashed #CBD5E1;
             pointer-events: none;
         }
 
         .trace-bg-letter {
             font-family: 'Noto Sans JP', sans-serif;
             font-size: 155px;
-            color: #EEF2F6;
+            color: #F1F5F9;
             font-weight: 700;
             user-select: none;
             pointer-events: none;
@@ -391,9 +565,20 @@
             position: absolute;
         }
 
+        #guideCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 240px;
+            height: 240px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
         #drawCanvas {
             position: absolute;
-            top: 0; left: 0;
+            top: 0;
+            left: 0;
             width: 240px;
             height: 240px;
             cursor: crosshair;
@@ -402,129 +587,163 @@
         }
 
         .practice-status-text {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 800;
-            min-height: 22px;
-            margin-bottom: 12px;
+            min-height: 24px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--text-muted);
+            line-height: 1.35;
         }
 
-        .status-success { color: var(--teal-primary) !important; }
+        .status-success {
+            color: var(--bd-green) !important;
+        }
+
+        .status-error {
+            color: var(--bd-red) !important;
+        }
 
         .modal-btn-row {
-            display: flex;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
         .modal-btn {
-            border: none;
-            padding: 9px 20px;
-            border-radius: 20px;
-            font-size: 13px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-size: 13.5px;
             font-weight: 800;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
-        .modal-btn:active { transform: scale(0.95); }
-        .btn-clear { background: #F1F5F9; color: var(--text-dark); }
-        .btn-check { background: var(--teal-primary); color: #ffffff; }
+
+        .modal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .btn-clear {
+            background: var(--surface-card);
+            color: var(--ink);
+        }
+
+        .btn-demo {
+            background: var(--bd-red);
+            color: #FFFFFF;
+        }
     </style>
 </head>
 <body>
 
-    <!-- টপ বার -->
-    <header class="top-nav">
-        <a href="index.html" class="back-btn" aria-label="হোমে যান"><i class="fa-solid fa-arrow-left"></i></a>
-        <span class="nav-title">জাপানিজ বর্ণমালা</span>
-        <div class="xp-pill-header">
-            <i class="fa-solid fa-bolt" style="color:#F59E0B;"></i>
-            <span id="topUserXp">০ XP</span>
-        </div>
-    </header>
+    <div class="app-shell">
+        <!-- স্টিকি টপ বার -->
+        <header class="top-nav">
+            <a href="index.html" class="back-btn" aria-label="হোমে যান">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="nav-center">
+                <span class="nav-title">জাপানিজ বর্ণমালা</span>
+                <span class="flag-mini-bar" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                </span>
+            </div>
+            <div class="xp-pill-header">
+                <i class="fa-solid fa-bolt" style="color:#F59E0B;"></i>
+                <span id="topUserXp">০ XP</span>
+            </div>
+        </header>
 
-    <main class="content">
+        <main class="content">
 
-        <!-- হিরাগানা / কাতাকানা সুইচ -->
-        <div class="main-switcher">
-            <button class="switch-btn active" onclick="switchScript('hira', this)">হিরাগানা (Hiragana)</button>
-            <button class="switch-btn" onclick="switchScript('kata', this)">কাতাকানা (Katakana)</button>
-        </div>
+            <!-- হিরাগানা / কাতাকানা সুইচ -->
+            <div class="main-switcher">
+                <button class="switch-btn active" onclick="switchScript('hira', this)">হিরাগানা (Hiragana)</button>
+                <button class="switch-btn" onclick="switchScript('kata', this)">কাতাকানা (Katakana)</button>
+            </div>
 
-        <!-- সাব ক্যাটাগরি পিলস -->
-        <div class="sub-categories">
-            <button class="sub-pill active" onclick="switchType('basic', this)">মৌলিক (৪৬টি)</button>
-            <button class="sub-pill" onclick="switchType('dakuon', this)">দাকুঅন (২৫টি)</button>
-            <button class="sub-pill" onclick="switchType('yoon', this)">যুক্তাক্ষর (৩৬টি)</button>
-        </div>
+            <!-- সাব ক্যাটাগরি পিলস -->
+            <div class="sub-categories">
+                <button class="sub-pill active" onclick="switchType('basic', this)">মৌলিক (৪৬টি)</button>
+                <button class="sub-pill" onclick="switchType('dakuon', this)">দাকুঅন (২৫টি)</button>
+                <button class="sub-pill" onclick="switchType('yoon', this)">যুক্তাক্ষর (৩৬টি)</button>
+            </div>
 
-        <div class="info-bar">
-            <span>অক্ষরে ট্যাপ করে প্র্যাকটিস করুন (+৫ XP)</span>
-            <i class="fa-solid fa-pen-nib"></i>
-        </div>
+            <!-- ইনফো বার -->
+            <div class="info-bar">
+                <div class="info-bar-left">
+                    <span class="flag-mini-bar" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                    <span>অক্ষরে ট্যাপ করে প্র্যাকটিস করুন (+৫ XP)</span>
+                </div>
+                <span class="info-bar-icon"><i class="fa-solid fa-pen-nib"></i></span>
+            </div>
 
-        <!-- বর্ণমালা কার্ড গ্রিড -->
-        <div class="char-grid" id="charGrid"></div>
+            <!-- বর্ণমালা কার্ড গ্রিড -->
+            <div class="char-grid" id="charGrid"></div>
 
-    </main>
+        </main>
 
-    <!-- বটম ন্যাভিগেশন বার -->
-    <nav class="bottom-nav">
-        <a href="index.html" class="nav-item">
-            <i class="fa-solid fa-house"></i>
-            <span>Home</span>
-        </a>
-        <a href="leaderboard.html" class="nav-item">
-            <i class="fa-regular fa-calendar-check"></i>
-            <span>Path</span>
-        </a>
-        <a href="speak.html" class="nav-item">
-            <i class="fa-solid fa-bars-staggered"></i>
-            <span>Speak</span>
-        </a>
-        <a href="alphabet.html" class="nav-item active">
-            <span class="nav-kana" style="font-weight:700; font-family:'Noto Sans JP', sans-serif;">あ</span>
-            <span>Kana</span>
-        </a>
-        <a href="profile.html" class="nav-item">
-            <i class="fa-regular fa-user"></i>
-            <span>Profile</span>
-        </a>
-    </nav>
+        <!-- ৩-বাটনের বটম ন্যাভিগেশন বার -->
+        <nav class="bottom-nav" aria-label="Primary Navigation">
+            <div class="bottom-nav-inner">
+                <a href="leaderboard.html" class="nav-item">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </nav>
+    </div>
 
-    <!-- -------------------------------------------------------------
-         কাঞ্জির মতো লাইট প্র্যাকটিস মডাল (Kanji-Style Clean Modal)
-    ------------------------------------------------------------- -->
+    <!-- নিও-ব্রুটালিস্ট প্র্যাকটিস মডাল -->
     <div class="modal-overlay" id="practiceModal">
         <div class="kana-practice-card">
-            <button class="modal-close-icon" onclick="closePracticeModal()">&times;</button>
+            <button class="modal-close-icon" onclick="closePracticeModal()" aria-label="বন্ধ করুন">&times;</button>
             <h4 class="modal-char-title" id="modalCharTitle">Practice (অনুশীলন)</h4>
             
-            <div class="modal-sub-details">
-                <span id="modalRomajiText">a</span>
-                <span>•</span>
-                <span id="modalBanglaText">আ</span>
-                <span class="audio-play-badge" onclick="playCurrentModalSound()"><i class="fa-solid fa-volume-high"></i> শুনুন</span>
+            <div class="modal-meta-row">
+                <div class="modal-sub-details">
+                    <span id="modalRomajiText">a</span>
+                    <span>•</span>
+                    <span id="modalBanglaText">আ</span>
+                    <span class="audio-play-badge" onclick="playCurrentModalSound()"><i class="fa-solid fa-volume-high"></i> শুনুন</span>
+                </div>
+                <span class="stroke-progress-badge" id="strokeProgressBadge">স্ট্রোক ১ / ৩</span>
             </div>
 
             <div class="canvas-box-stage">
                 <div class="canvas-crosshair-h"></div>
                 <div class="canvas-crosshair-v"></div>
                 <div class="trace-bg-letter" id="traceBgLetter">あ</div>
+                <canvas id="guideCanvas" width="240" height="240"></canvas>
                 <canvas id="drawCanvas" width="240" height="240"></canvas>
             </div>
 
-            <div class="practice-status-text" id="practiceStatus">অক্ষরটির ওপর হাত ঘুরিয়ে লিখুন</div>
+            <div class="practice-status-text" id="practiceStatus">১ নাম্বার থেকে লাইন ধরে টানুন</div>
 
             <div class="modal-btn-row">
-                <button class="modal-btn btn-clear" onclick="clearDrawCanvas()"><i class="fa-solid fa-rotate-left"></i> মুছুন</button>
-                <button class="modal-btn btn-check" id="btnVerifyKana" onclick="verifyKanaDrawing()"><i class="fa-solid fa-check"></i> যাচাই করুন</button>
+                <button class="modal-btn btn-clear" onclick="resetPracticeSession()"><i class="fa-solid fa-rotate-left"></i> মুছুন</button>
+                <button class="modal-btn btn-demo" id="btnAutoDemo" onclick="playFullAutoDemo()"><i class="fa-solid fa-play"></i> অটো দেখুন</button>
             </div>
         </div>
     </div>
@@ -784,126 +1003,592 @@
         renderGrid();
 
         /* -------------------------------------------------------------
-           কাঞ্জির মতো পরিষ্কার ক্যানভাস ও ভেরিফিকেশন ইঞ্জিন
+           গাইডেড স্ট্রোক-বাই-স্ট্রোক ড্রয়িং, অটো-স্ন্যাপ ও অটো-ডেমো ইঞ্জিন
         ------------------------------------------------------------- */
         const practiceModal = document.getElementById("practiceModal");
         const modalCharTitle = document.getElementById("modalCharTitle");
         const modalRomajiText = document.getElementById("modalRomajiText");
         const modalBanglaText = document.getElementById("modalBanglaText");
+        const strokeProgressBadge = document.getElementById("strokeProgressBadge");
         const traceBgLetter = document.getElementById("traceBgLetter");
         const practiceStatus = document.getElementById("practiceStatus");
-        const canvas = document.getElementById("drawCanvas");
-        const ctx = canvas.getContext("2d");
 
+        const guideCanvas = document.getElementById("guideCanvas");
+        const gCtx = guideCanvas.getContext("2d");
+        const drawCanvas = document.getElementById("drawCanvas");
+        const dCtx = drawCanvas.getContext("2d");
+
+        const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const toBn = (n) => String(n).replace(/\d/g, d => bnDigits[d]);
+
+        // 240x240 ক্যানভাসের জন্য হিরাগানা ও কাতাকানা স্ট্রোক পাথ ডেটা
+        const BASE_STROKES = {
+            // --- HIRAGANA BASIC ---
+            'あ': [[[58, 72], [118, 66], [176, 62]], [[108, 40], [104, 118], [114, 186]], [[152, 96], [128, 148], [86, 178], [62, 160], [78, 126], [134, 114], [174, 138], [164, 182], [134, 198]]],
+            'い': [[[68, 68], [66, 138], [86, 176], [104, 154]], [[156, 76], [174, 114], [178, 156]]],
+            'う': [[[94, 48], [124, 58], [142, 66]], [[72, 106], [126, 92], [164, 114], [154, 162], [110, 196]]],
+            'え': [[[94, 46], [136, 56]], [[64, 96], [156, 86], [112, 136], [64, 182]], [[106, 142], [128, 148], [136, 176], [180, 174]]],
+            'お': [[[56, 76], [106, 72], [146, 68]], [[102, 42], [102, 166], [72, 174], [64, 148], [116, 124], [168, 138], [166, 176], [134, 194]], [[158, 66], [178, 86]]],
+
+            'か': [[[56, 96], [116, 88], [124, 140], [104, 182], [86, 166]], [[92, 52], [82, 124], [64, 180]], [[156, 78], [176, 114], [182, 142]]],
+            'き': [[[64, 74], [120, 68], [168, 62]], [[62, 112], [122, 106], [172, 100]], [[102, 44], [126, 104], [146, 144]], [[74, 162], [96, 186], [146, 186]]],
+            'く': [[[146, 46], [96, 118], [152, 194]]],
+            'け': [[[68, 56], [62, 122], [72, 182]], [[114, 92], [152, 88], [184, 84]], [[152, 50], [152, 124], [134, 186]]],
+            'こ': [[[74, 72], [124, 68], [164, 76]], [[68, 152], [92, 178], [168, 174]]],
+
+            'さ': [[[62, 86], [122, 78], [174, 72]], [[104, 46], [128, 102], [150, 138]], [[74, 156], [98, 184], [150, 184]]],
+            'し': [[[86, 50], [84, 134], [98, 178], [142, 176], [172, 148]]],
+            'す': [[[54, 74], [124, 68], [184, 64]], [[136, 40], [136, 126], [116, 148], [94, 132], [114, 108], [138, 126], [132, 174], [104, 198]]],
+            'せ': [[[52, 104], [122, 96], [186, 90]], [[146, 52], [146, 118], [130, 136]], [[86, 58], [86, 158], [114, 182], [168, 178]]],
+            'そ': [[[84, 56], [148, 52], [74, 114], [168, 104], [114, 138], [108, 176], [156, 190]]],
+
+            'た': [[[54, 82], [96, 76], [126, 72]], [[92, 46], [76, 120], [58, 186]], [[122, 112], [154, 108], [176, 112]], [[118, 160], [142, 178], [180, 176]]],
+            'ち': [[[58, 76], [116, 70], [168, 66]], [[104, 44], [92, 116], [148, 110], [166, 148], [140, 184], [98, 194]]],
+            'つ': [[[54, 104], [124, 82], [178, 110], [164, 158], [104, 186]]],
+            'て': [[[56, 78], [172, 66], [116, 114], [108, 164], [158, 188]]],
+            'と': [[[92, 48], [106, 98], [116, 118]], [[166, 86], [106, 126], [84, 164], [124, 184], [174, 178]]],
+
+            'な': [[[54, 80], [98, 74], [124, 70]], [[92, 44], [74, 118], [58, 168]], [[142, 74], [166, 92]], [[146, 112], [146, 168], [120, 186], [96, 172], [114, 154], [158, 166], [176, 178]]],
+            'に': [[[68, 56], [62, 122], [72, 184]], [[114, 88], [148, 84], [174, 86]], [[110, 154], [136, 172], [178, 170]]],
+            'ぬ': [[[78, 66], [88, 126], [112, 176]], [[136, 54], [116, 128], [76, 176], [56, 152], [96, 104], [166, 106], [176, 154], [146, 182], [134, 164], [154, 158], [182, 176]]],
+            'ね': [[[74, 46], [74, 188]], [[52, 88], [94, 82], [54, 146], [124, 92], [168, 106], [164, 166], [136, 182], [124, 164], [146, 156], [178, 176]]],
+            'の': [[[124, 74], [108, 134], [78, 168], [58, 142], [76, 92], [136, 74], [178, 108], [168, 164], [126, 192]]],
+
+            'は': [[[64, 56], [58, 124], [68, 182]], [[108, 88], [146, 84], [178, 80]], [[148, 50], [148, 164], [124, 184], [100, 168], [118, 150], [162, 164], [182, 176]]],
+            'ひ': [[[54, 78], [88, 70], [72, 134], [94, 178], [144, 166], [156, 98], [182, 136]]],
+            'ふ': [[[104, 46], [126, 58]], [[108, 92], [132, 118], [128, 162], [104, 172]], [[62, 136], [56, 168]], [[162, 126], [184, 162]]],
+            'へ': [[[48, 134], [94, 88], [138, 126], [190, 168]]],
+            'ほ': [[[62, 56], [56, 124], [66, 182]], [[106, 74], [144, 70], [174, 68]], [[106, 110], [144, 106], [174, 104]], [[146, 72], [146, 164], [122, 184], [98, 168], [116, 150], [160, 164], [180, 176]]],
+
+            'ま': [[[66, 74], [122, 70], [172, 66]], [[70, 114], [122, 110], [168, 106]], [[122, 44], [122, 164], [96, 184], [74, 168], [94, 150], [146, 164], [174, 178]]],
+            'み': [[[72, 66], [118, 60], [92, 134], [66, 166], [56, 144], [92, 122], [154, 132], [182, 152]], [[162, 104], [152, 158], [132, 192]]],
+            'む': [[[56, 84], [102, 78], [134, 74]], [[96, 48], [96, 146], [76, 158], [68, 136], [92, 124], [92, 176], [138, 184], [174, 170], [166, 138]], [[158, 72], [180, 96]]],
+            'め': [[[76, 68], [88, 128], [112, 176]], [[138, 56], [118, 128], [76, 176], [56, 150], [98, 102], [168, 106], [178, 158], [140, 190]]],
+            'も': [[[114, 46], [102, 134], [116, 182], [158, 178], [172, 142]], [[70, 86], [118, 84], [154, 80]], [[66, 128], [116, 126], [152, 122]]],
+
+            'や': [[[56, 114], [118, 86], [172, 102], [166, 142], [136, 148]], [[124, 52], [144, 76]], [[82, 66], [102, 128], [124, 186]]],
+            'ゆ': [[[72, 64], [66, 136], [76, 168], [116, 98], [166, 100], [174, 146], [138, 172], [102, 164]], [[136, 52], [136, 132], [120, 190]]],
+            'よ': [[[122, 84], [158, 80], [178, 78]], [[118, 48], [120, 162], [94, 184], [70, 168], [92, 148], [148, 162], [178, 176]]],
+
+            'ら': [[[94, 48], [126, 62]], [[84, 86], [78, 142], [134, 118], [168, 142], [154, 178], [106, 194]]],
+            'り': [[[82, 56], [78, 118], [88, 144]], [[152, 52], [156, 128], [132, 188]]],
+            'る': [[[78, 56], [148, 52], [76, 126], [138, 110], [172, 142], [154, 182], [110, 186], [96, 166], [118, 158], [146, 176]]],
+            'れ': [[[78, 46], [78, 188]], [[54, 88], [96, 82], [56, 154], [134, 88], [156, 102], [148, 166], [166, 182], [186, 166]]],
+            'ろ': [[[78, 58], [148, 54], [78, 126], [140, 112], [172, 144], [154, 182], [104, 194]]],
+
+            'わ': [[[78, 46], [78, 188]], [[54, 88], [96, 82], [56, 152], [136, 88], [176, 118], [166, 168], [124, 190]]],
+            'を': [[[62, 76], [116, 72], [162, 68]], [[108, 44], [84, 120], [118, 108], [132, 134], [132, 156]], [[168, 114], [102, 146], [94, 178], [136, 188], [176, 182]]],
+            'ん': [[[118, 50], [88, 118], [62, 178], [104, 128], [124, 132], [128, 174], [164, 176], [182, 148]]],
+
+            // --- KATAKANA BASIC ---
+            'ア': [[[56, 66], [182, 66], [146, 108]], [[116, 92], [114, 144], [84, 188]]],
+            'イ': [[[152, 52], [104, 104], [58, 138]], [[122, 98], [122, 188]]],
+            'ウ': [[[120, 44], [120, 74]], [[68, 76], [68, 112]], [[68, 78], [172, 78], [156, 144], [102, 190]]],
+            'エ': [[[66, 70], [174, 70]], [[120, 70], [120, 170]], [[52, 170], [188, 170]]],
+            'オ': [[[54, 88], [184, 88]], [[136, 48], [136, 188], [112, 174]], [[134, 88], [94, 138], [56, 168]]],
+
+            'カ': [[[58, 92], [172, 86], [164, 166], [142, 184], [122, 168]], [[112, 48], [98, 124], [62, 184]]],
+            'キ': [[[62, 88], [166, 78]], [[54, 136], [178, 124]], [[104, 48], [126, 188]]],
+            'ク': [[[104, 48], [80, 92], [62, 116]], [[94, 72], [168, 72], [142, 144], [84, 192]]],
+            'ケ': [[[94, 50], [72, 96], [56, 122]], [[84, 84], [182, 84]], [[132, 84], [124, 146], [92, 190]]],
+            'コ': [[[66, 72], [172, 72], [172, 170]], [[64, 170], [172, 170]]],
+
+            'サ': [[[52, 92], [188, 92]], [[88, 54], [88, 132]], [[146, 50], [146, 136], [114, 188]]],
+            'シ': [[[68, 66], [94, 82]], [[56, 108], [84, 124]], [[74, 182], [132, 152], [182, 94]]],
+            'ス': [[[66, 68], [168, 68], [124, 138], [62, 184]], [[128, 128], [178, 180]]],
+            'セ': [[[52, 102], [184, 84], [148, 128]], [[96, 52], [96, 168], [124, 180], [174, 178]]],
+            'ソ': [[[68, 64], [88, 102]], [[172, 60], [142, 136], [84, 188]]],
+
+            'タ': [[[102, 48], [76, 94], [58, 118]], [[92, 72], [168, 72], [138, 148], [76, 192]], [[94, 108], [134, 134]]],
+            'チ': [[[158, 52], [114, 66], [72, 72]], [[52, 114], [188, 114]], [[122, 66], [122, 142], [94, 190]]],
+            'ツ': [[[62, 64], [78, 100]], [[108, 56], [122, 94]], [[178, 64], [148, 142], [88, 188]]],
+            'テ': [[[74, 64], [166, 64]], [[52, 108], [188, 108]], [[122, 108], [116, 158], [88, 190]]],
+            'ト': [[[102, 46], [102, 192]], [[102, 104], [166, 132]]],
+
+            'ナ': [[[52, 96], [188, 96]], [[122, 48], [120, 138], [84, 188]]],
+            'ニ': [[[72, 82], [168, 82]], [[52, 158], [188, 158]]],
+            'ヌ': [[[64, 68], [170, 68], [128, 140], [64, 186]], [[94, 108], [168, 172]]],
+            'ネ': [[[114, 46], [126, 66]], [[64, 82], [168, 82], [116, 128], [58, 162]], [[120, 124], [120, 192]], [[126, 128], [176, 162]]],
+            'ノ': [[[158, 56], [124, 134], [72, 186]]],
+
+            'ハ': [[[90, 70], [74, 134], [54, 174]], [[146, 70], [166, 132], [186, 174]]],
+            'ヒ': [[[78, 106], [166, 86]], [[78, 52], [78, 166], [104, 178], [176, 176]]],
+            'フ': [[[64, 72], [172, 72], [142, 146], [82, 188]]],
+            'ヘ': [[[48, 134], [94, 88], [138, 126], [190, 168]]],
+            'ホ': [[[54, 88], [186, 88]], [[120, 48], [120, 188], [100, 172]], [[82, 122], [60, 164]], [[158, 122], [182, 164]]],
+
+            'マ': [[[54, 74], [182, 74], [126, 142]], [[98, 122], [146, 174]]],
+            'ミ': [[[76, 62], [158, 80]], [[72, 108], [156, 126]], [[68, 156], [166, 180]]],
+            'ム': [[[118, 54], [64, 168], [168, 156]], [[146, 126], [182, 180]]],
+            'メ': [[[154, 54], [120, 134], [72, 188]], [[84, 96], [164, 164]]],
+            'モ': [[[70, 74], [168, 74]], [[56, 118], [182, 118]], [[114, 74], [114, 168], [142, 176], [176, 176]]],
+
+            'ヤ': [[[52, 108], [182, 82], [144, 134]], [[96, 54], [126, 188]]],
+            'ユ': [[[74, 82], [158, 82], [148, 164]], [[52, 166], [188, 166]]],
+            'ヨ': [[[68, 66], [168, 66], [168, 174]], [[72, 118], [166, 118]], [[66, 174], [168, 174]]],
+
+            'ラ': [[[76, 62], [162, 62]], [[58, 100], [176, 100], [150, 158], [94, 192]]],
+            'リ': [[[84, 58], [84, 132]], [[152, 54], [152, 134], [114, 188]]],
+            'ル': [[[88, 66], [84, 138], [60, 182]], [[132, 58], [132, 174], [182, 138]]],
+            'レ': [[[78, 56], [78, 176], [142, 152], [184, 118]]],
+            'ロ': [[[66, 70], [66, 172]], [[66, 70], [174, 70], [174, 172]], [[66, 172], [174, 172]]],
+
+            'ワ': [[[66, 68], [66, 118]], [[66, 70], [172, 70], [152, 146], [96, 190]]],
+            'ヲ': [[[64, 70], [174, 70], [148, 152], [92, 190]], [[68, 112], [156, 112]]],
+            'ン': [[[64, 76], [98, 98]], [[70, 178], [134, 146], [184, 88]]]
+        };
+
+        // Dakuon (দাকুঅন) ও Handakuten (হান্দাকুঅন) বেস ম্যাপ
+        const DAKUON_MAP = {
+            'が': ['か', 'd'], 'ぎ': ['き', 'd'], 'ぐ': ['く', 'd'], 'げ': ['け', 'd'], 'ご': ['こ', 'd'],
+            'ざ': ['さ', 'd'], 'じ': ['し', 'd'], 'ず': ['す', 'd'], 'ぜ': ['せ', 'd'], 'ぞ': ['そ', 'd'],
+            'だ': ['た', 'd'], 'ぢ': ['ち', 'd'], 'づ': ['つ', 'd'], 'で': ['て', 'd'], 'ど': ['と', 'd'],
+            'ば': ['は', 'd'], 'び': ['ひ', 'd'], 'ぶ': ['ふ', 'd'], 'べ': ['へ', 'd'], 'ぼ': ['ほ', 'd'],
+            'ぱ': ['は', 'h'], 'ぴ': ['ひ', 'h'], 'ぷ': ['ふ', 'h'], 'ぺ': ['へ', 'h'], 'ぽ': ['ほ', 'h'],
+            'ガ': ['カ', 'd'], 'ギ': ['キ', 'd'], 'グ': ['ク', 'd'], 'ゲ': ['ケ', 'd'], 'ゴ': ['コ', 'd'],
+            'ザ': ['サ', 'd'], 'ジ': ['シ', 'd'], 'ズ': ['ス', 'd'], 'ゼ': ['セ', 'd'], 'ゾ': ['ソ', 'd'],
+            'ダ': ['タ', 'd'], 'ヂ': ['チ', 'd'], 'ヅ': ['ツ', 'd'], 'デ': ['テ', 'd'], 'ド': ['ト', 'd'],
+            'バ': ['ハ', 'd'], 'ビ': ['ヒ', 'd'], 'ブ': ['フ', 'd'], 'ベ': ['ヘ', 'd'], 'ボ': ['ホ', 'd'],
+            'パ': ['ハ', 'h'], 'ピ': ['ヒ', 'h'], 'プ': ['フ', 'h'], 'ペ': ['ヘ', 'h'], 'ポ': ['ホ', 'h']
+        };
+
+        const SMALL_KANA_BASE = { 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ' };
+
+        function transformStrokes(strokes, scale, dx, dy) {
+            return strokes.map(st => st.map(([x, y]) => [x * scale + dx, y * scale + dy]));
+        }
+
+        // যেকোনো বর্ণের (Basic / Dakuon / Yoon) স্ট্রোক পাথ রিটার্ন করে
+        function getStrokesForChar(char) {
+            if (BASE_STROKES[char]) return BASE_STROKES[char];
+
+            // Dakuon / Handakuten: বেস বর্ণ + দাকুতেন/হান্দাকুতেন স্ট্রোক
+            if (DAKUON_MAP[char]) {
+                const [base, type] = DAKUON_MAP[char];
+                const baseStrokes = transformStrokes(BASE_STROKES[base] || [], 0.9, 2, 10);
+                if (type === 'd') {
+                    return [
+                        ...baseStrokes,
+                        [[176, 42], [188, 62]],
+                        [[196, 36], [208, 56]]
+                    ];
+                } else {
+                    return [
+                        ...baseStrokes,
+                        [[194, 38], [208, 46], [206, 62], [190, 66], [180, 52], [194, 38]]
+                    ];
+                }
+            }
+
+            // Yoon (যুক্তাক্ষর): বামে বড় অক্ষর + ডানে ছোট ゃ/ゅ/ょ
+            if (char.length === 2) {
+                const leftBase = BASE_STROKES[char[0]];
+                const rightKey = SMALL_KANA_BASE[char[1]] || char[1];
+                const rightBase = BASE_STROKES[rightKey];
+                if (leftBase && rightBase) {
+                    return [
+                        ...transformStrokes(leftBase, 0.56, 4, 48),
+                        ...transformStrokes(rightBase, 0.44, 122, 86)
+                    ];
+                }
+            }
+
+            // Fallback generic 2-stroke guide
+            return [[[60, 80], [180, 80]], [[120, 50], [120, 190]]];
+        }
+
+        // --- পাথ রিস্যাম্পলিং ও দূরত্ব ক্যালকুলেশন ---
+        function dist(p1, p2) {
+            return Math.hypot(p1[0] - p2[0], p1[1] - p2[1]);
+        }
+
+        function pathLength(pts) {
+            let len = 0;
+            for (let i = 1; i < pts.length; i++) len += dist(pts[i - 1], pts[i]);
+            return len;
+        }
+
+        function resamplePath(pts, n = 20) {
+            if (!pts || pts.length === 0) return [];
+            if (pts.length === 1) return Array(n).fill(pts[0]);
+            const totalLen = pathLength(pts);
+            if (totalLen === 0) return Array(n).fill(pts[0]);
+            const interval = totalLen / (n - 1);
+            const newPts = [pts[0]];
+            let acc = 0;
+            const src = pts.map(p => [p[0], p[1]]);
+            for (let i = 1; i < src.length; i++) {
+                const d = dist(src[i - 1], src[i]);
+                if (acc + d >= interval) {
+                    const t = (interval - acc) / d;
+                    const nx = src[i - 1][0] + t * (src[i][0] - src[i - 1][0]);
+                    const ny = src[i - 1][1] + t * (src[i][1] - src[i - 1][1]);
+                    const q = [nx, ny];
+                    newPts.push(q);
+                    src.splice(i, 0, q);
+                    acc = 0;
+                } else {
+                    acc += d;
+                }
+            }
+            while (newPts.length < n) newPts.push(pts[pts.length - 1]);
+            return newPts;
+        }
+
+        // স্মুথ কার্ভ ড্রয়িং হেল্পার
+        function drawSmoothPath(ctx, pts, progress = 1) {
+            if (!pts || pts.length < 2) return;
+            const dense = resamplePath(pts, 40);
+            const limit = Math.max(2, Math.floor(dense.length * progress));
+            ctx.beginPath();
+            ctx.moveTo(dense[0][0], dense[0][1]);
+            for (let i = 1; i < limit - 1; i++) {
+                const xc = (dense[i][0] + dense[i + 1][0]) / 2;
+                const yc = (dense[i][1] + dense[i + 1][1]) / 2;
+                ctx.quadraticCurveTo(dense[i][0], dense[i][1], xc, yc);
+            }
+            ctx.lineTo(dense[limit - 1][0], dense[limit - 1][1]);
+            ctx.stroke();
+            return dense[limit - 1];
+        }
+
+        // নাম্বার ব্যাজ ড্রয়িং (1, 2, 3...)
+        function drawNumberBadge(ctx, x, y, num, isActive, isDone) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, isActive ? 12 : 10, 0, Math.PI * 2);
+            ctx.fillStyle = isActive ? '#DC2626' : (isDone ? '#006A4E' : '#FFFFFF');
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#111827';
+            ctx.stroke();
+
+            ctx.fillStyle = (isActive || isDone) ? '#FFFFFF' : '#111827';
+            ctx.font = '800 11px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(num), x, y + 0.5);
+            ctx.restore();
+        }
+
+        // --- প্র্যাকটিস স্টেট ---
         let currentActiveItem = null;
         let currentActiveChar = "";
+        let activeStrokes = [];
+        let currentStrokeIdx = 0;
+        let failedAttempts = 0;
         let isDrawing = false;
-        let drawnPointCount = 0;
+        let isDemoPlaying = false;
+        let isCompleted = false;
+        let demoRafId = null;
+        let userPoints = [];
 
-        ctx.lineWidth = 12;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#1E252D";
+        dCtx.lineWidth = 11;
+        dCtx.lineCap = "round";
+        dCtx.lineJoin = "round";
+        dCtx.strokeStyle = "#111827";
+
+        function updateStrokeBadge() {
+            const total = activeStrokes.length;
+            const shown = Math.min(currentStrokeIdx + 1, total);
+            strokeProgressBadge.innerText = isCompleted
+                ? `সম্পন্ন ✓ (${toBn(total)} / ${toBn(total)})`
+                : `স্ট্রোক ${toBn(shown)} / ${toBn(total)}`;
+        }
+
+        // গাইড ও স্ন্যাপড স্ট্রোক ক্যানভাস রেন্ডার
+        function renderGuideCanvas() {
+            gCtx.clearRect(0, 0, 240, 240);
+
+            // ১. বাকি থাকা স্ট্রোকগুলোর হালকা গাইড
+            activeStrokes.forEach((st, idx) => {
+                if (idx > currentStrokeIdx) {
+                    gCtx.save();
+                    gCtx.strokeStyle = 'rgba(17, 24, 39, 0.08)';
+                    gCtx.lineWidth = 10;
+                    gCtx.lineCap = 'round';
+                    gCtx.lineJoin = 'round';
+                    drawSmoothPath(gCtx, st, 1);
+                    gCtx.restore();
+                }
+            });
+
+            // ২. যে স্ট্রোকগুলো সঠিক হয়ে অটো-স্ন্যাপ হয়েছে (গাঢ় সবুজ/কালো)
+            for (let i = 0; i < currentStrokeIdx; i++) {
+                gCtx.save();
+                gCtx.strokeStyle = '#006A4E';
+                gCtx.lineWidth = 13;
+                gCtx.lineCap = 'round';
+                gCtx.lineJoin = 'round';
+                gCtx.shadowColor = 'rgba(0, 106, 78, 0.22)';
+                gCtx.shadowBlur = 4;
+                drawSmoothPath(gCtx, activeStrokes[i], 1);
+                gCtx.restore();
+            }
+
+            // ৩. বর্তমান অ্যাক্টিভ স্ট্রোকের ড্যাশড গাইড
+            if (!isCompleted && currentStrokeIdx < activeStrokes.length) {
+                const st = activeStrokes[currentStrokeIdx];
+                gCtx.save();
+                gCtx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+                gCtx.lineWidth = 5;
+                gCtx.setLineDash([7, 7]);
+                gCtx.lineCap = 'round';
+                gCtx.lineJoin = 'round';
+                drawSmoothPath(gCtx, st, 1);
+                gCtx.restore();
+            }
+
+            // ৪. সব স্ট্রোকের শুরুর পয়েন্টে নাম্বার ব্যাজ (1, 2, 3...)
+            activeStrokes.forEach((st, idx) => {
+                const startPt = st[0];
+                const isActive = (!isCompleted && idx === currentStrokeIdx);
+                const isDone = idx < currentStrokeIdx;
+                if (isActive || !isDone) {
+                    drawNumberBadge(gCtx, startPt[0], startPt[1], idx + 1, isActive, isDone);
+                }
+            });
+        }
 
         function openKanaPractice(item, char) {
+            stopAutoDemo();
             currentActiveItem = item;
             currentActiveChar = char;
+            activeStrokes = getStrokesForChar(char);
 
             modalCharTitle.innerText = `Practice: ${char}`;
             modalRomajiText.innerText = item.r;
             modalBanglaText.innerText = item.b;
             traceBgLetter.innerText = char;
-            practiceStatus.className = "practice-status-text";
-            practiceStatus.innerText = "অক্ষরটির ওপর হাত ঘুরিয়ে লিখুন";
 
-            clearDrawCanvas();
+            resetPracticeSession();
             practiceModal.style.display = "flex";
             playSound(char);
         }
 
         function closePracticeModal() {
+            stopAutoDemo();
             practiceModal.style.display = "none";
-            clearDrawCanvas();
+            dCtx.clearRect(0, 0, 240, 240);
         }
 
         function playCurrentModalSound() {
             if (currentActiveChar) playSound(currentActiveChar);
         }
 
-        function clearDrawCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            drawnPointCount = 0;
+        function resetPracticeSession() {
+            stopAutoDemo();
+            currentStrokeIdx = 0;
+            failedAttempts = 0;
+            isCompleted = false;
+            userPoints = [];
+            dCtx.clearRect(0, 0, 240, 240);
             practiceStatus.className = "practice-status-text";
-            practiceStatus.innerText = "অক্ষরটির ওপর হাত ঘুরিয়ে লিখুন";
+            practiceStatus.innerText = "১ নাম্বার থেকে লাইন ধরে টানুন";
+            updateStrokeBadge();
+            renderGuideCanvas();
         }
 
-        function getPos(e) {
-            const r = canvas.getBoundingClientRect();
-            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
-            return { x: clientX - r.left, y: clientY - r.top };
+        function stopAutoDemo() {
+            if (demoRafId) cancelAnimationFrame(demoRafId);
+            demoRafId = null;
+            isDemoPlaying = false;
         }
 
-        canvas.addEventListener("mousedown", (e) => {
-            isDrawing = true;
-            const p = getPos(e);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            drawnPointCount++;
-        });
+        // --- অটো-ডেমো এনিমেশন (নাম্বার অনুযায়ী পুরো অক্ষর টেনে দেখানো) ---
+        function playFullAutoDemo() {
+            if (!activeStrokes.length) return;
+            stopAutoDemo();
+            isDemoPlaying = true;
+            dCtx.clearRect(0, 0, 240, 240);
 
-        canvas.addEventListener("mousemove", (e) => {
-            if (!isDrawing) return;
-            const p = getPos(e);
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-            drawnPointCount++;
-        });
+            practiceStatus.className = "practice-status-text status-error";
+            practiceStatus.innerText = "নাম্বার অনুযায়ী দেখে নিন...";
 
-        window.addEventListener("mouseup", () => { isDrawing = false; });
+            let animStroke = 0;
+            let startTime = null;
+            const strokeDuration = 680; // প্রতি স্ট্রোকের সময় (ms)
+            const pauseBetween = 180;
 
-        canvas.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            isDrawing = true;
-            const p = getPos(e);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            drawnPointCount++;
-        }, { passive: false });
+            function step(ts) {
+                if (!isDemoPlaying) return;
+                if (!startTime) startTime = ts;
+                const elapsed = ts - startTime;
+                const progress = Math.min(1, elapsed / strokeDuration);
 
-        canvas.addEventListener("touchmove", (e) => {
-            if (!isDrawing) return;
-            e.preventDefault();
-            const p = getPos(e);
-            ctx.lineTo(p.x, p.y);
-            ctx.stroke();
-            drawnPointCount++;
-        }, { passive: false });
+                gCtx.clearRect(0, 0, 240, 240);
 
-        window.addEventListener("touchend", () => { isDrawing = false; });
+                // ইতিমধ্যে আঁকা ডেমো স্ট্রোকগুলো
+                for (let i = 0; i < animStroke; i++) {
+                    gCtx.save();
+                    gCtx.strokeStyle = '#006A4E';
+                    gCtx.lineWidth = 12;
+                    gCtx.lineCap = 'round';
+                    gCtx.lineJoin = 'round';
+                    drawSmoothPath(gCtx, activeStrokes[i], 1);
+                    gCtx.restore();
+                }
 
-        async function verifyKanaDrawing() {
-            if (drawnPointCount < 18) {
-                practiceStatus.className = "practice-status-text";
-                practiceStatus.innerText = "পুরো অক্ষরটি সম্পূর্ণ করে লিখুন!";
+                // বর্তমান এনিমেটিং স্ট্রোক
+                const curSt = activeStrokes[animStroke];
+                gCtx.save();
+                gCtx.strokeStyle = '#DC2626';
+                gCtx.lineWidth = 12;
+                gCtx.lineCap = 'round';
+                gCtx.lineJoin = 'round';
+                const tip = drawSmoothPath(gCtx, curSt, progress);
+                gCtx.restore();
+
+                // চলমান পেন ডট
+                if (tip) {
+                    gCtx.save();
+                    gCtx.beginPath();
+                    gCtx.arc(tip[0], tip[1], 7, 0, Math.PI * 2);
+                    gCtx.fillStyle = '#006A4E';
+                    gCtx.fill();
+                    gCtx.lineWidth = 2;
+                    gCtx.strokeStyle = '#FFFFFF';
+                    gCtx.stroke();
+                    gCtx.restore();
+                }
+
+                // নাম্বার ব্যাজ হাইলাইট
+                drawNumberBadge(gCtx, curSt[0][0], curSt[0][1], animStroke + 1, true, false);
+
+                if (elapsed < strokeDuration + pauseBetween) {
+                    demoRafId = requestAnimationFrame(step);
+                } else {
+                    animStroke++;
+                    startTime = null;
+                    if (animStroke < activeStrokes.length) {
+                        demoRafId = requestAnimationFrame(step);
+                    } else {
+                        // ডেমো শেষ — আবার আঁকার জন্য প্রস্তুত
+                        setTimeout(() => {
+                            if (!isDemoPlaying) return;
+                            isDemoPlaying = false;
+                            failedAttempts = 0;
+                            renderGuideCanvas();
+                            if (!isCompleted) {
+                                practiceStatus.className = "practice-status-text";
+                                practiceStatus.innerText = `এবার ${toBn(currentStrokeIdx + 1)} নাম্বার থেকে টানুন`;
+                            }
+                        }, 450);
+                    }
+                }
+            }
+
+            demoRafId = requestAnimationFrame(step);
+        }
+
+        // --- ইউজার স্ট্রোক যাচাই ও অটো-স্ন্যাপ ---
+        async function evaluateUserStroke() {
+            if (isCompleted || isDemoPlaying || userPoints.length < 4) {
+                dCtx.clearRect(0, 0, 240, 240);
                 return;
             }
 
-            practiceStatus.className = "practice-status-text status-success";
-            
-            // Anti-Cheat Protected XP Reward
-            if (window.rewardProtectedKanaXP) {
-                const res = await window.rewardProtectedKanaXP(currentActiveChar, 5);
-                if (res.awarded) {
-                    practiceStatus.innerText = `সঠিক হয়েছে! (+৫ XP যোগ হয়েছে 🎉)`;
-                    confetti({ particleCount: 40, spread: 55, origin: { y: 0.8 } });
+            const target = activeStrokes[currentStrokeIdx];
+            const uRes = resamplePath(userPoints, 20);
+            const tRes = resamplePath(target, 20);
+
+            const startDist = dist(uRes[0], tRes[0]);
+            const endDist = dist(uRes[19], tRes[19]);
+            let totalDist = 0;
+            for (let i = 0; i < 20; i++) totalDist += dist(uRes[i], tRes[i]);
+            const avgDist = totalDist / 20;
+
+            const isShortStroke = pathLength(target) < 48;
+            const maxStart = isShortStroke ? 55 : 52;
+            const maxEnd = isShortStroke ? 58 : 56;
+            const maxAvg = isShortStroke ? 46 : 42;
+
+            // ইউজারের রাফ কালি মুছে ফেলা
+            dCtx.clearRect(0, 0, 240, 240);
+
+            if (startDist <= maxStart && endDist <= maxEnd && avgDist <= maxAvg) {
+                // ✅ সঠিক হয়েছে -> অটো-স্ন্যাপ!
+                failedAttempts = 0;
+                const snappedNum = currentStrokeIdx + 1;
+                currentStrokeIdx++;
+
+                if (currentStrokeIdx >= activeStrokes.length) {
+                    isCompleted = true;
+                    renderGuideCanvas();
+                    updateStrokeBadge();
+                    playSound(currentActiveChar);
+
+                    practiceStatus.className = "practice-status-text status-success";
+                    if (window.rewardProtectedKanaXP) {
+                        const res = await window.rewardProtectedKanaXP(currentActiveChar, 5);
+                        if (res.awarded) {
+                            practiceStatus.innerText = "দারুণ! সম্পূর্ণ সঠিক (+৫ XP যোগ হয়েছে 🎉)";
+                            confetti({ particleCount: 45, spread: 58, origin: { y: 0.78 } });
+                        } else {
+                            practiceStatus.innerText = "দারুণ! সম্পূর্ণ সঠিক (আজকের XP জমা আছে ✨)";
+                        }
+                    } else {
+                        practiceStatus.innerText = "দারুণ! সম্পূর্ণ সঠিক 🎉";
+                    }
                 } else {
-                    practiceStatus.innerText = "সঠিক হয়েছে! (আজকের XP ইতিমধ্যে জমা হয়েছে ✨)";
+                    renderGuideCanvas();
+                    updateStrokeBadge();
+                    practiceStatus.className = "practice-status-text status-success";
+                    practiceStatus.innerText = `লাইন ${toBn(snappedNum)} সঠিক! পরের লাইন টানুন`;
                 }
             } else {
-                practiceStatus.innerText = "সঠিক হয়েছে! 🎉";
+                // ❌ সঠিক হয়নি
+                failedAttempts++;
+                if (failedAttempts >= 3) {
+                    practiceStatus.className = "practice-status-text status-error";
+                    practiceStatus.innerText = "চিন্তা নেই! নাম্বার অনুযায়ী একবার দেখে নিন...";
+                    setTimeout(() => playFullAutoDemo(), 400);
+                } else {
+                    practiceStatus.className = "practice-status-text status-error";
+                    practiceStatus.innerText = `লাইনটি মেলেনি (${toBn(failedAttempts)}/৩) — ${toBn(currentStrokeIdx + 1)} নাম্বার থেকে টানুন`;
+                }
             }
         }
+
+        function getPos(e) {
+            const r = drawCanvas.getBoundingClientRect();
+            const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0].clientY);
+            return [clientX - r.left, clientY - r.top];
+        }
+
+        function startDraw(e) {
+            if (isDemoPlaying || isCompleted) return;
+            if (e.cancelable) e.preventDefault();
+            isDrawing = true;
+            const p = getPos(e);
+            userPoints = [p];
+            dCtx.beginPath();
+            dCtx.moveTo(p[0], p[1]);
+        }
+
+        function moveDraw(e) {
+            if (!isDrawing || isDemoPlaying || isCompleted) return;
+            if (e.cancelable) e.preventDefault();
+            const p = getPos(e);
+            userPoints.push(p);
+            dCtx.lineTo(p[0], p[1]);
+            dCtx.stroke();
+        }
+
+        function endDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            evaluateUserStroke();
+        }
+
+        drawCanvas.addEventListener("mousedown", startDraw);
+        drawCanvas.addEventListener("mousemove", moveDraw);
+        window.addEventListener("mouseup", endDraw);
+
+        drawCanvas.addEventListener("touchstart", startDraw, { passive: false });
+        drawCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+        window.addEventListener("touchend", endDraw);
     </script>
 </body>
 </html>

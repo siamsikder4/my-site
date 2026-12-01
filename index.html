@@ -107,7 +107,7 @@
         .top-bar {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             padding: 12px 16px;
             background: var(--bg-white);
             border-bottom: 2px solid var(--ink);
@@ -580,9 +580,9 @@
             flex-shrink: 0;
         }
 
-        /* 9. DARK NEO-BRUTALIST FOOTER */
+        /* 9. CLEAN VERTICAL (লম্বালম্বি) DARK FOOTER */
         .site-footer {
-            margin-top: 28px;
+            margin-top: 32px;
             background-color: #111827;
             color: #FFFFFF;
             border-top: 2px solid var(--ink);
@@ -591,7 +591,7 @@
 
         .footer-flag-stripe {
             width: 100%;
-            height: 6px;
+            height: 5px;
             display: flex;
         }
 
@@ -608,53 +608,27 @@
         }
 
         .footer-inner {
-            padding: 24px 18px 20px;
-        }
-
-        .footer-brand-card {
-            background: #1E293B;
-            border: 2px solid #000000;
-            border-radius: 14px;
-            padding: 16px;
-            box-shadow: 4px 4px 0 var(--bd-green);
-            margin-bottom: 18px;
-        }
-
-        .footer-brand-header {
+            padding: 24px 20px 18px;
             display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
+            flex-direction: column;
+            gap: 0;
         }
 
-        .footer-kanji-mark {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: var(--bd-red);
-            color: #FFFFFF;
-            border: 2px solid #FFFFFF;
-            box-shadow: 2.5px 2.5px 0 #000000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Noto Sans JP', sans-serif;
-            font-size: 16px;
-            font-weight: 900;
-            flex-shrink: 0;
+        .footer-brand-block {
+            padding-bottom: 18px;
         }
 
         .footer-brand-title {
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
+            margin-bottom: 8px;
         }
 
         .footer-brand-title strong {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 900;
-            letter-spacing: -0.2px;
+            letter-spacing: -0.3px;
             color: #FFFFFF;
         }
 
@@ -663,7 +637,7 @@
             font-weight: 800;
             padding: 2px 6px;
             border-radius: 5px;
-            border: 1.5px solid #34D399;
+            border: 1px solid #34D399;
             color: #34D399;
             background: rgba(0, 106, 78, 0.25);
         }
@@ -676,159 +650,136 @@
 
         .footer-tagline {
             font-size: 12.5px;
-            color: #CBD5E1;
+            color: #9CA3AF;
             line-height: 1.55;
             font-weight: 500;
         }
 
-        /* 2-Column Quick Links Grid */
-        .footer-links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 18px;
+        .footer-section {
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .footer-col-card {
-            background: #1E293B;
-            border: 2px solid #000000;
-            border-radius: 14px;
-            padding: 14px 12px;
-            box-shadow: 3px 3px 0 #000000;
-        }
-
-        .footer-col-title {
-            font-size: 12.5px;
+        .footer-section-title {
+            font-size: 13px;
             font-weight: 800;
-            color: #FFFFFF;
+            color: #F9FAFB;
             margin-bottom: 10px;
-            padding-bottom: 6px;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.12);
             display: flex;
             align-items: center;
-            gap: 6px;
-        }
-
-        .footer-col-title .dot-green {
-            width: 7px;
-            height: 7px;
-            border-radius: 2px;
-            background: #34D399;
-            display: inline-block;
-        }
-
-        .footer-col-title .dot-red {
-            width: 7px;
-            height: 7px;
-            border-radius: 2px;
-            background: #F87171;
-            display: inline-block;
-        }
-
-        .footer-col-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
             gap: 7px;
         }
 
-        .footer-col-list a {
+        .footer-section-title .dot-green {
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: #10B981;
+            display: inline-block;
+        }
+
+        .footer-section-title .dot-red {
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            background: #F43F5E;
+            display: inline-block;
+        }
+
+        .footer-link-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-link-list a {
             text-decoration: none;
-            color: #CBD5E1;
-            font-size: 12px;
+            color: #D1D5DB;
+            font-size: 13px;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            padding: 2px 0;
             transition: color 0.15s ease, transform 0.15s ease;
         }
 
-        .footer-col-list a:hover {
+        .footer-link-list a:hover {
             color: #FFFFFF;
-            transform: translateX(2px);
+            transform: translateX(3px);
         }
 
-        /* Social & Community Row */
         .footer-social-row {
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 18px;
-            padding: 12px 14px;
-            background: #1E293B;
-            border: 2px solid #000000;
-            border-radius: 12px;
         }
 
         .footer-social-label {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #E2E8F0;
+            color: #E5E7EB;
         }
 
         .footer-social-btns {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .social-brutal-btn {
+        .social-link-btn {
             width: 34px;
             height: 34px;
-            border-radius: 9px;
-            background: #111827;
-            color: #FFFFFF;
-            border: 1.5px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 2px 2px 0 #000000;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #E5E7EB;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
             font-size: 14px;
-            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
-        .social-brutal-btn:hover {
+        .social-link-btn:hover {
             background: var(--bd-green);
-            border-color: #FFFFFF;
-            transform: translate(-1px, -1px);
+            color: #FFFFFF;
+            border-color: var(--bd-green);
         }
 
-        .social-brutal-btn:active {
-            transform: translate(1px, 1px);
-        }
-
-        /* Footer Bottom Bar */
         .footer-bottom {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding-top: 14px;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.14);
             font-size: 11.5px;
-            color: #94A3B8;
+            color: #9CA3AF;
             font-weight: 600;
         }
 
         .scroll-top-btn {
-            background: var(--bd-red);
+            background: rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
-            border: 2px solid #FFFFFF;
-            box-shadow: 2.5px 2.5px 0 var(--bd-green);
-            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
             padding: 6px 12px;
             font-size: 11.5px;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
-        .scroll-top-btn:active {
-            transform: translate(1.5px, 1.5px);
-            box-shadow: 1px 1px 0 var(--bd-green);
+        .scroll-top-btn:hover {
+            background: var(--bd-red);
+            border-color: var(--bd-red);
         }
 
         /* 10. FIXED 3-BUTTON BOTTOM NAVIGATION BAR */
@@ -1019,32 +970,6 @@
             </div>
             <div class="session-list">
 
-                <a href="#" class="session-item">
-                    <div class="session-left">
-                        <div class="session-icon" style="background:#E8F5FD; color:var(--badge-blue);">
-                            <i class="fa-solid fa-headphones"></i>
-                        </div>
-                        <div class="session-info">
-                            <h4>Choukai (聴解)</h4>
-                            <p>Vol. 1 · N5 Listening Practice</p>
-                        </div>
-                    </div>
-                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-                </a>
-
-                <a href="#" class="session-item">
-                    <div class="session-left">
-                        <div class="session-icon" style="background:#E3F8F2; color:var(--badge-mint);">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <div class="session-info">
-                            <h4>Dokkai (読解)</h4>
-                            <p>Vol. 1 · N5 Reading Practice</p>
-                        </div>
-                    </div>
-                    <span class="session-arrow"><i class="fa-solid fa-chevron-right"></i></span>
-                </a>
-
                 <a href="mock-test.html" class="session-item">
                     <div class="session-left">
                         <div class="session-icon" style="background:#FFF4E8; color:var(--badge-orange);">
@@ -1145,68 +1070,62 @@
 
         </main>
 
-        <!-- আপগ্রেডেড ডার্ক নিও-ব্রুটালিস্ট ফুটার -->
+        <!-- পরিচ্ছন্ন লম্বালম্বি ডার্ক ফুটার -->
         <footer class="site-footer">
             <div class="footer-flag-stripe" aria-hidden="true">
                 <span></span>
                 <span></span>
             </div>
             <div class="footer-inner">
-                <!-- Brand Card -->
-                <div class="footer-brand-card">
-                    <div class="footer-brand-header">
-                        <div class="footer-kanji-mark" aria-hidden="true">言葉</div>
-                        <div>
-                            <div class="footer-brand-title">
-                                <strong>KOTOBA</strong>
-                                <span class="footer-jpbd-pill">JP</span>
-                                <span class="footer-jpbd-pill bd">BD</span>
-                            </div>
-                        </div>
+                <!-- ব্র্যান্ড ব্লক -->
+                <div class="footer-brand-block">
+                    <div class="footer-brand-title">
+                        <strong>KOTOBA</strong>
+                        <span class="footer-jpbd-pill">JP</span>
+                        <span class="footer-jpbd-pill bd">BD</span>
                     </div>
                     <p class="footer-tagline">বাংলাদেশ থেকে জাপানি ভাষা শেখার সহজ ও আধুনিক প্ল্যাটফর্ম।</p>
                 </div>
 
-                <!-- 2-Column Quick Links -->
-                <div class="footer-links-grid">
-                    <div class="footer-col-card">
-                        <div class="footer-col-title">
-                            <span class="dot-green"></span>
-                            <span>শেখার বিভাগ</span>
-                        </div>
-                        <ul class="footer-col-list">
-                            <li><a href="alphabet.html">বর্ণমালা (Kana)</a></li>
-                            <li><a href="kanji.html">Kanji (字)</a></li>
-                            <li><a href="n5-grammar.html">Bunpou (文法)</a></li>
-                            <li><a href="n5-vocab.html">Vocab (語)</a></li>
-                        </ul>
+                <!-- শেখার বিভাগ (লম্বালম্বি তালিকা) -->
+                <div class="footer-section">
+                    <div class="footer-section-title">
+                        <span class="dot-green"></span>
+                        <span>শেখার বিভাগ</span>
                     </div>
-
-                    <div class="footer-col-card">
-                        <div class="footer-col-title">
-                            <span class="dot-red"></span>
-                            <span>রিসোর্স ও লেভেল</span>
-                        </div>
-                        <ul class="footer-col-list">
-                            <li><a href="n4-vocab.html">N4 Vocab</a></li>
-                            <li><a href="n4kanji.html">N4 Kanji</a></li>
-                            <li><a href="mock-test.html">Past Papers</a></li>
-                            <li><a href="appendices.html">Appendices</a></li>
-                        </ul>
-                    </div>
+                    <ul class="footer-link-list">
+                        <li><a href="alphabet.html">বর্ণমালা (Kana)</a></li>
+                        <li><a href="kanji.html">Kanji (字)</a></li>
+                        <li><a href="n5-grammar.html">Bunpou (文法)</a></li>
+                        <li><a href="n5-vocab.html">Vocab (語)</a></li>
+                    </ul>
                 </div>
 
-                <!-- Social & Community Row -->
+                <!-- রিসোর্স ও লেভেল (লম্বালম্বি তালিকা) -->
+                <div class="footer-section">
+                    <div class="footer-section-title">
+                        <span class="dot-red"></span>
+                        <span>রিসোর্স ও লেভেল</span>
+                    </div>
+                    <ul class="footer-link-list">
+                        <li><a href="n4-vocab.html">N4 Vocab</a></li>
+                        <li><a href="n4kanji.html">N4 Kanji</a></li>
+                        <li><a href="mock-test.html">Past Papers</a></li>
+                        <li><a href="appendices.html">Appendices</a></li>
+                    </ul>
+                </div>
+
+                <!-- সোশ্যাল লিংক -->
                 <div class="footer-social-row">
                     <span class="footer-social-label">কমিউনিটিতে যুক্ত হোন</span>
                     <div class="footer-social-btns">
-                        <a href="#" class="social-brutal-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="social-brutal-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-                        <a href="#" class="social-brutal-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-link-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-link-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
 
-                <!-- Bottom Copyright & Scroll Top -->
+                <!-- কপিরাইট ও স্ক্রল-টপ -->
                 <div class="footer-bottom">
                     <span>© 2026 KOTOBA • Made in BD 🇧🇩</span>
                     <button type="button" class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
@@ -1220,8 +1139,8 @@
         <nav class="bottom-nav" aria-label="Primary Navigation">
             <div class="bottom-nav-inner">
                 <a href="leaderboard.html" class="nav-item">
-                    <i class="fa-solid fa-trophy"></i>
-                    <span>Leaderboard</span>
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI সেন্সেই</span>
                 </a>
                 <a href="index.html" class="nav-item active">
                     <i class="fa-solid fa-house"></i>

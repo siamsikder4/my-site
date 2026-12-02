@@ -6,397 +6,1129 @@
     <title>অ্যাডমিন প্যানেল - KOTOBA</title>
     <link rel="icon" type="image/png" href="logo.png">
 
+    <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-canvas: #F4F6F9;
-            --surface-card: #FFFFFF;
-            --text-dark: #1E252D;
-            --text-muted: #8E9AAB;
-            
-            --teal-primary: #00A896;
-            --teal-soft: #E3F8F2;
-            --rose-danger: #EB5757;
-            --rose-soft: #FEECEF;
+            --bg-outer: #F2F4F7;
+            --bg-canvas: #FAFAFA;
+            --bg-white: #FFFFFF;
+            --ink: #111111;
+            --text-sub: #525B66;
 
-            --border-soft: #EEF1F6;
-            --shadow-subtle: 0 4px 16px -2px rgba(0, 0, 0, 0.04);
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            /* Bangladesh & Japan Neo-Brutalist Accents */
+            --bd-red: #C8102E;
+            --bd-green: #006A4E;
+
+            /* Soft Pastel Card Tints */
+            --tint-mint: #E3F8F2;
+            --tint-pink: #FEECEF;
+            --tint-orange: #FFF4E8;
+            --tint-blue: #E8F5FD;
+            --tint-purple: #F5EDFA;
+            --paper: #F4F1EA;
         }
 
         * {
-            margin: 0; padding: 0; box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-canvas);
-            color: var(--text-dark);
-            padding-bottom: 90px;
+            background-color: var(--bg-outer);
+            color: var(--ink);
             min-height: 100vh;
+            display: flex;
+            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
+        /* Mobile-first App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(17, 17, 17, 0.08);
+            padding-bottom: 48px;
+        }
+
+        @media (min-width: 481px) {
+            .app-shell {
+                border-left: 2px solid var(--ink);
+                border-right: 2px solid var(--ink);
+            }
+        }
+
+        /* 1. AUTH CHECKING SCREEN */
         #authCheckingScreen {
-            position: fixed; inset: 0;
-            background: rgba(244, 246, 249, 0.98);
+            position: fixed;
+            inset: 0;
+            background: rgba(242, 244, 247, 0.96);
             backdrop-filter: blur(4px);
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 99999; gap: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+        }
+
+        .auth-check-card {
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 28px 26px;
+            box-shadow: 5px 5px 0 var(--bd-green), 10px 10px 0 var(--bd-red);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            text-align: center;
+            max-width: 320px;
+            width: 100%;
         }
 
         .pulse-loader {
-            width: 44px; height: 44px; border-radius: 50%;
-            background: var(--teal-primary);
-            display: flex; align-items: center; justify-content: center;
-            color: #ffffff; font-size: 18px;
-            box-shadow: 0 0 0 0 rgba(0, 168, 150, 0.5);
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--bd-green);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 20px;
             animation: pulseWave 1.4s infinite cubic-bezier(0.66, 0, 0, 1);
         }
 
         @keyframes pulseWave {
-            0% { box-shadow: 0 0 0 0 rgba(0, 168, 150, 0.6); }
-            70% { box-shadow: 0 0 0 16px rgba(0, 168, 150, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 168, 150, 0); }
+            0% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(0, 106, 78, 0.55); }
+            70% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 14px rgba(0, 106, 78, 0); }
+            100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 rgba(0, 106, 78, 0); }
         }
 
-        /* Top Bar */
+        /* 2. STICKY TOP BAR */
         .top-nav {
-            position: sticky; top: 0; z-index: 100;
-            background: var(--bg-canvas);
-            padding: 14px 18px;
-            display: flex; align-items: center; justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg-white);
+            border-bottom: 2px solid var(--ink);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        .nav-left-box { display: flex; align-items: center; gap: 12px; }
+        .nav-left-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
         .back-btn {
-            color: var(--text-dark); text-decoration: none;
-            background: var(--surface-card);
-            width: 38px; height: 38px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            border: 1px solid var(--border-soft); font-size: 13px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-            transition: transform 0.15s ease;
+            color: var(--ink);
+            text-decoration: none;
+            background: var(--bg-white);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            font-size: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            flex-shrink: 0;
         }
-        .back-btn:active { transform: scale(0.92); }
 
-        .nav-title { font-weight: 800; font-size: 15.5px; color: var(--text-dark); }
+        .back-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        .brand-stack {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .nav-title {
+            font-weight: 900;
+            font-size: 15.5px;
+            color: var(--ink);
+            letter-spacing: -0.2px;
+        }
+
+        .brand-subtag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        .brand-subtag .tag-jp {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--bd-green);
+            background: var(--tint-mint);
+            border: 1px solid var(--bd-green);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+
+        .brand-subtag .tag-bd {
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--bd-red);
+            background: var(--tint-pink);
+            border: 1px solid var(--bd-red);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
 
         .btn-firestore-link {
-            background: var(--surface-card);
-            color: var(--teal-primary);
-            border: 1px solid var(--border-soft);
-            padding: 7px 14px; border-radius: 20px;
-            font-size: 12px; font-weight: 800; text-decoration: none;
-            display: flex; align-items: center; gap: 6px;
-            box-shadow: var(--shadow-subtle);
+            background: var(--tint-mint);
+            color: var(--bd-green);
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            white-space: nowrap;
         }
 
-        .page-content { padding: 4px 18px 24px; max-width: 520px; margin: 0 auto; }
+        .btn-firestore-link:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
 
-        /* Banner */
+        .page-content {
+            padding: 0 16px 24px;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Flag Mini Bar */
+        .flag-mini-bar {
+            display: inline-flex;
+            width: 28px;
+            height: 7px;
+            border-radius: 2px;
+            overflow: hidden;
+            border: 1px solid rgba(17, 17, 17, 0.25);
+            flex-shrink: 0;
+        }
+
+        .flag-mini-bar span:first-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-red);
+        }
+
+        .flag-mini-bar span:last-child {
+            width: 50%;
+            height: 100%;
+            background: var(--bd-green);
+        }
+
+        /* 3. HERO BANNER WITH DOT-GRID */
+        .hero-wrapper {
+            position: relative;
+            margin: 0 -16px 20px;
+            padding: 18px 16px 24px;
+            background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1px, transparent 1px);
+            background-size: 18px 18px;
+            overflow: hidden;
+            border-bottom: 2px solid rgba(17, 17, 17, 0.08);
+        }
+
+        .hero-watermark {
+            position: absolute;
+            right: -4px;
+            top: -8px;
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+            font-size: 98px;
+            line-height: 1;
+            color: rgba(17, 17, 17, 0.045);
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
         .admin-banner {
-            background: linear-gradient(135deg, var(--teal-primary) 0%, #00887A 100%);
-            color: #ffffff; padding: 20px 18px; border-radius: 22px;
-            margin-bottom: 16px; box-shadow: 0 10px 24px -4px rgba(0, 168, 150, 0.3);
+            position: relative;
+            z-index: 1;
+            background: var(--bg-white);
+            color: var(--ink);
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            padding: 18px 18px 16px;
+            margin-right: 10px;
+            box-shadow: 5px 5px 0 var(--bd-green), 10px 10px 0 var(--bd-red);
         }
 
-        .admin-banner h2 { font-size: 17px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-        .admin-banner p { font-size: 12px; opacity: 0.9; }
+        .banner-top-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
 
-        /* Stats Grid */
-        .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+        .banner-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: var(--bd-green);
+            text-transform: uppercase;
+        }
+
+        .admin-banner h2 {
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--ink);
+        }
+
+        .admin-banner h2 i {
+            color: var(--bd-red);
+        }
+
+        .admin-banner p {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sub);
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            padding: 4px 10px;
+            display: inline-block;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        /* 4. 2-COLUMN STATS GRID */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
         .stat-box {
-            background: var(--surface-card); border: 1px solid var(--border-soft);
-            border-radius: 18px; padding: 14px 12px; text-align: center;
-            box-shadow: var(--shadow-subtle);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            padding: 15px 12px;
+            text-align: center;
+            box-shadow: 4px 4px 0 var(--ink);
         }
-        .stat-num { font-size: 18px; font-weight: 800; color: var(--teal-primary); margin-bottom: 2px; }
-        .stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
 
-        /* Cards */
+        .stat-box.mint { background: var(--tint-mint); }
+        .stat-box.blue { background: var(--tint-blue); }
+
+        .stat-num {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-sub);
+        }
+
+        /* 5. NEO-BRUTALIST SECTION CARDS */
         .section-card {
-            background: var(--surface-card); border: 1px solid var(--border-soft);
-            border-radius: 20px; padding: 18px 16px; margin-bottom: 16px;
-            box-shadow: var(--shadow-subtle);
+            background: var(--bg-white);
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            padding: 18px 16px;
+            margin-bottom: 18px;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .section-card.ai-card {
+            border-top: 6px solid var(--bd-green);
         }
 
         .section-card h3 {
-            font-size: 14.5px; font-weight: 800; color: var(--text-dark);
-            margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed rgba(17, 17, 17, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
-        /* Input Controls */
-        .input-group { margin-bottom: 12px; }
-        .input-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 5px; }
-        .input-control, .select-styled {
-            width: 100%; padding: 10px 14px; border: 1px solid var(--border-soft);
-            border-radius: 12px; font-size: 12.5px; outline: none; background: #ffffff; color: var(--text-dark);
-        }
-        .input-control:focus, .select-styled:focus {
-            border-color: var(--teal-primary); box-shadow: 0 0 0 3px var(--teal-soft);
+        .section-title-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
+        .section-icon-badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .section-icon-badge.green { background: var(--tint-mint); color: var(--bd-green); }
+        .section-icon-badge.red { background: var(--tint-pink); color: var(--bd-red); }
+        .section-icon-badge.blue { background: var(--tint-blue); color: #1D4ED8; }
+        .section-icon-badge.orange { background: var(--tint-orange); color: #C2410C; }
+        .section-icon-badge.purple { background: var(--tint-purple); color: #7E22CE; }
+
+        /* INPUTS & SELECTS */
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 5px;
+        }
+
+        .input-control,
+        .select-styled {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+            background: var(--bg-white);
+            color: var(--ink);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-control:focus,
+        .select-styled:focus {
+            border-color: var(--bd-green);
+            box-shadow: 2.5px 2.5px 0 var(--bd-green);
+        }
+
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-with-icon .input-control {
+            padding-right: 44px;
+        }
+
+        .eye-toggle-btn {
+            position: absolute;
+            right: 6px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1.5px solid var(--ink);
+            background: var(--paper);
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.15s ease;
+        }
+
+        .eye-toggle-btn:active {
+            background: var(--tint-mint);
+        }
+
+        /* TACTILE SUBMIT BUTTONS */
         .btn-submit {
-            width: 100%; padding: 12px; background: var(--teal-primary); color: #ffffff;
-            border: none; border-radius: 14px; font-weight: 800; font-size: 13px;
-            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
-            box-shadow: 0 4px 14px rgba(0, 168, 150, 0.2);
-            transition: transform 0.15s;
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bd-green);
+            color: #FFFFFF;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
         }
-        .btn-submit:active { transform: scale(0.98); }
 
-        /* Toggles */
+        .btn-submit:hover {
+            background: var(--ink);
+        }
+
+        .btn-submit:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-submit.compact {
+            margin-top: 0;
+            padding: 8px 14px;
+            width: auto;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* NEO-BRUTALIST TOGGLE SWITCHES */
         .switch-row {
-            display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
-            background: var(--bg-canvas); border-radius: 14px; margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 13px;
+            background: var(--bg-canvas);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            margin-bottom: 12px;
         }
-        .switch-info h5 { font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 2px; }
-        .switch-info p { font-size: 11px; color: var(--text-muted); }
 
-        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .switch-info h5 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .switch-info p {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            line-height: 1.35;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
         .slider {
-            position: absolute; cursor: pointer; inset: 0;
-            background-color: #CBD5E1; transition: .25s; border-radius: 99px;
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #E2E8F0;
+            border: 2px solid var(--ink);
+            transition: 0.2s ease;
+            border-radius: 99px;
         }
+
         .slider:before {
-            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-            background-color: white; transition: .25s; border-radius: 50%;
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--bg-white);
+            border: 2px solid var(--ink);
+            transition: 0.2s ease;
+            border-radius: 50%;
         }
-        input:checked + .slider { background-color: var(--teal-primary); }
-        input:checked + .slider:before { transform: translateX(20px); }
 
-        /* Audio Cards */
+        input:checked + .slider {
+            background-color: var(--bd-green);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        /* AUDIO TRACK CARDS */
         .audio-item-card {
-            background: var(--bg-canvas); border-radius: 14px; padding: 12px; margin-bottom: 10px;
+            background: var(--bg-canvas);
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 11px;
         }
-        .audio-item-card h4 { font-size: 13px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 
-        /* Logo Preview */
-        .icon-preview-box {
-            display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--bg-canvas);
-            border-radius: 16px; margin-bottom: 12px;
+        .audio-item-card:last-child {
+            margin-bottom: 0;
         }
-        .icon-img-wrap {
-            width: 62px; height: 62px; border-radius: 16px; border: 2px solid #ffffff;
-            overflow: hidden; display: flex; align-items: center; justify-content: center; background: #ffffff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06); flex-shrink: 0;
-        }
-        .icon-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Saved Assets Table */
+        .audio-item-card h4 {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--ink);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .file-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .file-input-mini {
+            font-size: 11px;
+            font-weight: 600;
+            flex: 1;
+            min-width: 0;
+            color: var(--text-sub);
+        }
+
+        /* IMAGE PREVIEW BOX */
+        .preview-stage {
+            background: var(--paper);
+            border: 2px dashed var(--ink);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* SAVED ASSETS LIST */
         .assets-list-badge-table {
-            max-height: 200px; overflow-y: auto; border: 1px solid var(--border-soft);
-            border-radius: 12px; margin-top: 12px;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            margin-top: 14px;
+            background: var(--bg-canvas);
         }
+
         .asset-row-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 9px 12px; border-bottom: 1px solid var(--border-soft); font-size: 11.5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-bottom: 1.5px solid rgba(17, 17, 17, 0.14);
+            font-size: 12px;
+            background: var(--bg-white);
         }
-        .asset-tag-badge { background: var(--teal-soft); color: var(--teal-primary); font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+
+        .asset-row-item:last-child {
+            border-bottom: none;
+        }
+
+        .asset-tag-badge {
+            background: var(--tint-mint);
+            color: var(--bd-green);
+            border: 1.5px solid var(--ink);
+            font-weight: 800;
+            font-size: 10.5px;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .btn-del-asset {
+            background: var(--tint-pink);
+            color: var(--bd-red);
+            border: 1.5px solid var(--ink);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
+            padding: 5px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .btn-del-asset:active {
+            transform: translate(1px, 1px);
+            box-shadow: 0.5px 0.5px 0 var(--ink);
+        }
+
+        /* LOGO PREVIEW */
+        .icon-preview-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            background: var(--bg-canvas);
+            border: 2px solid var(--ink);
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .icon-img-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-white);
+            flex-shrink: 0;
+        }
+
+        .icon-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CUSTOM CONFIRM MODAL (NO NATIVE CONFIRM) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--bg-white);
+            width: 100%;
+            max-width: 360px;
+            border: 2px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--bd-green), 10px 10px 0 var(--bd-red);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-head h4 {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .modal-btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-modal {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-modal.cancel { background: var(--bg-white); color: var(--ink); }
+        .btn-modal.danger { background: var(--bd-red); color: #FFFFFF; }
+
+        /* TOAST NOTIFICATION (NO NATIVE ALERT) */
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--ink);
+            color: #FFFFFF;
+            border: 2px solid var(--bd-green);
+            box-shadow: 3px 3px 0 var(--bd-red);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 10001;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
     </style>
 </head>
 <body>
 
+    <!-- AUTH CHECKING SCREEN -->
     <div id="authCheckingScreen">
-        <div class="pulse-loader"><i class="fa-solid fa-shield-halved"></i></div>
-        <p style="font-size: 13px; font-weight: 700; color: var(--text-dark);">অ্যাডমিন এক্সেস যাচাই করা হচ্ছে...</p>
+        <div class="auth-check-card">
+            <div class="pulse-loader"><i class="fa-solid fa-shield-halved"></i></div>
+            <p style="font-size: 14px; font-weight: 800; color: var(--ink);">অ্যাডমিন এক্সেস যাচাই করা হচ্ছে...</p>
+        </div>
     </div>
 
-    <header class="top-nav">
-        <div class="nav-left-box">
-            <a href="profile.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
-            <span class="nav-title">KOTOBA অ্যাডমিন</span>
-        </div>
-        <a href="firestore.html" class="btn-firestore-link" title="Firestore পেজে যান">
-            <i class="fa-solid fa-database"></i>
-            <span>Firestore</span>
-        </a>
-    </header>
-
-    <main class="page-content" id="adminContent" style="display: none;">
-
-        <div class="admin-banner">
-            <h2><i class="fa-solid fa-user-shield"></i> মাস্টার কন্ট্রোল প্যানেল</h2>
-            <p id="adminStatusText">অ্যাডমিন আইডি: qr.siamsikder@gmail.com</p>
-        </div>
-
-        <!-- মেট্রিক্স -->
-        <div class="stat-grid">
-            <div class="stat-box">
-                <div class="stat-num" id="totalUsersCount">০</div>
-                <div class="stat-label">মোট ইউজার</div>
+    <div class="app-shell">
+        <!-- STICKY TOP BAR -->
+        <header class="top-nav">
+            <div class="nav-left-box">
+                <a href="profile.html" class="back-btn" aria-label="প্রোফাইলে ফিরুন">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <div class="brand-stack">
+                    <span class="nav-title">KOTOBA অ্যাডমিন</span>
+                    <div class="brand-subtag">
+                        <span class="tag-jp">JP</span>
+                        <span class="tag-bd">BD</span>
+                    </div>
+                </div>
             </div>
-            <div class="stat-box">
-                <div class="stat-num" id="totalListeningImgsCount">০</div>
-                <div class="stat-label">সংরক্ষিত লিসেনিং ছবি</div>
+            <a href="firestore.html" class="btn-firestore-link" title="Firestore পেজে যান">
+                <i class="fa-solid fa-database"></i>
+                <span>Firestore</span>
+            </a>
+        </header>
+
+        <main class="page-content" id="adminContent" style="display: none;">
+
+            <!-- HERO BANNER -->
+            <section class="hero-wrapper">
+                <div class="hero-watermark" aria-hidden="true">管理</div>
+                <div class="admin-banner">
+                    <div class="banner-top-meta">
+                        <span class="flag-mini-bar" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span class="banner-tag">ADMIN CONTROL CENTER</span>
+                    </div>
+                    <h2><i class="fa-solid fa-user-shield"></i> মাস্টার কন্ট্রোল প্যানেল</h2>
+                    <p id="adminStatusText">অ্যাডমিন আইডি: qr.siamsikder@gmail.com</p>
+                </div>
+            </section>
+
+            <!-- 2-COLUMN STATS GRID -->
+            <div class="stat-grid">
+                <div class="stat-box mint">
+                    <div class="stat-num" id="totalUsersCount">০</div>
+                    <div class="stat-label">মোট ইউজার</div>
+                </div>
+                <div class="stat-box blue">
+                    <div class="stat-num" id="totalListeningImgsCount">০</div>
+                    <div class="stat-label">সংরক্ষিত লিসেনিং ছবি</div>
+                </div>
             </div>
-        </div>
 
-        <!-- ১. লিসেনিং অডিও আপলোডার (Mondai 1-4) -->
-        <div class="section-card">
-            <h3><span><i class="fa-solid fa-headphones" style="color:var(--teal-primary); margin-right:6px;"></i> লিসেনিং অডিও ট্র্যাক্স (Mondai 1–4)</span></h3>
+            <!-- নতুন সেকশন: AI সেন্সেই API কন্ট্রোল -->
+            <section class="section-card ai-card">
+                <h3>
+                    <span class="section-title-left">
+                        <span class="section-icon-badge green"><i class="fa-solid fa-robot"></i></span>
+                        <span>AI সেন্সেই API কন্ট্রোল</span>
+                    </span>
+                </h3>
 
-            <!-- মোন্দাই ১ -->
-            <div class="audio-item-card">
-                <h4>もんだい 1 অডিও</h4>
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <h5>লাইভ AI চালু / বন্ধ</h5>
+                        <p>চালু থাকলে AI সেন্সেই লাইভ API দিয়ে উত্তর দেবে</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleAiLive">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
                 <div class="input-group">
-                    <input type="text" id="audioUrlM1" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="file" id="audioFileM1" accept="audio/*" style="font-size:11px; flex:1;">
-                    <button class="btn-submit" style="margin-top:0; padding:8px 14px; width:auto;" onclick="saveAudioTrack('m1')">সেভ M1</button>
-                </div>
-                <audio id="audioPlayM1" controls style="width:100%; height:30px; margin-top:8px; display:none;"></audio>
-            </div>
-
-            <!-- মোন্দাই ২ -->
-            <div class="audio-item-card">
-                <h4>もんだい 2 অডিও</h4>
-                <div class="input-group">
-                    <input type="text" id="audioUrlM2" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="file" id="audioFileM2" accept="audio/*" style="font-size:11px; flex:1;">
-                    <button class="btn-submit" style="margin-top:0; padding:8px 14px; width:auto;" onclick="saveAudioTrack('m2')">সেভ M2</button>
-                </div>
-                <audio id="audioPlayM2" controls style="width:100%; height:30px; margin-top:8px; display:none;"></audio>
-            </div>
-
-            <!-- মোন্দাই ৩ -->
-            <div class="audio-item-card">
-                <h4>もんだい 3 অডিও</h4>
-                <div class="input-group">
-                    <input type="text" id="audioUrlM3" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="file" id="audioFileM3" accept="audio/*" style="font-size:11px; flex:1;">
-                    <button class="btn-submit" style="margin-top:0; padding:8px 14px; width:auto;" onclick="saveAudioTrack('m3')">সেভ M3</button>
-                </div>
-                <audio id="audioPlayM3" controls style="width:100%; height:30px; margin-top:8px; display:none;"></audio>
-            </div>
-
-            <!-- মোন্দাই ৪ -->
-            <div class="audio-item-card">
-                <h4>もんだい 4 অডিও</h4>
-                <div class="input-group">
-                    <input type="text" id="audioUrlM4" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
-                </div>
-                <div style="display:flex; gap:8px; align-items:center;">
-                    <input type="file" id="audioFileM4" accept="audio/*" style="font-size:11px; flex:1;">
-                    <button class="btn-submit" style="margin-top:0; padding:8px 14px; width:auto;" onclick="saveAudioTrack('m4')">সেভ M4</button>
-                </div>
-                <audio id="audioPlayM4" controls style="width:100%; height:30px; margin-top:8px; display:none;"></audio>
-            </div>
-        </div>
-
-        <!-- ২. লিসেনিং ইমেজ ম্যানেজার -->
-        <div class="section-card">
-            <h3><span><i class="fa-solid fa-images" style="color:var(--teal-primary); margin-right:6px;"></i> লিসেনিং পরীক্ষার ইমেজ ম্যানেজার</span></h3>
-
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-                <div>
-                    <label style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; display:block;">মোন্দাই:</label>
-                    <select id="mondaiSelect" class="select-styled">
-                        <option value="m1">もんだい 1 (প্রশ্ন ১–৭)</option>
-                        <option value="m2">もんだい 2 (প্রশ্ন ১–৬)</option>
-                        <option value="m3">もんだい 3 (প্রশ্ন ১–৫)</option>
+                    <label for="aiProviderSelect">AI প্রোভাইডার</label>
+                    <select id="aiProviderSelect" class="select-styled">
+                        <option value="gemini">Google Gemini (gemini)</option>
+                        <option value="groq">Groq (groq)</option>
+                        <option value="openai">OpenAI (openai)</option>
                     </select>
                 </div>
-                <div>
-                    <label style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px; display:block;">প্রশ্ন নম্বর:</label>
-                    <select id="questionSelect" class="select-styled"></select>
+
+                <div class="input-group">
+                    <label for="aiApiKeyInput">API Key</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="aiApiKeyInput" class="input-control" placeholder="AIza... অথবা gsk_... অথবা sk-...">
+                        <button type="button" class="eye-toggle-btn" id="toggleAiKeyVisibility" aria-label="কী দেখুন বা লুকান">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="input-group">
-                <label>ইমেজ লিংক (URL):</label>
-                <input type="text" id="listeningImgUrlInput" class="input-control" placeholder="https://.../image.png">
-            </div>
-
-            <div class="input-group">
-                <label>অথবা ফাইল নির্বাচন করুন (Auto Compress):</label>
-                <input type="file" id="listeningImgFileInput" accept="image/*" class="input-control" style="font-size:12px; padding:7px 10px;">
-            </div>
-
-            <!-- প্রিভিউ বক্স -->
-            <div style="background:var(--bg-canvas); border-radius:14px; padding:12px; text-align:center; margin-top:10px;">
-                <div style="font-size:11.5px; font-weight:700; color:var(--teal-primary); margin-bottom:6px;" id="previewAssetTagText">Mondai 1 - Q1</div>
-                <div style="max-height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-                    <img id="livePreviewImg" src="" alt="Preview" style="max-width:100%; max-height:190px; object-fit:contain; display:none; border-radius:8px;">
-                    <span id="noImgPreviewPrompt" style="font-size:11px; color:var(--text-muted);">কোনো ছবি সিলেক্ট করা নেই</span>
+                <div class="input-group">
+                    <label for="aiModelInput">মডেল নাম (Model Name)</label>
+                    <input type="text" id="aiModelInput" class="input-control" placeholder="gemini-2.0-flash">
                 </div>
+
+                <button class="btn-submit" id="saveAiConfigBtn" type="button">
+                    <i class="fa-solid fa-floppy-disk"></i> AI API সেটিংস সেভ করুন
+                </button>
+            </section>
+
+            <!-- ১. লিসেনিং অডিও আপলোডার (Mondai 1-4) -->
+            <section class="section-card">
+                <h3>
+                    <span class="section-title-left">
+                        <span class="section-icon-badge blue"><i class="fa-solid fa-headphones"></i></span>
+                        <span>লিসেনিং অডিও ট্র্যাক্স (Mondai 1–4)</span>
+                    </span>
+                </h3>
+
+                <!-- মোন্দাই ১ -->
+                <div class="audio-item-card">
+                    <h4>もんだい 1 অডিও</h4>
+                    <div class="input-group">
+                        <input type="text" id="audioUrlM1" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
+                    </div>
+                    <div class="file-row">
+                        <input type="file" id="audioFileM1" accept="audio/*" class="file-input-mini">
+                        <button type="button" class="btn-submit compact" onclick="saveAudioTrack('m1')">সেভ M1</button>
+                    </div>
+                    <audio id="audioPlayM1" controls style="width:100%; height:32px; margin-top:8px; display:none;"></audio>
+                </div>
+
+                <!-- মোন্দাই ২ -->
+                <div class="audio-item-card">
+                    <h4>もんだい 2 অডিও</h4>
+                    <div class="input-group">
+                        <input type="text" id="audioUrlM2" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
+                    </div>
+                    <div class="file-row">
+                        <input type="file" id="audioFileM2" accept="audio/*" class="file-input-mini">
+                        <button type="button" class="btn-submit compact" onclick="saveAudioTrack('m2')">সেভ M2</button>
+                    </div>
+                    <audio id="audioPlayM2" controls style="width:100%; height:32px; margin-top:8px; display:none;"></audio>
+                </div>
+
+                <!-- মোন্দাই ৩ -->
+                <div class="audio-item-card">
+                    <h4>もんだい 3 অডিও</h4>
+                    <div class="input-group">
+                        <input type="text" id="audioUrlM3" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
+                    </div>
+                    <div class="file-row">
+                        <input type="file" id="audioFileM3" accept="audio/*" class="file-input-mini">
+                        <button type="button" class="btn-submit compact" onclick="saveAudioTrack('m3')">সেভ M3</button>
+                    </div>
+                    <audio id="audioPlayM3" controls style="width:100%; height:32px; margin-top:8px; display:none;"></audio>
+                </div>
+
+                <!-- মোন্দাই ৪ -->
+                <div class="audio-item-card">
+                    <h4>もんだい 4 অডিও</h4>
+                    <div class="input-group">
+                        <input type="text" id="audioUrlM4" class="input-control" placeholder="অডিও লিংক দিন অথবা ফাইল আপলোড করুন">
+                    </div>
+                    <div class="file-row">
+                        <input type="file" id="audioFileM4" accept="audio/*" class="file-input-mini">
+                        <button type="button" class="btn-submit compact" onclick="saveAudioTrack('m4')">সেভ M4</button>
+                    </div>
+                    <audio id="audioPlayM4" controls style="width:100%; height:32px; margin-top:8px; display:none;"></audio>
+                </div>
+            </section>
+
+            <!-- ২. লিসেনিং ইমেজ ম্যানেজার -->
+            <section class="section-card">
+                <h3>
+                    <span class="section-title-left">
+                        <span class="section-icon-badge purple"><i class="fa-solid fa-images"></i></span>
+                        <span>লিসেনিং পরীক্ষার ইমেজ ম্যানেজার</span>
+                    </span>
+                </h3>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <label for="mondaiSelect" style="font-size:11.5px; font-weight:800; color:var(--ink); margin-bottom:5px; display:block;">মোন্দাই:</label>
+                        <select id="mondaiSelect" class="select-styled">
+                            <option value="m1">もんだい 1 (প্রশ্ন ১–৭)</option>
+                            <option value="m2">もんだい 2 (প্রশ্ন ১–৬)</option>
+                            <option value="m3">もんだい 3 (প্রশ্ন ১–৫)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="questionSelect" style="font-size:11.5px; font-weight:800; color:var(--ink); margin-bottom:5px; display:block;">প্রশ্ন নম্বর:</label>
+                        <select id="questionSelect" class="select-styled"></select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="listeningImgUrlInput">ইমেজ লিংক (URL):</label>
+                    <input type="text" id="listeningImgUrlInput" class="input-control" placeholder="https://.../image.png">
+                </div>
+
+                <div class="input-group">
+                    <label for="listeningImgFileInput">অথবা ফাইল নির্বাচন করুন (Auto Compress):</label>
+                    <input type="file" id="listeningImgFileInput" accept="image/*" class="input-control" style="font-size:12px; padding:7px 10px;">
+                </div>
+
+                <!-- প্রিভিউ বক্স -->
+                <div class="preview-stage">
+                    <div style="font-size:12px; font-weight:800; color:var(--bd-green); margin-bottom:8px;" id="previewAssetTagText">Mondai 1 - Q1</div>
+                    <div style="max-height:200px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                        <img id="livePreviewImg" src="" alt="Preview" style="max-width:100%; max-height:190px; object-fit:contain; display:none; border-radius:8px; border:1.5px solid var(--ink);">
+                        <span id="noImgPreviewPrompt" style="font-size:11.5px; font-weight:600; color:var(--text-sub);">কোনো ছবি সিলেক্ট করা নেই</span>
+                    </div>
+                </div>
+
+                <button class="btn-submit" id="saveListeningAssetBtn" type="button">
+                    <i class="fa-solid fa-floppy-disk"></i> ইমেজ সেভ করুন
+                </button>
+
+                <!-- সংরক্ষিত তালিকা -->
+                <div class="assets-list-badge-table">
+                    <div id="savedListeningAssetsList"></div>
+                </div>
+            </section>
+
+            <!-- ৩. বিজ্ঞাপন মাস্টার কন্ট্রোল -->
+            <section class="section-card">
+                <h3>
+                    <span class="section-title-left">
+                        <span class="section-icon-badge orange"><i class="fa-solid fa-rectangle-ad"></i></span>
+                        <span>বিজ্ঞাপন মাস্টার কন্ট্রোল</span>
+                    </span>
+                </h3>
+
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <h5>সব বিজ্ঞাপন চালু / বন্ধ (Global Master)</h5>
+                        <p>বন্ধ করলে সাইটের সব বিজ্ঞাপন তৎক্ষণাৎ বন্ধ হয়ে যাবে</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleGlobalAds" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-row">
+                    <div class="switch-info">
+                        <h5>হোমপেজ ব্যানার বিজ্ঞাপন</h5>
+                        <p>index.html এর ব্যানার চালু বা বন্ধ রাখুন</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="toggleIndexAds" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="input-group" style="margin-top:12px;">
+                    <label for="adsterraKeyInput">Adsterra Ad Key (320x50):</label>
+                    <input type="text" id="adsterraKeyInput" class="input-control" value="8daacdc376c790c03bd8fe48f80c0b1c">
+                </div>
+
+                <button class="btn-submit" id="saveAdsConfigBtn" type="button">
+                    <i class="fa-solid fa-floppy-disk"></i> বিজ্ঞাপন কনফিগারেশন সংরক্ষণ
+                </button>
+            </section>
+
+            <!-- ৪. অ্যাপ আইকন আপলোডার -->
+            <section class="section-card">
+                <h3>
+                    <span class="section-title-left">
+                        <span class="section-icon-badge red"><i class="fa-solid fa-image"></i></span>
+                        <span>অ্যাপ লোগো ও ব্র্যান্ডিং</span>
+                    </span>
+                </h3>
+
+                <div class="icon-preview-box">
+                    <div class="icon-img-wrap">
+                        <img id="currentAppIcon" src="logo.png" alt="App Icon" onerror="this.src='https://placehold.co/100x100/006A4E/ffffff?text=K'">
+                    </div>
+                    <div style="flex:1; min-width:0;">
+                        <h5 style="font-size:13px; font-weight:800; color:var(--ink); margin-bottom:2px;">অ্যাপ আইকন পরিবর্তন</h5>
+                        <p style="font-size:11px; font-weight:600; color:var(--text-sub); margin-bottom:8px;">PNG বা WEBP ফাইল নির্বাচন করুন</p>
+                        <input type="file" id="iconFileInput" accept="image/*" style="font-size:11px; width:100%; color:var(--text-sub);">
+                    </div>
+                </div>
+
+                <button class="btn-submit" id="saveIconBtn" type="button">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> আইকন সেভ করুন
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL -->
+    <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h4 id="confirmModalTitle">নিশ্চিত করুন</h4>
             </div>
-
-            <button class="btn-submit" id="saveListeningAssetBtn"><i class="fa-solid fa-floppy-disk"></i> ইমেজ সেভ করুন</button>
-
-            <!-- সংরক্ষিত তালিকা -->
-            <div class="assets-list-badge-table">
-                <div id="savedListeningAssetsList"></div>
+            <div class="modal-body">
+                <p id="confirmModalMessage" style="font-size:13.5px; font-weight:600; color:var(--text-sub); line-height:1.5;">আপনি কি এটি মুছে ফেলতে চান?</p>
+                <div class="modal-btn-row">
+                    <button type="button" class="btn-modal cancel" id="confirmCancelBtn">বাতিল</button>
+                    <button type="button" class="btn-modal danger" id="confirmOkBtn">হ্যাঁ, মুছুন</button>
+                </div>
             </div>
         </div>
+    </div>
 
-        <!-- ৩. বিজ্ঞাপন মাস্টার কন্ট্রোল -->
-        <div class="section-card">
-            <h3><span><i class="fa-solid fa-rectangle-ad" style="color:var(--teal-primary); margin-right:6px;"></i> বিজ্ঞাপন মাস্টার কন্ট্রোল</span></h3>
-            
-            <div class="switch-row">
-                <div class="switch-info">
-                    <h5>সব বিজ্ঞাপন চালু / বন্ধ (Global Master)</h5>
-                    <p>বন্ধ করলে সাইটের সব বিজ্ঞাপন তৎক্ষণাৎ বন্ধ হয়ে যাবে</p>
-                </div>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="toggleGlobalAds" checked>
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="switch-row">
-                <div class="switch-info">
-                    <h5>হোমপেজ ব্যানার বিজ্ঞাপন</h5>
-                    <p>index.html এর ব্যানার চালু বা বন্ধ রাখুন</p>
-                </div>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="toggleIndexAds" checked>
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="input-group" style="margin-top:12px;">
-                <label>Adsterra Ad Key (320x50):</label>
-                <input type="text" id="adsterraKeyInput" class="input-control" value="8daacdc376c790c03bd8fe48f80c0b1c">
-            </div>
-
-            <button class="btn-submit" id="saveAdsConfigBtn"><i class="fa-solid fa-floppy-disk"></i> বিজ্ঞাপন কনফিগারেশন সংরক্ষণ</button>
-        </div>
-
-        <!-- ৪. অ্যাপ আইকন আপলোডার -->
-        <div class="section-card">
-            <h3><span><i class="fa-solid fa-image" style="color:var(--teal-primary); margin-right:6px;"></i> অ্যাপ লোগো ও ব্র্যান্ডিং</span></h3>
-            
-            <div class="icon-preview-box">
-                <div class="icon-img-wrap">
-                    <img id="currentAppIcon" src="logo.png" alt="App Icon" onerror="this.src='https://placehold.co/100x100/00A896/ffffff?text=K'">
-                </div>
-                <div style="flex:1;">
-                    <h5 style="font-size:12.5px; font-weight:800; color:var(--text-dark); margin-bottom:2px;">অ্যাপ আইকন পরিবর্তন</h5>
-                    <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">PNG বা WEBP ফাইল নির্বাচন করুন</p>
-                    <input type="file" id="iconFileInput" accept="image/*" style="font-size:11px; color:var(--text-muted);">
-                </div>
-            </div>
-
-            <button class="btn-submit" id="saveIconBtn"><i class="fa-solid fa-cloud-arrow-up"></i> আইকন সেভ করুন</button>
-        </div>
-
-    </main>
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
     <!-- Firebase Scripts -->
     <script type="module">
@@ -424,22 +1156,124 @@
         let selectedIconBase64 = null;
         let activeListeningAssets = {};
         let activeAudioTracks = {};
+        let toastTimer = null;
+        let pendingConfirmAction = null;
+
+        // Toast Helper (Replaces native alert)
+        function showToast(msg) {
+            const toast = document.getElementById("toastBanner");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add("show");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        // Confirm Modal Helper (Replaces native confirm)
+        const confirmModal = document.getElementById("confirmModal");
+        const confirmModalMessage = document.getElementById("confirmModalMessage");
+        const confirmCancelBtn = document.getElementById("confirmCancelBtn");
+        const confirmOkBtn = document.getElementById("confirmOkBtn");
+
+        function openConfirmModal(message, onConfirm) {
+            confirmModalMessage.textContent = message;
+            pendingConfirmAction = onConfirm;
+            confirmModal.style.display = "flex";
+        }
+
+        function closeConfirmModal() {
+            confirmModal.style.display = "none";
+            pendingConfirmAction = null;
+        }
+
+        confirmCancelBtn.addEventListener("click", closeConfirmModal);
+        confirmOkBtn.addEventListener("click", async () => {
+            const action = pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof action === "function") await action();
+        });
+        confirmModal.addEventListener("click", (e) => {
+            if (e.target === confirmModal) closeConfirmModal();
+        });
 
         onAuthStateChanged(auth, async (user) => {
             if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
                 document.getElementById("authCheckingScreen").style.display = "none";
                 document.getElementById("adminContent").style.display = "block";
-                
+
                 await loadAdminConfigs();
                 await fetchAudioTracks();
                 await fetchListeningAssets();
             } else {
-                alert("অনুমতি নেই! শুধুমাত্র অ্যাডমিন প্রবেশ করতে পারবেন।");
-                window.location.href = "profile.html";
+                showToast("অনুমতি নেই! শুধুমাত্র অ্যাডমিন প্রবেশ করতে পারবেন।");
+                setTimeout(() => {
+                    window.location.href = "profile.html";
+                }, 1200);
             }
         });
 
+        // -------------------------------------------------------------
+        // নতুন: AI সেন্সেই API কন্ট্রোল লজিক
+        // -------------------------------------------------------------
+        const toggleAiLive = document.getElementById("toggleAiLive");
+        const aiProviderSelect = document.getElementById("aiProviderSelect");
+        const aiApiKeyInput = document.getElementById("aiApiKeyInput");
+        const toggleAiKeyVisibility = document.getElementById("toggleAiKeyVisibility");
+        const aiModelInput = document.getElementById("aiModelInput");
+        const saveAiConfigBtn = document.getElementById("saveAiConfigBtn");
+
+        const PROVIDER_DEFAULT_MODELS = {
+            gemini: "gemini-2.0-flash",
+            groq: "llama-3.3-70b-versatile",
+            openai: "gpt-4o-mini"
+        };
+
+        aiProviderSelect.addEventListener("change", () => {
+            const p = aiProviderSelect.value;
+            const defaultModel = PROVIDER_DEFAULT_MODELS[p] || "gemini-2.0-flash";
+            aiModelInput.placeholder = defaultModel;
+            const currentVal = aiModelInput.value.trim();
+            if (!currentVal || Object.values(PROVIDER_DEFAULT_MODELS).includes(currentVal)) {
+                aiModelInput.value = defaultModel;
+            }
+        });
+
+        toggleAiKeyVisibility.addEventListener("click", () => {
+            const isPassword = aiApiKeyInput.type === "password";
+            aiApiKeyInput.type = isPassword ? "text" : "password";
+            toggleAiKeyVisibility.innerHTML = isPassword
+                ? `<i class="fa-regular fa-eye-slash"></i>`
+                : `<i class="fa-regular fa-eye"></i>`;
+        });
+
+        saveAiConfigBtn.addEventListener("click", async () => {
+            saveAiConfigBtn.disabled = true;
+            saveAiConfigBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...`;
+
+            const provider = aiProviderSelect.value;
+            const modelVal = aiModelInput.value.trim() || PROVIDER_DEFAULT_MODELS[provider];
+
+            try {
+                await setDoc(doc(db, "site_settings", "ai_sensei_config"), {
+                    aiEnabled: toggleAiLive.checked,
+                    provider: provider,
+                    apiKey: aiApiKeyInput.value.trim(),
+                    model: modelVal,
+                    updatedAt: Date.now()
+                }, { merge: true });
+
+                showToast("AI সেন্সেই API সেটিংস সংরক্ষিত হয়েছে!");
+            } catch (err) {
+                showToast("AI সেটিংস সেভ করতে সমস্যা হয়েছে!");
+            } finally {
+                saveAiConfigBtn.disabled = false;
+                saveAiConfigBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> AI API সেটিংস সেভ করুন`;
+            }
+        });
+
+        // -------------------------------------------------------------
         // ১. অডিও আপলোডার লজিক
+        // -------------------------------------------------------------
         async function fetchAudioTracks() {
             try {
                 const snap = await getDoc(doc(db, "site_settings", "listening_exam_audio"));
@@ -455,7 +1289,7 @@
                         }
                     });
                 }
-            } catch(e) {
+            } catch (e) {
                 console.warn(e);
             }
         }
@@ -469,31 +1303,37 @@
             if (fileInput.files.length > 0) {
                 const file = fileInput.files[0];
                 const storageRef = ref(storage, `listening_audio/${mondaiId}_${Date.now()}.mp3`);
-                alert("অডিও আপলোড হচ্ছে, অপেক্ষা করুন...");
+                showToast("অডিও আপলোড হচ্ছে, অপেক্ষা করুন...");
                 try {
                     const snap = await uploadBytes(storageRef, file);
                     finalUrl = await getDownloadURL(snap.ref);
                     urlInput.value = finalUrl;
-                } catch(err) {
-                    return alert("ফাইল আপলোড ত্রুটি: " + err.message);
+                } catch (err) {
+                    showToast("ফাইল আপলোড ত্রুটি: " + err.message);
+                    return;
                 }
             }
 
-            if (!finalUrl) return alert("অডিও লিংক দিন বা MP3 ফাইল দিন!");
+            if (!finalUrl) {
+                showToast("অডিও লিংক দিন বা MP3 ফাইল দিন!");
+                return;
+            }
 
             try {
                 activeAudioTracks[mondaiId] = finalUrl;
                 await setDoc(doc(db, "site_settings", "listening_exam_audio"), activeAudioTracks, { merge: true });
-                alert(`${mUpper} অডিও সংরক্ষিত হয়েছে!`);
+                showToast(`${mUpper} অডিও সংরক্ষিত হয়েছে!`);
                 const player = document.getElementById(`audioPlay${mUpper}`);
                 player.src = finalUrl;
                 player.style.display = "block";
-            } catch(err) {
-                alert("সংরক্ষণ ত্রুটি: " + err.message);
+            } catch (err) {
+                showToast("সংরক্ষণ ত্রুটি: " + err.message);
             }
         };
 
+        // -------------------------------------------------------------
         // ২. ইমেজ ম্যানেজার লজিক
+        // -------------------------------------------------------------
         const mondaiQuestionCounts = { m1: 7, m2: 6, m3: 5 };
         const mondaiSelect = document.getElementById("mondaiSelect");
         const questionSelect = document.getElementById("questionSelect");
@@ -503,7 +1343,6 @@
         const noImgPreviewPrompt = document.getElementById("noImgPreviewPrompt");
         const previewAssetTagText = document.getElementById("previewAssetTagText");
         const saveListeningAssetBtn = document.getElementById("saveListeningAssetBtn");
-        const savedListeningAssetsList = document.getElementById("savedListeningAssetsList");
 
         function populateQuestions() {
             const count = mondaiQuestionCounts[mondaiSelect.value] || 7;
@@ -568,7 +1407,8 @@
                         if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
                         else { w = Math.round((w * maxDim) / h); h = maxDim; }
                     }
-                    canvas.width = w; canvas.height = h;
+                    canvas.width = w;
+                    canvas.height = h;
                     const ctx = canvas.getContext("2d");
                     ctx.drawImage(img, 0, 0, w, h);
                     const compressedBase64 = canvas.toDataURL("image/jpeg", 0.70);
@@ -585,7 +1425,10 @@
         saveListeningAssetBtn.addEventListener("click", async () => {
             const key = getSelectedKey();
             const urlVal = listeningImgUrlInput.value.trim();
-            if (!urlVal) return alert("দয়া করে ছবির একটি লিংক দিন বা ফাইল নির্বাচন করুন!");
+            if (!urlVal) {
+                showToast("দয়া করে ছবির একটি লিংক দিন বা ফাইল নির্বাচন করুন!");
+                return;
+            }
 
             saveListeningAssetBtn.disabled = true;
             saveListeningAssetBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...`;
@@ -596,13 +1439,13 @@
                     updatedAt: Date.now()
                 });
                 activeListeningAssets[key] = urlVal;
-                alert(`সফলভাবে ${key.toUpperCase()} ইমেজ সেভ হয়েছে!`);
+                showToast(`সফলভাবে ${key.toUpperCase()} ইমেজ সেভ হয়েছে!`);
                 listeningImgUrlInput.value = "";
                 listeningImgFileInput.value = "";
                 renderSavedAssetsList();
                 updatePreviewUI();
-            } catch(e) {
-                alert("সংরক্ষণ ত্রুটি: " + e.message);
+            } catch (e) {
+                showToast("সংরক্ষণ ত্রুটি: " + e.message);
             } finally {
                 saveListeningAssetBtn.disabled = false;
                 saveListeningAssetBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> ইমেজ সেভ করুন`;
@@ -618,7 +1461,7 @@
                 document.getElementById("totalListeningImgsCount").innerText = Object.keys(activeListeningAssets).length;
                 renderSavedAssetsList();
                 updatePreviewUI();
-            } catch(e) {
+            } catch (e) {
                 console.warn(e);
             }
         }
@@ -629,7 +1472,7 @@
             document.getElementById("totalListeningImgsCount").innerText = keys.length;
 
             if (keys.length === 0) {
-                container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:12px; font-size:11.5px;">কোনো ছবি সংরক্ষিত নেই।</div>`;
+                container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:14px; font-size:12px; font-weight:600;">কোনো ছবি সংরক্ষিত নেই।</div>`;
                 return;
             }
 
@@ -641,11 +1484,11 @@
                 row.innerHTML = `
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span class="asset-tag-badge">${parts[0].toUpperCase()} - ${parts[1].toUpperCase()}</span>
-                        <a href="${activeListeningAssets[k]}" target="_blank" style="font-size:11.5px; color:var(--teal-primary); text-decoration:none;">
+                        <a href="${activeListeningAssets[k]}" target="_blank" style="font-size:12px; font-weight:700; color:var(--bd-green); text-decoration:none;">
                             ভিউ ইমেজ
                         </a>
                     </div>
-                    <button onclick="removeListeningAsset('${k}')" style="background:var(--rose-soft); color:var(--rose-danger); border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:11px;">
+                    <button type="button" onclick="removeListeningAsset('${k}')" class="btn-del-asset" aria-label="মুছুন">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 `;
@@ -653,22 +1496,25 @@
             });
         }
 
-        window.removeListeningAsset = async function(k) {
-            if (confirm(`আপনি কি ${k.toUpperCase()} ইমেজ মুছে ফেলতে চান?`)) {
+        window.removeListeningAsset = function(k) {
+            openConfirmModal(`আপনি কি ${k.toUpperCase()} ইমেজ মুছে ফেলতে চান?`, async () => {
                 try {
                     delete activeListeningAssets[k];
                     await deleteDoc(doc(db, "site_settings", "listening_exam_assets", "items", k));
                     renderSavedAssetsList();
                     updatePreviewUI();
-                } catch(e) {
-                    alert("মুছে ফেলতে সমস্যা হয়েছে!");
+                    showToast(`${k.toUpperCase()} ইমেজ মুছে ফেলা হয়েছে।`);
+                } catch (e) {
+                    showToast("মুছে ফেলতে সমস্যা হয়েছে!");
                 }
-            }
+            });
         };
 
         populateQuestions();
 
+        // -------------------------------------------------------------
         // ৩. বিজ্ঞাপন মাস্টার কন্ট্রোল
+        // -------------------------------------------------------------
         const toggleGlobalAds = document.getElementById("toggleGlobalAds");
         const toggleIndexAds = document.getElementById("toggleIndexAds");
         const adsterraKeyInput = document.getElementById("adsterraKeyInput");
@@ -686,16 +1532,18 @@
                     updatedAt: Date.now()
                 }, { merge: true });
 
-                alert("বিজ্ঞাপন সেটিংস আপডেট হয়েছে!");
+                showToast("বিজ্ঞাপন সেটিংস আপডেট হয়েছে!");
             } catch (err) {
-                alert("সেভ করতে সমস্যা হয়েছে।");
+                showToast("সেভ করতে সমস্যা হয়েছে।");
             } finally {
                 saveAdsConfigBtn.disabled = false;
                 saveAdsConfigBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> বিজ্ঞাপন কনফিগারেশন সংরক্ষণ`;
             }
         });
 
+        // -------------------------------------------------------------
         // ৪. অ্যাপ আইকন আপলোডার
+        // -------------------------------------------------------------
         const iconFileInput = document.getElementById("iconFileInput");
         const currentAppIcon = document.getElementById("currentAppIcon");
         const saveIconBtn = document.getElementById("saveIconBtn");
@@ -705,7 +1553,7 @@
             if (!file) return;
 
             if (file.size > 500 * 1024) {
-                alert("ফাইলের সাইজ ৫০০ KB এর নিচে রাখুন!");
+                showToast("ফাইলের সাইজ ৫০০ KB এর নিচে রাখুন!");
                 iconFileInput.value = "";
                 return;
             }
@@ -719,7 +1567,10 @@
         });
 
         saveIconBtn.addEventListener("click", async () => {
-            if (!selectedIconBase64) return alert("প্রথমে ছবি সিলেক্ট করুন!");
+            if (!selectedIconBase64) {
+                showToast("প্রথমে ছবি সিলেক্ট করুন!");
+                return;
+            }
 
             saveIconBtn.disabled = true;
             saveIconBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...`;
@@ -730,16 +1581,18 @@
                     updatedAt: Date.now()
                 }, { merge: true });
 
-                alert("অ্যাপ আইকন আপডেট হয়েছে!");
+                showToast("অ্যাপ আইকন আপডেট হয়েছে!");
             } catch (err) {
-                alert("আইকন সেভ করতে সমস্যা হয়েছে!");
+                showToast("আইকন সেভ করতে সমস্যা হয়েছে!");
             } finally {
                 saveIconBtn.disabled = false;
                 saveIconBtn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> আইকন সেভ করুন`;
             }
         });
 
+        // -------------------------------------------------------------
         // ৫. ইনিশিয়াল কনফিগ লোডার
+        // -------------------------------------------------------------
         async function loadAdminConfigs() {
             try {
                 const userSnap = await getDocs(collection(db, "users"));
@@ -757,7 +1610,21 @@
                     toggleIndexAds.checked = d.indexAdsEnabled !== false;
                     if (d.adKey) adsterraKeyInput.value = d.adKey;
                 }
-            } catch(e) {
+
+                // AI সেন্সেই API কনফিগ লোড
+                const aiSnap = await getDoc(doc(db, "site_settings", "ai_sensei_config"));
+                if (aiSnap.exists()) {
+                    const ai = aiSnap.data();
+                    toggleAiLive.checked = ai.aiEnabled === true;
+                    if (ai.provider) aiProviderSelect.value = ai.provider;
+                    if (ai.apiKey) aiApiKeyInput.value = ai.apiKey;
+                    if (ai.model) {
+                        aiModelInput.value = ai.model;
+                    } else {
+                        aiModelInput.placeholder = PROVIDER_DEFAULT_MODELS[aiProviderSelect.value] || "gemini-2.0-flash";
+                    }
+                }
+            } catch (e) {
                 console.error(e);
             }
         }

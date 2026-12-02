@@ -737,7 +737,7 @@
             <section class="welcome-empty" id="welcomeEmpty">
                 <div class="sensei-hero-avatar" aria-hidden="true">先生</div>
                 <p class="welcome-intro">
-                    আসসালামু আলাইকুম! আমি <strong>KOTOBA AI সেন্সেই</strong>। জাপানি ভাষা, কান্জি, গ্রামার বা জাপান সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।
+                    আসসালামু আলাইকুম! আমি <strong>KOTOBA AI সেন্সেই</strong>। জাপানি ভাষা, কান্জি, গ্রামার কিংবা পড়াশোনা, কোডিং, বিজ্ঞান ও দৈনন্দিন জীবনের যেকোনো প্রশ্ন করতে পারেন।
                 </p>
 
                 <!-- 6 High-Value Suggestion Chips -->
@@ -781,7 +781,7 @@
                     id="chatInput"
                     class="chat-textarea"
                     rows="1"
-                    placeholder="জাপানি ভাষা, কান্জি বা গ্রামার নিয়ে প্রশ্ন করুন..."
+                    placeholder="যেকোনো প্রশ্ন করুন (জাপানি ভাষা বা অন্য যেকোনো কিছু)..."
                     required
                 ></textarea>
                 <button type="submit" class="send-btn" id="sendBtn" aria-label="পাঠান">
@@ -1137,70 +1137,70 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
 
             // --- 2. DETAILED & STRUCTURED RESPONSES ---
 
-            // Daily 5 Kanji Lesson
-            if (/৫টি|পাঁচটি|5টি|জরুরি কান্জি|daily.*kanji/.test(q)) {
-                return `**প্রতিদিনের ৫টি জরুরি N5 কান্জি (漢字):**\n\n` +
-                    `- **\`日\`** (にち / ひ) — **দিন / সূর্য** → \`日本\` (にほん - জাপান)\n` +
-                    `- **\`水\`** (すい / みず) — **পানি** → \`水曜日\` (すいようび - বুধবার)\n` +
-                    `- **\`人\`** (じん / ひと) — **মানুষ** → \`日本人\` (にほんじん - জাপানি মানুষ)\n` +
-                    `- **\`学\`** (がく / まなぶ) — **শিক্ষা** → \`学生\` (がくせい - শিক্ষার্থী)\n` +
-                    `- **\`食\`** (しょく / たべる) — **খাওয়া** → \`食べます\` (たべます - খাই)\n\n` +
-                    `> 毎日５つの漢字を覚えましょう！(প্রতিদিন ৫টি করে কান্জি মুখস্থ করি!)`;
+        const SYSTEM_INSTRUCTION = `You are "KOTOBA AI সেন্সেই", a friendly, intelligent all-purpose AI assistant built into the KOTOBA app for Bangladeshi users.
+You MUST answer ANY question the user asks on ANY topic — including general knowledge, science, math, coding, Bangla/English writing, translation, daily life, advice, as well as Japanese language, Kanji, Grammar, Japan, and the KOTOBA app. NEVER refuse or limit your answers only to Japanese topics.
+
+STRICT RESPONSE LENGTH RULES:
+1. SHORT & CRISP (1-2 sentences max):
+   - Greetings / Salam ("hi", "hello", "আসসালামু আলাইকুম", "কেমন আছো"): Reply with "ওয়ালাইকুমুস সালাম!" or "আসসালামু আলাইকুম!" + 1 warm, short line.
+   - Self-introduction ("তুমি কে", "তোমার পরিচয়", "who are you"): Reply EXACTLY: "আসসালামু আলাইকুম! আমি KOTOBA AI সেন্সেই। আমি জাপানি ভাষা, কান্জি, গ্রামারসহ আপনার যেকোনো প্রশ্নের উত্তর সহজ বাংলায় দিতে পারি।"
+   - Single word, single Kanji meaning, simple facts, or quick yes/no questions: Answer directly and concisely in 1-2 sentences (with Hiragana + Romaji + 1 short example if it's Japanese).
+2. DETAILED & WELL-STRUCTURED (bold headings, bullet points, clear examples):
+   - Complex questions, coding help, math step-by-step solutions, writing/translation, grammar explanations (は vs が, て-form, particles), study roadmaps (JLPT N5/N4), Japan visa/jobs, daily 5 Kanji lessons, or KOTOBA app guides.
+Always reply in natural Bengali (include Japanese text and Romaji whenever relevant).`;
+
+        // --- DOM ELEMENTS ---
+// ... existing code ... -->
+        function getLocalSmartReply(query) {
+            const raw = query.trim();
+            const q = raw.toLowerCase();
+
+            // --- 1. SHORT & CRISP RESPONSES ---
+
+            // Self-introduction
+            if (/তুমি কে|তোমার পরিচয়|আপনি কে|who are you|your name|পরিচয় দাও/.test(q)) {
+                return `আসসালামু আলাইকুম! আমি **KOTOBA AI সেন্সেই**। আমি জাপানি ভাষা, কান্জি, গ্রামারসহ আপনার যেকোনো প্রশ্নের উত্তর সহজ বাংলায় দিতে পারি।`;
             }
 
-            // は vs が
-            if ((q.includes('は') || q.includes('wa')) && (q.includes('が') || q.includes('ga'))) {
-                return `**\`は (wa)\` এবং \`が (ga)\`-এর আসল পার্থক্য:**\n\n` +
-                    `- **\`は (wa)\` — টপিক মার্কার:** বাক্যের মূল বিষয় (Topic) বোঝায় এবং এর **পরের অংশটিকে** বেশি গুরুত্ব দেয়।\n` +
-                    `> わたし**は**学生です。(Watashi wa gakusei desu — আমি একজন ছাত্র।)\n` +
-                    `- **\`が (ga)\` — সাবজেক্ট মার্কার:** নির্দিষ্ট করে **"কে"** বা **"কোনটি"** কাজটি করছে তা বোঝায়। এছাড়া \`好き\` (পছন্দ), \`わかります\` (বোঝা), \`あります/います\`-এর আগে সবসময় \`が\` বসে।\n` +
-                    `> わたし**が**行きます。(Watashi ga ikimasu — **আমিই** যাব।)\n` +
-                    `> 日本語**が**好きです。(Nihongo ga suki desu — জাপানি ভাষা পছন্দ করি।)`;
+            // Salam
+            if (/আসসালামু|assalamu|salam|সালাম/.test(q) && raw.length < 40) {
+                return `ওয়ালাইকুমুস সালাম! 😊 বলুন, আজ কোন বিষয়ে সাহায্য করব?`;
             }
 
-            // Te-form Shortcut
-            if (q.includes('て') || q.includes('te-form') || q.includes('te form') || q.includes('তে-ফর্ম') || q.includes('তে ফর্ম')) {
-                return `**\`て-ফর্ম (Te-form)\` বানানোর সহজ শর্টকাট:**\n\n` +
-                    `- **গ্রুপ ১ (う-ভার্ব):**\n` +
-                    `- \`う, つ, る\` → **\`って\`** (যেমন: \`買います\` → \`買って\`)\n` +
-                    `- \`む, ぶ, ぬ\` → **\`んで\`** (যেমন: \`飲みます\` → \`飲んで\`)\n` +
-                    `- \`く\` → **\`いて\`** (ব্যতিক্রম: \`行きます\` → \`行って\`)\n` +
-                    `- \`ぐ\` → **\`いで\`** (যেমন: \`泳ぎます\` → \`泳いで\`)\n` +
-                    `- \`す\` → **\`して\`** (যেমন: \`話します\` → \`話して\`)\n` +
-                    `- **গ্রুপ ২ (る-ভার্ব):** \`ます\` বাদ দিয়ে শুধু **\`て\`** বসান (\`食べます\` → \`食べて\`)।\n` +
-                    `- **গ্রুপ ৩ (অনিয়মিত):** \`します\` → \`して\`, \`来ます (きます)\` → \`来て (きて)\`।\n\n` +
-                    `> ここに名前を書いてください。(অনুগ্রহ করে এখানে নাম লিখুন।)`;
+            // Simple Greetings
+            if (/^(hi|hello|hey|হ্যালো|হাই|কেমন আছ|কেমন আছেন|kemon acho)/.test(q) && raw.length < 35) {
+                return `আসসালামু আলাইকুম! আমি ভালো আছি। জাপানি ভাষা বা অন্য যেকোনো বিষয়ে প্রশ্ন করতে পারেন।`;
             }
 
-            // 30-Day JLPT N5 Roadmap
-            if (/রোডম্যাপ|roadmap|৩০ দিন|30 দিন|n5 পাস|jlpt n5/.test(q)) {
-                return `**JLPT N5 পাস করার ৩০ দিনের রোডম্যাপ:**\n\n` +
-                    `- **দিন ১–৭ (বর্ণমালা):** ৪৬টি হিরাগানা ও ৪৬টি কাতাকানা KOTOBA-এর Alphabet পেজে ড্র করে আয়ত্ত করুন।\n` +
-                    `- **দিন ৮–১৮ (ভোকাবুলারি ও গ্রামার):** মিন্না নো নিহঙ্গো অধ্যায় ১–২৫ প্রতিদিন ২ অধ্যায় করে শব্দার্থ (৩ডি ফ্ল্যাশকার্ড) ও বেসিক পার্টিকেল (\`は, が, を, に, で\`) শেষ করুন।\n` +
-                    `- **দিন ১৯–২৪ (১০০+ N5 কান্জি):** প্রতিদিন ১৫–২০টি করে মৌলিক কান্জি ও যুক্তশব্দ অনুশীলন করুন।\n` +
-                    `- **দিন ২৫–৩০ (লিসেনিং ও মক টেস্ট):** প্রতিদিন ১টি করে Past Paper ও লিসেনিং (Choukai) পরীক্ষা দিন।\n\n` +
-                    `> 毎日コツコツ頑張りましょう！(প্রতিদিন একটু একটু করে এগিয়ে যান!)`;
+            // Basic Date & Time (Offline helper)
+            if (/আজ কত তারিখ|আজকের তারিখ|today.*date|কি বার|কী বার/.test(q) && raw.length < 40) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                return `আজ **${dateStr}**।`;
             }
 
-            // Japan Student Visa & Part-time Job
-            if (/ভিসা|visa|পার্ট-টাইম|part-time|arubaito|আলবাইতো|কাজ|জাপানে/.test(q)) {
-                return `**জাপানে স্টুডেন্ট ভিসা ও পার্ট-টাইম কাজ (Arubaito) গাইড 🇧🇩 × 🇯🇵**\n\n` +
-                    `- **ভাষার যোগ্যতা:** বাংলাদেশ থেকে স্টুডেন্ট ভিসার জন্য **JLPT N5** অথবা **NAT-TEST 5Q** পাস করা বাধ্যতামূলক (N4 থাকলে ভিসা রেশিও আরও ভালো হয়)।\n` +
-                    `- **ল্যাঙ্গুয়েজ স্কুল ইনটেক:** বছরে ৪টি ইনটেক থাকে — এপ্রিল, জুলাই, অক্টোবর ও জানুয়ারি। অন্তত ৫–৬ মাস আগে আবেদন শুরু করতে হয়।\n` +
-                    `- **পার্ট-টাইম কাজ (アルバイト):** স্টুডেন্ট ভিসায় সপ্তাহে সর্বোচ্চ **২৮ ঘণ্টা** (ছুটির সময় ৪০ ঘণ্টা) কাজ করার অনুমতি পাওয়া যায়। সাধারণত কনভিনিয়েন্স স্টোর (Konbini), রেস্তোরাঁ বা ফ্যাক্টরিতে কাজ পাওয়া যায়।\n` +
-                    `- **টিপস:** জাপানে যাওয়ার আগেই স্পিকিং ও N4 লেভেল শক্ত করলে দ্রুত ভালো কাজ পাওয়া যায়।`;
+            if (/এখন কয়টা বাজে|কয়টা বাজে|সময় কত|current time|what time/.test(q) && raw.length < 40) {
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+                return `এখন সময় **${timeStr}**।`;
             }
 
-            // KOTOBA App Guide
-            if (/kotoba|অ্যাপ|ওয়েবসাইট|website|ব্যবহার/.test(q)) {
-                return `**KOTOBA অ্যাপ ব্যবহারের সহজ গাইড:**\n\n` +
-                    `- **বর্ণমালা (Alphabet):** হিরাগানা-কাতাকানায় ট্যাপ করে নাম্বার অনুযায়ী লাইন টেনে প্র্যাকটিস করুন — সঠিক হলে অটো-স্ন্যাপ হবে!\n` +
-                    `- **N5 ও N4 Vocab:** অধ্যায়ভিত্তিক ৩ডি ফ্ল্যাশকার্ড ফ্লিপ করে শব্দ শিখুন, অডিও শুনুন এবং কঠিন শব্দ বুকমার্ক করে রাখুন।\n` +
-                    `- **Kanji ও Bunpou:** স্ট্রোক অর্ডারসহ কান্জি এবং সহজ বাংলায় N5/N4 গ্রামার পড়ুন।\n` +
-                    `- **Past Papers:** পরীক্ষার আগে JLPT ও NAT-TEST-এর মডেল টেস্ট দিন।\n` +
-                    `- **AI Chat:** যেকোনো সময় আমাকে প্রশ্ন করে তাৎক্ষণিক ব্যাখ্যা জেনে নিন!`;
+            // Basic Arithmetic Calculator (Offline helper, e.g., 25 + 15, 12 * 8)
+            const mathMatch = raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)\s*=?\s*$/);
+            if (mathMatch) {
+                const a = parseFloat(mathMatch[1]);
+                const op = mathMatch[2];
+                const b = parseFloat(mathMatch[3]);
+                let res;
+                if (op === '+') res = a + b;
+                else if (op === '-') res = a - b;
+                else if (op === '*' || op === '×') res = a * b;
+                else if (op === '/' || op === '÷') res = b !== 0 ? +(a / b).toFixed(4) : 'অসংজ্ঞায়িত (শূন্য দিয়ে ভাগ করা যায় না)';
+                return `**উত্তর:** \`${a} ${op} ${b} = ${res}\``;
             }
 
+            // Single Word Meaning
+// ... existing code ... -->
             // General Grammar / Particles
             if (/পার্টিকেল|particle|গ্রামার|grammar|を|に|で|へ/.test(q)) {
                 return `**N5-এর ৪টি মূল পার্টিকেল:**\n\n` +
@@ -1210,8 +1210,8 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
                     `- **\`へ (e)\`:** দিক বোঝাতে (\`日本へ行きます\` — জাপানে যাই)।`;
             }
 
-            // Fallback (Short & Helpful)
-            return `দুঃখিত, এই বিষয়টি আরও ভালোভাবে বুঝতে আমাকে নির্দিষ্ট কোনো **কান্জি**, **গ্রামার নিয়ম** বা **জাপান/JLPT** নিয়ে প্রশ্ন করুন।`;
+            // Fallback when Live AI API is offline or unreachable
+            return `আমি এখন অফলাইন মোডে আছি (লাইভ AI সার্ভার বর্তমানে বন্ধ বা সংযুক্ত নয়)। লাইভ AI চালু থাকলে আমি আপনার যেকোনো প্রশ্নের বিস্তারিত উত্তর দিতে পারব। এখন আপনি সাধারণ গণিত, সময়-তারিখ কিংবা জাপানি ভাষা, কান্জি ও গ্রামার নিয়ে প্রশ্ন করতে পারেন!`;
         }
 
         // --- MULTI-PROVIDER LIVE AI CALLER (SYNCED FROM ADMIN FIRESTORE) ---

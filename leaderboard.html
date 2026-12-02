@@ -727,9 +727,6 @@
                 <button type="button" class="icon-btn danger" id="btnClearChat" title="চ্যাট মুছুন" aria-label="চ্যাট মুছুন">
                     <i class="fa-solid fa-trash-can"></i>
                 </button>
-                <button type="button" class="icon-btn settings" id="btnOpenSettings" title="API সেটিংস" aria-label="API সেটিংস">
-                    <i class="fa-solid fa-gear"></i>
-                </button>
             </div>
         </header>
 
@@ -798,7 +795,7 @@
             <div class="bottom-nav-inner">
                 <a href="leaderboard.html" class="nav-item active">
                     <i class="fa-solid fa-robot"></i>
-                    <span>AI Chat</span>
+                    <span>AI সেন্সেই</span>
                 </a>
                 <a href="index.html" class="nav-item">
                     <i class="fa-solid fa-house"></i>
@@ -810,39 +807,6 @@
                 </a>
             </div>
         </nav>
-    </div>
-
-    <!-- OPTIONAL API SETTINGS MODAL -->
-    <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h3 id="settingsModalTitle">API সেটিংস (ঐচ্ছিক)</h3>
-                <button type="button" class="modal-close" id="closeSettingsBtn">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p class="helper-note">
-                    API Key ছাড়াই KOTOBA AI কাজ করে। আরও অ্যাডভান্সড লাইভ উত্তরের জন্য চাইলে আপনার <strong>Gemini</strong> বা <strong>Groq</strong> API Key বসাতে পারেন।
-                </p>
-
-                <div class="form-group">
-                    <label for="apiProviderSelect">AI প্রোভাইডার</label>
-                    <select id="apiProviderSelect" class="form-control">
-                        <option value="gemini">Google Gemini (gemini-3-flash-preview)</option>
-                        <option value="groq">Groq (llama-3.3-70b-versatile)</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="apiKeyInput">API Key</label>
-                    <input type="password" id="apiKeyInput" class="form-control" placeholder="AIza... অথবা gsk_...">
-                </div>
-
-                <div class="modal-btn-row">
-                    <button type="button" class="btn-brutal secondary" id="btnRemoveKey">কী মুছুন</button>
-                    <button type="button" class="btn-brutal primary" id="btnSaveKey">সেভ করুন</button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- CLEAR CHAT CONFIRM MODAL -->
@@ -867,11 +831,65 @@
     <!-- TOAST -->
     <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
-    <script>
-        // --- STORAGE KEYS & STRICT SYSTEM PROMPT ---
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // --- FIREBASE INITIALIZATION ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyANfr8MKJOG3VaDu2xO8rlz5wuQmHLjOYs",
+            authDomain: "kotoba-b20b3.firebaseapp.com",
+            projectId: "kotoba-b20b3",
+            storageBucket: "kotoba-b20b3.firebasestorage.app",
+            messagingSenderId: "556955805953",
+            appId: "1:556955805953:web:cef5927677815bf5e05300",
+            measurementId: "G-MXH61ERTC2"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- STORAGE KEYS & ADMIN AI CONFIG ---
         const CHAT_STORAGE_KEY = 'kotoba_ai_chat_v2';
-        const API_PROVIDER_KEY = 'kotoba_ai_provider';
-        const API_KEY_STORAGE = 'kotoba_ai_api_key';
+        const ADMIN_AI_CACHE_KEY = 'kotoba_ai_admin_cfg';
+
+        let adminAiConfig = {
+            enabled: false,
+            provider: 'gemini',
+            apiKey: '',
+            model: ''
+        };
+
+        // 0-Latency Local Cache Load
+        try {
+            const cachedCfg = JSON.parse(localStorage.getItem(ADMIN_AI_CACHE_KEY) || 'null');
+            if (cachedCfg && typeof cachedCfg === 'object') {
+                adminAiConfig = {
+                    enabled: cachedCfg.enabled === true || cachedCfg.aiEnabled === true,
+                    provider: cachedCfg.provider || 'gemini',
+                    apiKey: (cachedCfg.apiKey || '').trim(),
+                    model: (cachedCfg.model || '').trim()
+                };
+            }
+        } catch (e) {}
+
+        // Realtime Firestore Sync (site_settings/ai_sensei_config)
+        onSnapshot(doc(db, "site_settings", "ai_sensei_config"), (snap) => {
+            if (snap.exists()) {
+                const d = snap.data();
+                adminAiConfig = {
+                    enabled: d.enabled === true || d.aiEnabled === true,
+                    provider: d.provider || 'gemini',
+                    apiKey: (d.apiKey || '').trim(),
+                    model: (d.model || '').trim()
+                };
+                try {
+                    localStorage.setItem(ADMIN_AI_CACHE_KEY, JSON.stringify(adminAiConfig));
+                } catch (e) {}
+            }
+        }, (err) => {
+            console.warn("AI Config sync error:", err);
+        });
 
         const SYSTEM_INSTRUCTION = `You are "KOTOBA AI সেন্সেই", a smart, polite Japanese language tutor for Bangladeshi learners on the KOTOBA app.
 STRICT RESPONSE LENGTH RULES:
@@ -895,9 +913,6 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
         const chatInput = document.getElementById('chatInput');
         const sendBtn = document.getElementById('sendBtn');
 
-        const settingsModal = document.getElementById('settingsModal');
-        const apiProviderSelect = document.getElementById('apiProviderSelect');
-        const apiKeyInput = document.getElementById('apiKeyInput');
         const clearModal = document.getElementById('clearModal');
         const toastBanner = document.getElementById('toastBanner');
 
@@ -1196,68 +1211,107 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
             }
 
             // Fallback (Short & Helpful)
-            return `দুঃখিত, এই বিষয়টি আরও ভালোভাবে বুঝতে আমাকে নির্দিষ্ট কোনো **কান্জি**, **গ্রামার নিয়ম** বা **জাপান/JLPT** নিয়ে প্রশ্ন করুন। *(চাইলে উপরের ⚙️ সেটিংস থেকে ফ্রি Gemini/Groq API Key যুক্ত করলে যেকোনো প্রশ্নের লাইভ উত্তর পাবেন।)*`;
+            return `দুঃখিত, এই বিষয়টি আরও ভালোভাবে বুঝতে আমাকে নির্দিষ্ট কোনো **কান্জি**, **গ্রামার নিয়ম** বা **জাপান/JLPT** নিয়ে প্রশ্ন করুন।`;
         }
 
-        // --- LIVE API CALLER (OPTIONAL GEMINI / GROQ) ---
+        // --- MULTI-PROVIDER LIVE AI CALLER (SYNCED FROM ADMIN FIRESTORE) ---
         async function getAiResponse(userText) {
-            const provider = localStorage.getItem(API_PROVIDER_KEY) || 'gemini';
-            const savedKey = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+            const { enabled, provider, apiKey, model } = adminAiConfig;
 
-            if (provider === 'groq' && savedKey) {
-                try {
-                    const recent = chatHistory.slice(-6).map(m => ({
-                        role: m.role === 'user' ? 'user' : 'assistant',
-                        content: m.text
-                    }));
-                    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `Bearer ${savedKey}`
-                        },
-                        body: JSON.stringify({
-                            model: 'llama-3.3-70b-versatile',
-                            messages: [
-                                { role: 'system', content: SYSTEM_INSTRUCTION },
-                                ...recent,
-                                { role: 'user', content: userText }
-                            ],
-                            temperature: 0.6,
-                            max_tokens: 650
-                        })
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        const reply = data?.choices?.[0]?.message?.content;
-                        if (reply) return reply.trim();
+            if (enabled && apiKey) {
+                const recent = chatHistory.slice(-6).map(m => ({
+                    role: m.role === 'user' ? 'user' : 'assistant',
+                    content: m.text
+                }));
+
+                // 1. Google Gemini
+                if (provider === 'gemini') {
+                    try {
+                        const geminiModel = model || 'gemini-2.5-flash';
+                        const url = `https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${apiKey}`;
+                        const contents = chatHistory.slice(-6).map(m => ({
+                            role: m.role === 'user' ? 'user' : 'model',
+                            parts: [{ text: m.text }]
+                        }));
+                        contents.push({ role: 'user', parts: [{ text: userText }] });
+
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents,
+                                systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
+                            })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                            if (reply) return reply.trim();
+                        }
+                    } catch (e) {
+                        console.warn("Gemini API fallback:", e);
                     }
-                } catch (e) {}
-            }
+                }
 
-            if (provider === 'gemini' && savedKey) {
-                try {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedKey}`;
-                    const contents = chatHistory.slice(-6).map(m => ({
-                        role: m.role === 'user' ? 'user' : 'model',
-                        parts: [{ text: m.text }]
-                    }));
-                    contents.push({ role: 'user', parts: [{ text: userText }] });
-
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents,
-                            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }
-                        })
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                        if (reply) return reply.trim();
+                // 2. Groq
+                if (provider === 'groq') {
+                    try {
+                        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${apiKey}`
+                            },
+                            body: JSON.stringify({
+                                model: model || 'llama-3.3-70b-versatile',
+                                messages: [
+                                    { role: 'system', content: SYSTEM_INSTRUCTION },
+                                    ...recent,
+                                    { role: 'user', content: userText }
+                                ],
+                                temperature: 0.6,
+                                max_tokens: 650
+                            })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            const reply = data?.choices?.[0]?.message?.content;
+                            if (reply) return reply.trim();
+                        }
+                    } catch (e) {
+                        console.warn("Groq API fallback:", e);
                     }
-                } catch (e) {}
+                }
+
+                // 3. OpenAI
+                if (provider === 'openai') {
+                    try {
+                        const res = await fetch('https://api.openai.com/openai/v1/chat/completions', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${apiKey}`
+                            },
+                            body: JSON.stringify({
+                                model: model || 'gpt-4o-mini',
+                                messages: [
+                                    { role: 'system', content: SYSTEM_INSTRUCTION },
+                                    ...recent,
+                                    { role: 'user', content: userText }
+                                ],
+                                temperature: 0.6,
+                                max_tokens: 650
+                            })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            const reply = data?.choices?.[0]?.message?.content;
+                            if (reply) return reply.trim();
+                        }
+                    } catch (e) {
+                        console.warn("OpenAI API fallback:", e);
+                    }
+                }
             }
 
             await new Promise(r => setTimeout(r, 360));
@@ -1325,34 +1379,7 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
             chip.addEventListener('click', () => handleSend(chip.dataset.q));
         });
 
-        // --- MODALS ---
-        document.getElementById('btnOpenSettings').onclick = () => {
-            apiProviderSelect.value = localStorage.getItem(API_PROVIDER_KEY) || 'gemini';
-            apiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || '';
-            settingsModal.style.display = 'flex';
-        };
-        document.getElementById('closeSettingsBtn').onclick = () => settingsModal.style.display = 'none';
-
-        document.getElementById('btnSaveKey').onclick = () => {
-            localStorage.setItem(API_PROVIDER_KEY, apiProviderSelect.value);
-            const val = apiKeyInput.value.trim();
-            if (val) {
-                localStorage.setItem(API_KEY_STORAGE, val);
-                showToast('API Key সেভ হয়েছে!');
-            } else {
-                localStorage.removeItem(API_KEY_STORAGE);
-                showToast('বিল্ট-ইন মোড চালু আছে');
-            }
-            settingsModal.style.display = 'none';
-        };
-
-        document.getElementById('btnRemoveKey').onclick = () => {
-            localStorage.removeItem(API_KEY_STORAGE);
-            apiKeyInput.value = '';
-            showToast('API Key মুছে ফেলা হয়েছে');
-            settingsModal.style.display = 'none';
-        };
-
+        // --- CLEAR CHAT MODAL ---
         document.getElementById('btnClearChat').onclick = () => {
             if (chatHistory.length === 0) {
                 showToast('কোনো চ্যাট নেই');
@@ -1372,7 +1399,6 @@ Always reply in natural Bengali with Japanese text and Romaji.`;
         };
 
         window.addEventListener('click', (e) => {
-            if (e.target === settingsModal) settingsModal.style.display = 'none';
             if (e.target === clearModal) clearModal.style.display = 'none';
         });
 
